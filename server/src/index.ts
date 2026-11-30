@@ -13,6 +13,8 @@ import { purgeRetiredContent } from './domain/content-retired.js';
 import { mediaPathsIn, seedContent, seedKindOnce } from './domain/content-seed.js';
 import {
   EN_CONTENT,
+  EN_PAGES_BACKFILL_ID,
+  EN_PAGES_CONTENT,
   GREEN_ZONES_SEED,
   GREEN_ZONES_SEED_ID,
   INITIAL_DATA,
@@ -93,6 +95,13 @@ async function main(): Promise<void> {
       if (Object.keys(backfilled).length > 0) app.log.info({ backfilled }, 'content backfilled');
       const translated = await backfillTranslations(store, EN_CONTENT, new Date());
       if (translated) app.log.info({ translated }, 'english texts backfilled');
+      const pages = await backfillTranslations(
+        store,
+        EN_PAGES_CONTENT,
+        new Date(),
+        EN_PAGES_BACKFILL_ID,
+      );
+      if (pages) app.log.info({ translated: pages }, 'english page texts backfilled');
       const zones = await seedKindOnce(
         store,
         GREEN_ZONES_SEED_ID,

@@ -12,9 +12,11 @@ import { docTarget } from '../gateway/media';
 interface Props {
   doc: PublicDoc;
   label: string;
+  updatedLabel?: string | undefined;
+  lang?: 'uk' | 'en' | undefined;
 }
 
-const { doc, label } = Astro.props;
+const { doc, label, updatedLabel, lang } = Astro.props;
 ---
 
-<Fragment set:html={renderStatic(DocLink, { label, target: docTarget(doc) })} />
+<Fragment set:html={renderStatic(DocLink, { label, target: docTarget(doc), updatedLabel, lang })} />

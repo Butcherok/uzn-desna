@@ -16,12 +16,16 @@ export interface Crumb {
 export const HOME_LABEL = 'Головна';
 
 /** Головна → раздел → страница, или `[]` для страницы не из подпунктов меню. */
-export function breadcrumbsFor(nav: readonly NavItem[], path: string): Crumb[] {
+export function breadcrumbsFor(
+  nav: readonly NavItem[],
+  path: string,
+  homeLabel: string = HOME_LABEL,
+): Crumb[] {
   for (const parent of nav) {
     const child = parent.children?.find((item) => item.path === path);
     if (child) {
       return [
-        { label: HOME_LABEL, path: '/' },
+        { label: homeLabel, path: '/' },
         { label: parent.label, path: parent.path },
         { label: child.label, path: child.path },
       ];

@@ -42,6 +42,16 @@ export function kyivDate(now: Date): string {
 }
 
 /**
+ * Текст на языке страницы. Английская страница собирается только при полном
+ * переводе (`domain/translation`), поэтому пустой `en` — ошибка сборки.
+ */
+function text(t: { uk: string; en?: string | undefined }, lang: 'uk' | 'en'): string {
+  if (lang === 'uk') return t.uk;
+  if (!t.en?.trim()) throw new Error(`Вакансия без английского текста: «${t.uk.slice(0, 40)}»`);
+  return t.en;
+}
+
+/**
  * Видимые на `today` карточки в порядке `order` (ТЗ 6.1, п. 6).
  *
  * Вакансия со ссылкой на отсутствующую или неподтверждённую контактную точку
@@ -52,6 +62,7 @@ export function vacancyCards(
   vacancies: readonly Vacancy[],
   contacts: readonly Contact[],
   today: string,
+  lang: 'uk' | 'en' = 'uk',
 ): VacancyCard[] {
   return vacancies
     .filter((vacancy) => isVisible(vacancy, today))
@@ -65,9 +76,9 @@ export function vacancyCards(
       }
       return {
         slug: vacancy.slug,
-        position: vacancy.position.uk,
-        unit: vacancy.unit?.uk,
-        requirements: vacancy.requirements.uk,
+        position: text(vacancy.position, lang),
+        unit: vacancy.unit ? text(vacancy.unit, lang) : undefined,
+        requirements: text(vacancy.requirements, lang),
         phone: contact.phone,
       };
     });

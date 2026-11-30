@@ -1,0 +1,67 @@
+---
+/**
+ * «Вакансії» (ТЗ 4.10): карточки открытых вакансий и телефон отдела кадров.
+ * Формы отклика нет.
+ *
+ * До админки данные лежат в `data/vacancies.json` и правятся через PR;
+ * админка потом пишет тот же формат (ТЗ 6.2, решение 025). Пустой список —
+ * ожидаемое состояние страницы, а не ошибка: сообщение и телефон остаются.
+ * Пункт меню выводится и при пустом списке.
+ *
+ * Показываются карточки с включённым переключателем, у которых не наступило
+ * «Актуально до»; дата публикации не выводится (решение 026).
+ *
+ * Номер отдела кадров — одна запись `data/contacts.json`: блок сверху и
+ * карточки берут его оттуда, второй копии номера нет. Английская версия —
+ * решение 063.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PhoneLink from '../components/PhoneLink.astro';
+import { VacancyCard } from '../components/cards/VacancyCard';
+import { renderStatic } from '../components/cards/render-static';
+import { contacts, vacancies } from '../gateway/data';
+import { contactBySlug } from '../domain/contacts';
+import { HR_CONTACT_SLUG, kyivDate, vacancyCards } from '../domain/vacancies';
+import type { Lang } from '../i18n/lang';
+import { UI } from '../i18n/ui';
+import { pick } from '../i18n/text';
+import { JOBS_COPY, type JobsCopy } from '../i18n/copy/jobs';
+import { copyFor } from '../i18n/copy/types';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ui = UI[lang];
+const copy = copyFor(JOBS_COPY, lang) as JobsCopy;
+const section = ui.sections['/jobs/'];
+const hr = contactBySlug(contacts, HR_CONTACT_SLUG);
+// День сборки: «Актуально до» срабатывает при ближайшей пересборке,
+// `deploy` пересобирает сайт хотя бы раз в сутки (решение 026).
+const cards = vacancyCards(vacancies, contacts, kyivDate(new Date()), lang);
+---
+
+<BaseLayout section={section} path="/jobs/" lang={lang} description={copy.description}>
+  <h1>{section}</h1>
+
+  {cards.length === 0 && <p class="lead">{copy.empty}</p>}
+
+  {hr && (
+    <>
+      <p class={cards.length === 0 ? undefined : 'lead'}>{copy.hrNote}</p>
+      <PhoneLink phone={hr.phone} hint={pick(hr.hours, lang)} />
+    </>
+  )}
+
+  {cards.length > 0 && (
+    <section class="section" aria-labelledby="jobs-open">
+      <h2 id="jobs-open">{copy.open}</h2>
+      <ul class="grid grid--2 list-bare">
+        {cards.map((card) => (
+          <Fragment set:html={renderStatic(VacancyCard, { ...card, phoneLabel: copy.phone })} />
+        ))}
+      </ul>
+    </section>
+  )}
+</BaseLayout>

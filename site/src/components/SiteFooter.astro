@@ -11,6 +11,7 @@
  * HTML-сущностями: простого текстового `mailto:` в исходном коде страницы
  * нет (ТЗ 3.1, подвал, п. 1; ТЗ 5.4, п. 7; решение 008).
  */
+import { hasEnglish } from '../i18n/availability';
 import type { Contact } from '@uzn/shared';
 import { mailtoLinkHtml, textLines } from '@uzn/shared';
 import PhoneLink from './PhoneLink.astro';
@@ -39,6 +40,9 @@ const t = (text: { uk: string; en?: string | undefined } | undefined): string | 
   lang === 'uk' ? text?.uk : text?.en;
 /** На английской странице ссылка на украинскую страницу или сайт помечается `hreflang` */
 const ukHref = lang === 'uk' ? undefined : 'uk';
+/** «Заява про доступність» своего языка, если она есть (решение 063) */
+const a11yPath =
+  lang === 'en' && hasEnglish('/accessibility/') ? '/en/accessibility/' : '/accessibility/';
 
 /** Часы предприятия — у первой точки подвала (приймальня). */
 const office = contacts[0];
@@ -119,7 +123,7 @@ const year = new Intl.DateTimeFormat('en', { ...KYIV, year: 'numeric' }).format(
         {ui.footer.updated} <time datetime={updatedIso}>{updated}</time>
       </p>
       <p>
-        <a href={withBase('/accessibility/')} hreflang={ukHref}>
+        <a href={withBase(a11yPath)} hreflang={a11yPath === '/accessibility/' ? ukHref : undefined}>
           {ui.footer.accessibility}
         </a>
       </p>

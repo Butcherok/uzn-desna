@@ -11,11 +11,15 @@
  * встроенный SVG в цветах темы, без запроса.
  *
  * Заголовок и отрывок неукраинской публикации помечены `lang`: экранный
- * диктор читает их нужным произношением (ТЗ 11.3).
+ * диктор читает их нужным произношением (ТЗ 11.3). На английской странице
+ * (решение 063) публикации — на языке источника: у украинских `lang="uk"`,
+ * название источника кириллицей — тоже; ссылки переводчика нет (ТЗ 4.8).
  */
 import { Image } from 'astro:assets';
 import type { FeedCard } from '../domain/news';
 import { feedPhoto } from '../gateway/media';
+import type { Lang } from '../i18n/lang';
+import { NEWS_COPY } from '../i18n/copy/news';
 
 interface Props {
   cards: readonly FeedCard[];
@@ -24,14 +28,20 @@ interface Props {
    * (второго заголовка нет, решение 055), на главной — под h2 блока.
    */
   heading?: 'h2' | 'h3';
+  /** Язык страницы (решение 063) */
+  lang?: Lang;
 }
 
-const { cards, heading = 'h3' } = Astro.props;
+const { cards, heading = 'h3', lang = 'uk' } = Astro.props;
 const Heading = heading;
+const copy = NEWS_COPY[lang] ?? NEWS_COPY.uk;
+const CYRILLIC = /[\u0400-\u04ff]/u;
+/** Язык названия источника: кириллица — украинский */
+const sourceLang = (name: string): 'uk' | undefined => (CYRILLIC.test(name) ? 'uk' : undefined);
 ---
 
 <ul class="grid grid--3 grid--even list-bare">
-  {cards.map((card) => (
+  {cards.map((card, i) => (
     <li class="card card--feed">
       {(() => {
         const photo = feedPhoto(card.imagePath);
@@ -47,7 +57,9 @@ const Heading = heading;
               quality={70}
               loading="lazy"
             />
-            <figcaption class="card__credit">Фото: {card.source}</figcaption>
+            <figcaption class="card__credit">
+              {copy.photo}: <span lang={sourceLang(card.source)}>{card.source}</span>
+            </figcaption>
           </figure>
         ) : (
           <div class="card__media" aria-hidden="true">
@@ -64,25 +76,29 @@ const Heading = heading;
           </div>
         );
       })()}
-      <Heading class="card__title card__clamp" lang={card.lang}>
+      <Heading class="card__title card__clamp" lang={card.lang} id={`feed-t-${i}`}>
         {card.title}
       </Heading>
       <p class="card__text card__clamp card__excerpt" lang={card.lang}>
         {card.excerpt ?? ''}
       </p>
       <p class="card__meta">
-        {card.source} · <time datetime={card.isoDate}>{card.date}</time>
-        {card.lang !== 'uk' && (
+        <span lang={sourceLang(card.source)}>{card.source}</span> ·{' '}
+        <time datetime={card.isoDate}>{card.date}</time>
+        {/* На английской странице язык публикаций назван один раз, в пояснении
+            ленты: метка на каждой карточке удлиняла страницу сверх украинской
+            (Закон № 2704-VIII, ст. 27 ч. 6; `lang:check`). */}
+        {lang === 'uk' && card.lang !== 'uk' && (
           <>
             {' '}
-            · <span class="tag">{card.langLabel}</span>
+            · <span class="tag">{copy.langLabels[card.lang]}</span>
           </>
         )}
       </p>
       <p class="card__actions">
         {card.translateUrl ? (
           <a class="ext" href={card.translateUrl} target="_blank" rel="noopener noreferrer">
-            Машинний переклад (Google)
+            {copy.machineTranslation}
           </a>
         ) : (
           <span></span>
@@ -92,9 +108,13 @@ const Heading = heading;
           href={card.url}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Детальніше: ${card.title}`}
+          {...(lang === 'uk'
+            ? { 'aria-label': `${copy.more}: ${card.title}` }
+            : // Имя «Read more <заголовок>» из двух элементов: заголовок остаётся
+              // в своём `lang`, без кириллицы в атрибуте английской страницы.
+              { 'aria-labelledby': `feed-m-${i} feed-t-${i}` })}
         >
-          Детальніше
+          <span id={`feed-m-${i}`}>{copy.more}</span>
         </a>
       </p>
     </li>

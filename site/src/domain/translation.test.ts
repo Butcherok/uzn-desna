@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import type { Contact, Enterprise, LangText, Leader, Service } from '@uzn/shared';
+import type {
+  Contact,
+  Enterprise,
+  LangText,
+  Leader,
+  PublicDoc,
+  Service,
+  Vacancy,
+} from '@uzn/shared';
 import { englishPages, lacksEnglish, missingEnglish, type TranslationInput } from './translation';
 import { EN_SECTIONS } from '../i18n/lang';
 
@@ -30,7 +38,17 @@ const service = {
   order: 1,
 } as unknown as Service;
 
-const ALL_COPY = { '/': true, '/about/': true, '/services/': true, '/contacts/': true } as const;
+const ALL_COPY = {
+  '/': true,
+  '/about/': true,
+  '/about/public-info/': true,
+  '/tenders/': true,
+  '/jobs/': true,
+  '/services/': true,
+  '/contacts/': true,
+  '/news/': true,
+  '/accessibility/': true,
+} as const;
 
 function input(overrides: Partial<TranslationInput> = {}): TranslationInput {
   return {
@@ -54,10 +72,31 @@ describe('lacksEnglish', () => {
 });
 
 describe('englishPages — нет перевода, нет страницы (ТЗ 4.13)', () => {
-  it('всё переведено — четыре страницы', () => {
-    expect([...englishPages(EN_SECTIONS, input())].sort()).toEqual(
-      ['/', '/about/', '/contacts/', '/services/'].sort(),
+  it('всё переведено — все разделы (решение 063)', () => {
+    expect([...englishPages(EN_SECTIONS, input())].sort()).toEqual([...EN_SECTIONS].sort());
+  });
+
+  it('вакансия, документ или пояснение без перевода — нет только своей страницы (решение 063)', () => {
+    const vacancy = {
+      position: t('Озеленювач'),
+      requirements: t('Догляд', 'Care'),
+    } as unknown as Vacancy;
+    const doc = {
+      title: t('Статут', 'Statute'),
+      normRef: t('Статут у чинній редакції'),
+      publishedWhere: 'request',
+      featured: false,
+      order: 1,
+    } as unknown as PublicDoc;
+    const pages = englishPages(
+      EN_SECTIONS,
+      input({ vacancies: [vacancy], publicDocs: [doc], notes: { news: t('Новини') } }),
     );
+    expect(pages.has('/jobs/')).toBe(false);
+    expect(pages.has('/about/public-info/')).toBe(false);
+    expect(pages.has('/news/')).toBe(false);
+    expect(pages.has('/tenders/')).toBe(true);
+    expect(pages.has('/accessibility/')).toBe(true);
   });
 
   it('одна услуга без перевода — нет только «Послуг»', () => {
@@ -80,7 +119,7 @@ describe('englishPages — нет перевода, нет страницы (Т�
   it('нет английских текстов страницы — страницы нет', () => {
     const pages = englishPages(EN_SECTIONS, input({ copy: { ...ALL_COPY, '/about/': false } }));
     expect(pages.has('/about/')).toBe(false);
-    expect(pages.size).toBe(3);
+    expect(pages.size).toBe(EN_SECTIONS.length - 1);
   });
 
   it('без английской главной английской версии нет вовсе: переключателю некуда вести', () => {

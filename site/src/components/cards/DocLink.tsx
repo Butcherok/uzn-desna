@@ -12,9 +12,12 @@ export type DocTarget =
 export interface DocLinkProps {
   label: string;
   target: DocTarget;
+  /** Подпись даты и язык её записи — для английской страницы (решение 063) */
+  updatedLabel?: string | undefined;
+  lang?: 'uk' | 'en' | undefined;
 }
 
-export function DocLink({ label, target }: DocLinkProps) {
+export function DocLink({ label, target, updatedLabel = 'оновлено', lang = 'uk' }: DocLinkProps) {
   if (target.kind === 'file') {
     return (
       <>
@@ -23,7 +26,12 @@ export function DocLink({ label, target }: DocLinkProps) {
         </a>{' '}
         <span>
           ({target.fileKind}
-          {target.updatedAt && <>, оновлено {formatDate(target.updatedAt)}</>})
+          {target.updatedAt && (
+            <>
+              , {updatedLabel} {formatDate(target.updatedAt, lang)}
+            </>
+          )}
+          )
         </span>
       </>
     );

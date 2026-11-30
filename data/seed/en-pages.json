@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "approvedAt": "2026-11-30",
+  "approvedBy": "Замовник (Шкляр Р.П.), построчно, черновик від 30.11.2026 (feat/en-pages)",
+  "items": [
+    {
+      "kind": "public-docs",
+      "key": "info-reference",
+      "path": ["title"],
+      "uk": "Інформаційна довідка про підприємство",
+      "en": "Information note on the enterprise"
+    },
+    {
+      "kind": "public-docs",
+      "key": "info-reference",
+      "path": ["normRef"],
+      "uk": "Цілі діяльності підприємства",
+      "en": "Purpose of the enterprise"
+    },
+    {
+      "kind": "public-docs",
+      "key": "financial-statements",
+      "path": ["title"],
+      "uk": "Фінансова звітність, фінансові плани, аудиторські звіти",
+      "en": "Financial statements, financial plans, audit reports"
+    },
+    {
+      "kind": "public-docs",
+      "key": "financial-statements",
+      "path": ["normRef"],
+      "uk": "Квартальна та річна фінансова звітність підприємства за останні три роки",
+      "en": "Quarterly and annual financial statements for the last three years"
+    },
+    {
+      "kind": "public-docs",
+      "key": "audit-reports",
+      "path": ["title"],
+      "uk": "Аудиторські звіти",
+      "en": "Audit reports"
+    },
+    {
+      "kind": "public-docs",
+      "key": "audit-reports",
+      "path": ["normRef"],
+      "uk": "Аудиторські висновки щодо річної фінансової звітності за останні три роки, якщо аудит проводився",
+      "en": "Auditor’s opinions on the annual financial statements for the last three years, where an audit was carried out"
+    },
+    {
+      "kind": "public-docs",
+      "key": "statute",
+      "path": ["title"],
+      "uk": "Статут підприємства",
+      "en": "Statute"
+    },
+    {
+      "kind": "public-docs",
+      "key": "statute",
+      "path": ["normRef"],
+      "uk": "Статут підприємства у чинній редакції та попередні редакції",
+      "en": "Current and previous versions of the statute"
+    },
+    {
+      "kind": "public-docs",
+      "key": "director-biography",
+      "path": ["title"],
+      "uk": "Біографічна довідка керівника",
+      "en": "Director’s biography"
+    },
+    {
+      "kind": "public-docs",
+      "key": "director-biography",
+      "path": ["normRef"],
+      "uk": "Біографічна довідка керівника підприємства з урахуванням вимог законодавства про захист персональних даних",
+      "en": "Biography of the director, subject to personal data protection law"
+    },
+    {
+      "kind": "public-docs",
+      "key": "director-annual-reports",
+      "path": ["title"],
+      "uk": "Річні звіти керівника",
+      "en": "Director’s annual reports"
+    },
+    {
+      "kind": "public-docs",
+      "key": "director-annual-reports",
+      "path": ["normRef"],
+      "uk": "Річні звіти керівника підприємства",
+      "en": "Annual reports of the director"
+    },
+    {
+      "kind": "public-docs",
+      "key": "director-remuneration",
+      "path": ["title"],
+      "uk": "Інформація про оплату праці",
+      "en": "Pay information"
+    },
+    {
+      "kind": "public-docs",
+      "key": "director-remuneration",
+      "path": ["normRef"],
+      "uk": "Структура, принципи формування та розмір винагороди керівника підприємства",
+      "en": "Structure, principles and amount of the director’s remuneration"
+    },
+    {
+      "kind": "public-docs",
+      "key": "governing-body-decisions",
+      "path": ["title"],
+      "uk": "Рішення органу управління щодо підприємства",
+      "en": "Decisions of the governing body concerning the enterprise"
+    },
+    {
+      "kind": "public-docs",
+      "key": "governing-body-decisions",
+      "path": ["normRef"],
+      "uk": "Рішення органу управління щодо підприємства",
+      "en": "Decisions of the governing body concerning the enterprise"
+    },
+    {
+      "kind": "public-docs",
+      "key": "risk-description",
+      "path": ["title"],
+      "uk": "Опис істотних факторів ризику",
+      "en": "Material risk factors"
+    },
+    {
+      "kind": "public-docs",
+      "key": "risk-description",
+      "path": ["normRef"],
+      "uk": "Опис істотних передбачуваних факторів ризику та заходів щодо управління ними",
+      "en": "Material foreseeable risk factors and how they are managed"
+    },
+    {
+      "kind": "public-docs",
+      "key": "edata-agreements",
+      "path": ["title"],
+      "uk": "Реєстр договорів на порталі Є-data",
+      "en": "Contract register on the E-data portal"
+    },
+    {
+      "kind": "public-docs",
+      "key": "edata-agreements",
+      "path": ["normRef"],
+      "uk": "Відомості про договори, інформація про які підлягає оприлюдненню за Законом № 183-VIII",
+      "en": "Contracts subject to publication under Law No. 183-VIII"
+    },
+    {
+      "kind": "public-docs",
+      "key": "edata-transactions",
+      "path": ["title"],
+      "uk": "Трансакції підприємства на порталі Є-data",
+      "en": "Enterprise transactions on the E-data portal"
+    },
+    {
+      "kind": "public-docs",
+      "key": "edata-transactions",
+      "path": ["normRef"],
+      "uk": "Операції та зобов'язання підприємства з бюджетом, з державними та комунальними підприємствами, установами, організаціями",
+      "en": "Transactions and obligations with the budget and with state and municipal enterprises, institutions and organisations"
+    },
+    {
+      "kind": "public-docs",
+      "key": "strategic-plan",
+      "path": ["title"],
+      "uk": "Стратегічний план розвитку на 2026–2028 роки",
+      "en": "Strategic development plan for 2026–2028"
+    },
+    {
+      "kind": "public-docs",
+      "key": "prozorro-tenders",
+      "path": ["title"],
+      "uk": "Закупівлі підприємства у Prozorro",
+      "en": "Our procurement in Prozorro"
+    },
+    {
+      "kind": "vacancies",
+      "key": "ozeleniuvach",
+      "path": ["position"],
+      "uk": "Озеленювач",
+      "en": "Gardener (green spaces)"
+    },
+    {
+      "kind": "vacancies",
+      "key": "ozeleniuvach",
+      "path": ["requirements"],
+      "uk": "Догляд за парками, скверами та вуличними зеленими насадженнями. Офіційне працевлаштування, графік Пн–Пт 08:00–17:00.",
+      "en": "Maintaining parks, public gardens and street planting. Formal employment, Mon–Fri 08:00–17:00."
+    },
+    {
+      "kind": "vacancies",
+      "key": "operator-kotelni",
+      "path": ["position"],
+      "uk": "Оператор котельні",
+      "en": "Boiler house operator"
+    },
+    {
+      "kind": "vacancies",
+      "key": "operator-kotelni",
+      "path": ["unit"],
+      "uk": "Котельня, вул. Героїв Енергетиків, 26",
+      "en": "Boiler house, 26 Heroiv Enerhetykiv St"
+    },
+    {
+      "kind": "vacancies",
+      "key": "operator-kotelni",
+      "path": ["requirements"],
+      "uk": "Обслуговування обладнання котельні, контроль параметрів систем опалення, дотримання правил техніки безпеки. Досвід необов'язковий. Графік доба через три, на опалювальний сезон.",
+      "en": "Operating boiler house equipment, monitoring heating system parameters and following safety rules. No experience required. 24 hours on, 72 hours off, for the heating season."
+    },
+    {
+      "kind": "vacancies",
+      "key": "robitnyk-kompleksnoho-obsluhovuvannia",
+      "path": ["position"],
+      "uk": "Робітник з комплексного обслуговування й ремонту будинків",
+      "en": "Building maintenance and repair worker"
+    },
+    {
+      "kind": "vacancies",
+      "key": "robitnyk-kompleksnoho-obsluhovuvannia",
+      "path": ["requirements"],
+      "uk": "Виготовлення, ремонт і монтаж лав, урн та інших елементів благоустрою в парках і скверах, ремонт будівель і споруд. Базова загальна середня освіта; знання столярних робіт — перевага.",
+      "en": "Making, repairing and installing benches, bins and other park furniture in parks and public gardens; repairing buildings and structures. Basic secondary education; carpentry skills an advantage."
+    },
+    {
+      "kind": "static-blocks",
+      "key": "news.feed.note",
+      "path": ["text"],
+      "uk": "Новини підприємства, мережі «Київзеленбуд» та публікації інших джерел про парки, сквери, озеленення й міські зелені зони — з Києва, України та світу. Заголовки подано мовою оригіналу. Машинний переклад іншомовних публікацій робить Google Перекладач на своєму сайті. «Детальніше» відкриває публікацію на сайті джерела.",
+      "en": "News from the enterprise, the Kyivzelenbud network and other sources about parks, public gardens, greening and urban green spaces — from Kyiv, Ukraine and the world. Headlines are shown in the original language, mostly Ukrainian. “Read more” opens the publication on the source’s website."
+    },
+    {
+      "kind": "static-blocks",
+      "key": "public-info.note",
+      "path": ["text"],
+      "uk": "Документи підприємства оприлюднені на чинній сторінці підприємства та на державних порталах, тому тут ми даємо прямі посилання, а не копії файлів: так ви бачите чинну редакцію документа, а не стару копію. Нижче — повний перелік відомостей, які підприємство зобов'язане оприлюднювати за частиною 8 статті 60-2 Закону «Про місцеве самоврядування в Україні», і місце публікації кожної з них. Якщо документ ніде не оприлюднено, його можна отримати за запитом на інформацію.",
+      "en": "The enterprise’s documents are published on its current page and on government portals, so we link to them directly rather than keep copies: that way you always see the current version. The documents themselves are in Ukrainian. Below is the full list of information the enterprise must publish under Article 60-2(8) of the Law of Ukraine “On Local Self-Government in Ukraine”, and where each item is published. Anything not published can be obtained through a request for information."
+    }
+  ]
+}

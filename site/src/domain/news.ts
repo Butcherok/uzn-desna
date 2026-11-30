@@ -50,6 +50,7 @@ export function feedCards(
   file: FeedFile,
   limit: number = Number.POSITIVE_INFINITY,
   hidden: ReadonlySet<string> = new Set(),
+  pageLang: 'uk' | 'en' = 'uk',
 ): FeedCard[] {
   return file.items
     .filter((item) => !hidden.has(item.urlKey))
@@ -63,12 +64,13 @@ export function feedCards(
         url: item.url,
         title: item.title,
         source: item.sourceName,
-        date: formatDate(isoDate),
+        date: formatDate(isoDate, pageLang),
         isoDate,
         lang: item.lang,
-        langLabel: LANG_LABELS[item.lang],
+        langLabel: LANG_LABELS[item.lang], // украинская подпись; английскую даёт страница
         excerpt: item.excerpt,
-        translateUrl: item.lang === 'uk' ? null : translateUrl(item.url),
+        // На английской странице ссылки переводчика нет (ТЗ 4.8; решение 063).
+        translateUrl: pageLang === 'uk' && item.lang !== 'uk' ? translateUrl(item.url) : null,
         imagePath: item.imagePath,
       };
     });

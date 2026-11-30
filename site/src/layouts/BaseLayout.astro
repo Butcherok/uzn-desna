@@ -15,7 +15,7 @@ import { breadcrumbJsonLd, breadcrumbsFor } from '../domain/breadcrumbs';
 import { INDEXING_ENABLED, NAV, OG_IMAGE_ALT, SITE_NAME, withBase } from '../config/site';
 import { HTML_LANG, OG_LOCALE, localizedPath, type Lang } from '../i18n/lang';
 import { UI } from '../i18n/ui';
-import { hasEnglish } from '../i18n/availability';
+import { englishNav, hasEnglish } from '../i18n/availability';
 import headFontUrl from '../fonts/fixel-display-cyrlat-var.woff2?url';
 import { createHash } from 'node:crypto';
 import themeBoot from '../theme/boot.js?raw';
@@ -108,7 +108,11 @@ const robots = !INDEXING_ENABLED ? 'noindex, nofollow' : indexable ? null : 'noi
  * Навигационная цепочка — только у подпунктов меню (решение 054); вместе с
  * ней — разметка `BreadcrumbList`.
  */
-const crumbs = errorPage || lang !== 'uk' ? [] : breadcrumbsFor(NAV, path);
+const crumbs = errorPage
+  ? []
+  : breadcrumbsFor(lang === 'uk' ? NAV : englishNav(NAV, ui.sections), path, ui.sections['/']).map(
+      (crumb) => ({ ...crumb, path: localizedPath(crumb.path, lang) }),
+    );
 const structured = [jsonLd, crumbs.length ? breadcrumbJsonLd(crumbs, absolute) : undefined].filter(
   (item): item is Record<string, unknown> => item !== undefined,
 );
