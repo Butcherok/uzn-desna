@@ -56,6 +56,8 @@ export type Field =
       maxItems: number;
       /** Состав пунктов задан: без «Додати» и «Прибрати» (источники ленты). */
       fixed?: boolean;
+      /** Порядок пунктов важен: кнопки «Вище» и «Нижче» (галерея, решение 060). */
+      movable?: boolean;
       itemLabel: string;
     })
   /** Перечень корней словаря: по одному в строке. */
@@ -447,6 +449,88 @@ const FORMS: Record<Kind, readonly Field[]> = {
     },
   ],
 
+  'green-zones': [
+    {
+      name: 'title',
+      type: 'lang',
+      max: 150,
+      required: true,
+      label: 'Назва',
+      hint: 'Як на табличці або в рішенні міста. Видно на картці й заголовком сторінки об’єкта.',
+    },
+    {
+      name: 'kind',
+      type: 'enum',
+      required: true,
+      label: 'Тип',
+      hint: 'Куди потрапить об’єкт: «Парки» чи «Сквери». Паркова зона — до скверів.',
+      options: [
+        { value: 'park', label: 'Парк' },
+        { value: 'square', label: 'Сквер або паркова зона' },
+      ],
+    },
+    {
+      name: 'address',
+      type: 'lang',
+      max: 200,
+      required: true,
+      label: 'Адреса або орієнтир',
+      hint: 'Наприклад, «вул. Мілютенка, 28» або «між просп. Червоної Калини і вул. Оноре де Бальзака».',
+    },
+    {
+      name: 'areaHa',
+      type: 'number',
+      min: 0.0001,
+      max: 100_000,
+      digits: 6,
+      unit: 'га',
+      label: 'Площа',
+      hint: 'У гектарах, як у документах: 9,87 або 0,2813. Видно під назвою.',
+    },
+    {
+      name: 'mapUrl',
+      type: 'url',
+      max: 500,
+      label: 'Посилання на мапу',
+      hint: 'Відкрийте об’єкт у Google Maps, натисніть «Поділитися» → «Копіювати посилання» і вставте сюди. Видно під назвою як «На мапі».',
+    },
+    {
+      name: 'gallery',
+      type: 'group',
+      maxItems: 12,
+      movable: true,
+      itemLabel: 'Фото',
+      label: 'Фотогалерея',
+      hint: 'До 12 фото. Перше фото — обкладинка картки. Лише власні знімки підприємства або знімки з дозволом на використання.',
+      fields: [
+        {
+          name: 'photoPath',
+          type: 'file',
+          entity: 'green-zones',
+          accept: 'image',
+          required: true,
+          label: 'Фото',
+          hint: '',
+        },
+        {
+          name: 'photoAlt',
+          type: 'lang',
+          max: 150,
+          label: 'Опис для незрячих',
+          hint: 'Необов’язково. Без опису сайт підставить «Назва — фото 3 з 12».',
+        },
+      ],
+    },
+    {
+      name: 'description',
+      type: 'lang',
+      max: 4000,
+      multiline: true,
+      rich: 'field',
+      label: 'Опис',
+      hint: 'Історія, інфраструктура, цікаве. До 4000 знаків; на сторінці одразу видно перші абзаци (до 1200 знаків), решта — за кнопкою «Читати повністю».',
+    },
+  ],
   vacancies: [
     {
       name: 'position',

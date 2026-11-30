@@ -10,6 +10,8 @@
 import { parseStoredPhone, type PublishedWhere } from '@uzn/shared';
 import { isProcurement, PLACE_TAGS } from '../../../site/src/domain/public-docs';
 import { isExpired } from '../../../site/src/domain/vacancies';
+import { areaLabel } from '../../../site/src/domain/green-zones';
+import { parseFormNumber } from './form-values';
 import { formFields, type Field } from './forms';
 import type { FormState, FormValue, Lang } from './form-values';
 import type { Kind } from './kinds';
@@ -39,6 +41,14 @@ export type PreviewCard =
       phone: string;
     }
   | { type: 'doc'; title: string; target: PreviewDocTarget; place: string }
+  | {
+      type: 'green-zone';
+      title: string;
+      address: string;
+      kindLabel: string;
+      area?: string | undefined;
+      photo?: { src: string; alt: string } | undefined;
+    }
   | {
       type: 'contact';
       purpose: string;
@@ -86,6 +96,7 @@ export const PREVIEW_KINDS: ReadonlySet<Kind> = new Set<Kind>([
   'vacancies',
   'public-docs',
   'contacts',
+  'green-zones',
 ]);
 
 export const hasPreview = (kind: Kind): boolean => PREVIEW_KINDS.has(kind);
@@ -258,6 +269,35 @@ export function previewOf(kind: Kind, form: FormState, ctx: PreviewContext): Pre
         info.push('Картка стоїть у блоці «Закупівлі та договори» сторінки «Публічна інформація».');
       }
       card = { type: 'doc', title, target, place: where ? PLACE_TAGS[where] : '' };
+      break;
+    }
+
+    case 'green-zones': {
+      langNames = ['title', 'address', 'description'];
+      const title = need('title', text('title'));
+      const address = need('address', text('address'));
+      const kind = str(form['kind']);
+      if (!kind) need('kind', '');
+      const areaHa = parseFormNumber(str(form['areaHa']));
+      const items = Array.isArray(form['gallery']) ? form['gallery'] : [];
+      const cover = items[0] as Record<string, FormValue> | undefined;
+      const coverPath = cover ? str(cover['photoPath']) : '';
+      if (!coverPath) {
+        info.push(
+          'Фото немає — на картці буде малюнок замість фото. Перше фото галереї стає обкладинкою.',
+        );
+      }
+      if (!str(form['mapUrl'])) {
+        info.push('Посилання «На мапі» не буде: поле порожнє, на сторінці лишиться тільки адреса.');
+      }
+      card = {
+        type: 'green-zone',
+        title,
+        address,
+        kindLabel: kind === 'park' ? 'Парк' : 'Сквер',
+        area: areaHa === null ? undefined : areaLabel({ areaHa }),
+        photo: coverPath ? { src: ctx.fileUrl(coverPath), alt: '' } : undefined,
+      };
       break;
     }
 

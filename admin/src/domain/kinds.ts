@@ -15,7 +15,13 @@ export interface User {
 }
 
 export type ListKind =
-  'contacts' | 'leaders' | 'services' | 'public-docs' | 'vacancies' | 'static-blocks';
+  | 'contacts'
+  | 'leaders'
+  | 'services'
+  | 'public-docs'
+  | 'vacancies'
+  | 'green-zones'
+  | 'static-blocks';
 
 export type SingletonKind = 'enterprise' | 'feed-rules';
 
@@ -82,6 +88,12 @@ export const SECTIONS: readonly Section[] = [
     'Перелік документів — сторінка «Публічна інформація».',
   ),
   list('vacancies', 'Вакансії', 'Додати вакансію', 'Оголошення — сторінка «Вакансії».'),
+  list(
+    'green-zones',
+    'Зелені зони',
+    'Додати об’єкт',
+    'Парки й сквери — розділ «Зелені зони». Порожній перелік — розділу в меню немає.',
+  ),
   list(
     'static-blocks',
     'Тексти сторінок',
@@ -169,6 +181,7 @@ export function titleOf(kind: Kind, data: Record<string, unknown>): string {
       return [uk(data['fullName']), uk(data['position'])].filter(Boolean).join(' · ');
     case 'services':
     case 'public-docs':
+    case 'green-zones':
       return uk(data['title']);
     case 'vacancies':
       return uk(data['position']);

@@ -455,6 +455,11 @@ textarea {
   font-weight: 600;
   padding: 0 var(--s-2);
 }
+.group__move {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
 
 .service {
   border-top: var(--bw) solid var(--c-line);

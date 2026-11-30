@@ -2,6 +2,7 @@ import {
   contactSchema,
   enterpriseSchema,
   feedRulesSchema,
+  greenZoneSchema,
   leaderSchema,
   publicDocSchema,
   serviceSchema,
@@ -92,6 +93,12 @@ export const KINDS: readonly KindDef[] = [
     kind: 'public-docs',
     label: 'Публічна інформація',
     schema: asRecord(publicDocSchema),
+    titleField: 'title',
+  }),
+  list({
+    kind: 'green-zones',
+    label: 'Зелені зони',
+    schema: asRecord(greenZoneSchema),
     titleField: 'title',
   }),
   list({

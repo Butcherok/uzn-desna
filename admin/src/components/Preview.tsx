@@ -14,6 +14,7 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { ContactRow } from '../../../site/src/components/cards/ContactRow';
 import { DocCard } from '../../../site/src/components/cards/DocCard';
+import { GreenZoneCard } from '../../../site/src/components/cards/GreenZoneCard';
 import { LeaderCard } from '../../../site/src/components/cards/LeaderCard';
 import { ServiceCard } from '../../../site/src/components/cards/ServiceCard';
 import { VacancyCard } from '../../../site/src/components/cards/VacancyCard';
@@ -72,6 +73,19 @@ function Card({ card }: { card: PreviewCard }) {
       return (
         <ul className="list-bare">
           <DocCard title={card.title} target={card.target} place={card.place} />
+        </ul>
+      );
+    case 'green-zone':
+      return (
+        <ul className="list-bare">
+          <GreenZoneCard
+            title={card.title}
+            href="#"
+            address={card.address}
+            kindLabel={card.kindLabel}
+            area={card.area}
+            photo={card.photo}
+          />
         </ul>
       );
     case 'contact':

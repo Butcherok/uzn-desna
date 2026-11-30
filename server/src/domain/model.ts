@@ -81,6 +81,7 @@ export const CONTENT_KINDS = [
   'services',
   'vacancies',
   'public-docs',
+  'green-zones',
   'static-blocks',
   'enterprise',
   'feed-rules',

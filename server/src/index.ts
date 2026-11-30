@@ -10,8 +10,13 @@ import { BOOTSTRAP_MESSAGES, bootstrapOwner } from './domain/bootstrap.js';
 import { backfillContent } from './domain/content-backfill.js';
 import { backfillTranslations } from './domain/translation-backfill.js';
 import { purgeRetiredContent } from './domain/content-retired.js';
-import { mediaPathsIn, seedContent } from './domain/content-seed.js';
-import { EN_CONTENT, INITIAL_DATA } from './gateway/initial-data.js';
+import { mediaPathsIn, seedContent, seedKindOnce } from './domain/content-seed.js';
+import {
+  EN_CONTENT,
+  GREEN_ZONES_SEED,
+  GREEN_ZONES_SEED_ID,
+  INITIAL_DATA,
+} from './gateway/initial-data.js';
 import { MongoStore } from './gateway/mongo-store.js';
 import { fileURLToPath } from 'node:url';
 import { loadAdminAssets } from './gateway/admin-assets.js';
@@ -52,7 +57,7 @@ async function main(): Promise<void> {
       runner: createRunner(config.publish, (m) => warn(m)),
       // Тот же токен: право Actions покрывает все рабочие процессы репозитория.
       backupRunner: createRunner({ ...config.publish, workflow: BACKUP_WORKFLOW }, (m) => warn(m)),
-      repoMedia: mediaPathsIn(INITIAL_DATA),
+      repoMedia: mediaPathsIn({ ...INITIAL_DATA, 'green-zones': GREEN_ZONES_SEED }),
       feedSource: new GitHubFeedSource({
         url: feedUrlOf(config.publish.repository),
         warn: (m) => warn(m),
@@ -88,6 +93,14 @@ async function main(): Promise<void> {
       if (Object.keys(backfilled).length > 0) app.log.info({ backfilled }, 'content backfilled');
       const translated = await backfillTranslations(store, EN_CONTENT, new Date());
       if (translated) app.log.info({ translated }, 'english texts backfilled');
+      const zones = await seedKindOnce(
+        store,
+        GREEN_ZONES_SEED_ID,
+        'green-zones',
+        GREEN_ZONES_SEED.items,
+        new Date(),
+      );
+      if (zones !== null) app.log.info({ greenZones: zones }, 'green zones seeded');
     } catch (err) {
       const delay = RETRY_DELAYS_MS[Math.min(attempt, RETRY_DELAYS_MS.length - 1)] ?? 60_000;
       app.log.warn({ err, retryInMs: delay }, 'database preparation failed, will retry');
