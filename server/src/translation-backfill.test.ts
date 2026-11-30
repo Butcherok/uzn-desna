@@ -49,6 +49,8 @@ describe('backfillTranslations', () => {
     const translate = log.items.filter((e) => e.action === 'content.translate');
     expect(translate).toHaveLength(1 + 1 + 25 + 5);
     expect(translate.every((e) => e.userId === null && e.result === 'ok')).toBe(true);
+    // У записи есть название для «Що саме»; у «Підприємства» (синглтон) — нет.
+    expect(translate.filter((e) => typeof e.details['title'] === 'string')).toHaveLength(31);
     expect(await store.listBackfills()).toContain(TRANSLATION_BACKFILL_ID);
 
     // Повторный запуск — ничего.
@@ -84,7 +86,11 @@ describe('backfillTranslations', () => {
     const entry = (await store.listLog({ skip: 0, limit: 100 })).items.find(
       (e) => e.action === 'content.translate' && e.entityId === got.id,
     );
-    expect(entry?.details).toEqual({ fields: 'group', skipped: 'summary' });
+    expect(entry?.details).toEqual({
+      title: 'Влаштування та відновлення газонів',
+      fields: 'group',
+      skipped: 'summary',
+    });
   });
 
   it('waits for the next start on an empty database or a concurrent edit', async () => {

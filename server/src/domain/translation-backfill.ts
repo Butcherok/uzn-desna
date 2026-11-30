@@ -46,6 +46,16 @@ function langAt(
     : undefined;
 }
 
+/** `{ title }` — украинское название записи по полю `titleField`; у синглтона его нет. */
+function titleOf(
+  kind: TranslationSeedItem['kind'],
+  data: Record<string, unknown>,
+): { title?: string } {
+  const field = kindDef(kind).titleField;
+  const title = field ? (data[field] as { uk?: unknown } | undefined)?.uk : undefined;
+  return typeof title === 'string' ? { title } : {};
+}
+
 export async function backfillTranslations(
   store: Store,
   seed: TranslationSeed,
@@ -105,6 +115,8 @@ export async function backfillTranslations(
       entityId: record.id,
       result: 'ok',
       details: {
+        // Название записи для «Що саме» в журнале (ТЗ 9.7, п. 4), как у правок из админки.
+        ...titleOf(kind, record.data),
         fields: fields.join(', '),
         ...(skipped.length > 0 ? { skipped: skipped.map((l) => l.split('/')[2]).join(', ') } : {}),
       },
