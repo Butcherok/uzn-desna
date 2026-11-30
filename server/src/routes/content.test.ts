@@ -142,11 +142,14 @@ describe('access', () => {
     expect(down.json().error.code).toBe('DB_UNAVAILABLE');
   });
 
-  it('green-zones and equipment are not served yet (version 3)', async () => {
+  it('serves green-zones; equipment is not served yet (version 3)', async () => {
     const ctx = await setup();
-    for (const url of ['/api/v1/green-zones', '/api/v1/equipment']) {
-      expect((await ctx.as('owner')({ method: 'GET', url })).statusCode).toBe(404);
-    }
+    expect((await ctx.as('editor')({ method: 'GET', url: '/api/v1/green-zones' })).statusCode).toBe(
+      200,
+    );
+    expect((await ctx.as('owner')({ method: 'GET', url: '/api/v1/equipment' })).statusCode).toBe(
+      404,
+    );
   });
 });
 

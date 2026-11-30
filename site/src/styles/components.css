@@ -871,3 +871,73 @@ a.pager__link:hover { background: var(--c-pale); color: var(--c-ink); }
 .grid.list-bare li + li { margin-top: 0; }
 
 .lead { font-size: var(--fs-lead); line-height: 1.5; }
+
+/* ---------- «Зелені зони» (ТЗ 4.11; решение 060) ----------
+   Перечень: переключатель «Усі · Парки · Сквери» — ссылки-кнопки, текущая
+   залита (`aria-current`); карточка-ссылка с обложкой 4:3 во всю ширину.
+   Объект: название по центру, строка «адреса · площа · На мапі», карусель
+   с кадром 4:3 (фото целиком на светлом поле — портретные не обрезаются),
+   описание с раскрытием `<details>`. */
+.zone-filter { margin-block: var(--s-4) var(--s-6); }
+.zone-filter__list { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.zone-filter__list li + li { margin-top: 0; }
+.zone-filter__count { margin-left: var(--s-1); font-weight: 400; }
+
+.card--zone { padding: 0 0 var(--card-pad); overflow: hidden; gap: var(--s-2); height: 100%; }
+.card--zone > :not(.card__media) { margin-inline: var(--card-pad); }
+.card--zone .card__title { margin-top: var(--s-2); font-size: var(--fs-h4); line-height: var(--lh-head); }
+.card--zone .card__meta { padding-top: var(--s-1); }
+.card__media--zone { aspect-ratio: 4 / 3; }
+
+.zone__back { margin: 0 0 var(--s-2); }
+.zone__title { text-align: center; }
+.zone__meta {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-1) var(--s-4);
+  margin: var(--s-2) auto var(--s-6); text-align: center; color: var(--c-deep);
+}
+
+.gallery { max-width: 800px; margin: 0 auto var(--s-6); }
+.gallery__track {
+  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  border-radius: var(--r-md); background: var(--c-pale);
+  scrollbar-width: thin;
+}
+.gallery__track:focus-visible { outline: var(--focus-w) solid var(--c-focus); outline-offset: var(--focus-offset); }
+.gallery__list { display: flex; }
+.gallery__list li + li { margin-top: 0; }
+.gallery__slide { flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 4 / 3; }
+.gallery__slide img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.gallery--empty .card__media { border-radius: var(--r-md); overflow: hidden; }
+.gallery__nav {
+  display: flex; align-items: center; justify-content: center; gap: var(--s-4);
+  margin-top: var(--s-3);
+}
+.gallery__nav[hidden] { display: none; }
+.gallery__btn { min-width: var(--tap); font-size: 1.5rem; line-height: 1; }
+.gallery__btn:disabled { opacity: .45; cursor: default; }
+.gallery__count { min-width: 4.5em; text-align: center; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: no-preference) { .gallery__track { scroll-behavior: smooth; } }
+
+.zone__text { max-width: 72ch; margin-inline: auto; }
+.zone__more { margin-top: var(--s-3); }
+.zone__more > summary { list-style: none; width: fit-content; }
+.zone__more > summary::-webkit-details-marker { display: none; }
+.zone__more[open] > summary { order: 1; }
+.zone__more:not([open]) .zone__more-close,
+.zone__more[open] .zone__more-open { display: none; }
+.zone__more[open] { display: flex; flex-direction: column; }
+.zone__more[open] > summary { margin-top: var(--s-3); }
+
+.to-top { margin-top: var(--s-8); text-align: center; }
+.to-top a { display: inline-flex; align-items: center; min-height: var(--tap); }
+/* Отдельные ссылки, не слово в предложении: цель 44 px (ТЗ 11.1, п. 4) */
+.zone__back a, .zone__meta a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.zone__meta { align-items: center; }
+.gallery__btn { width: auto; flex: none; }
+.to-top { max-width: none; }
+/* Переключатель «Усі · Парки · Сквери» — в одну строку от 360 px, на 320 — в две */
+.zone-filter .btn {
+  width: auto; min-height: var(--tap); gap: 0;
+  padding: var(--s-2) var(--s-3); font-size: 1rem;
+}
+.zone-filter__list { gap: var(--s-2); }

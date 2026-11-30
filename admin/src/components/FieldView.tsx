@@ -331,6 +331,15 @@ function LangListInput(p: Props & { field: Extract<Field, { type: 'langList' }> 
   );
 }
 
+/** Пункт `i` на одно место выше (`-1`) или ниже (`1`); порядок остальных не меняется. */
+export function moveItem<T>(items: readonly T[], i: number, step: -1 | 1): T[] {
+  const j = i + step;
+  if (j < 0 || j >= items.length) return [...items];
+  const out = [...items];
+  [out[i], out[j]] = [out[j] as T, out[i] as T];
+  return out;
+}
+
 function GroupInput(p: Props & { field: Extract<Field, { type: 'group' }> }) {
   const items = (p.value as FormGroupItem[] | undefined) ?? [];
   const blank = (): FormGroupItem =>
@@ -364,6 +373,26 @@ function GroupInput(p: Props & { field: Extract<Field, { type: 'group' }> }) {
                 }
               />
             ))}
+            {p.field.movable && p.tab === 'uk' && items.length > 1 && (
+              <div className="group__move">
+                <button
+                  type="button"
+                  className="btn btn--quiet"
+                  disabled={i === 0}
+                  onClick={() => p.onChange(moveItem(items, i, -1))}
+                >
+                  Вище: {p.field.itemLabel.toLowerCase()} {i + 1}
+                </button>
+                <button
+                  type="button"
+                  className="btn btn--quiet"
+                  disabled={i === items.length - 1}
+                  onClick={() => p.onChange(moveItem(items, i, 1))}
+                >
+                  Нижче: {p.field.itemLabel.toLowerCase()} {i + 1}
+                </button>
+              </div>
+            )}
             {!p.field.fixed && p.tab === 'uk' && (
               <button
                 type="button"

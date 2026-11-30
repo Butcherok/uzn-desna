@@ -23,7 +23,7 @@ describe('admin routes', () => {
   });
 
   it('rejects unknown sections and singleton sub-pages', () => {
-    expect(parseRoute('/admin/green-zones').page).toBe('not-found');
+    expect(parseRoute('/admin/equipment').page).toBe('not-found');
     expect(parseRoute('/admin/enterprise/x').page).toBe('not-found');
     expect(parseRoute('/admin/enterprise/new').page).toBe('not-found');
     expect(parseRoute('/admin/a/b/c').page).toBe('not-found');

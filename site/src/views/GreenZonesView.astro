@@ -1,0 +1,107 @@
+---
+/**
+ * Перечень «Зелені зони району» (ТЗ 4.11; решение 060): переключатель
+ * «Усі · Парки · Сквери» — ссылками на три адреса, без JavaScript; карточки
+ * объектов — ссылки на их страницы. Раздел только на украинском (В3).
+ */
+import { getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { GreenZoneCard, type GreenZoneCardProps } from '../components/cards/GreenZoneCard';
+import { renderStatic } from '../components/cards/render-static';
+import { SITE_NAME, withBase } from '../config/site';
+import { greenZones } from '../gateway/data';
+import { greenZonePhoto } from '../gateway/media';
+import {
+  ZONE_FILTERS,
+  ZONES_PATH,
+  areaLabel,
+  zonePath,
+  zonesOf,
+  type ZoneFilter,
+} from '../domain/green-zones';
+
+interface Props {
+  filter: ZoneFilter['key'];
+}
+
+const { filter } = Astro.props;
+const current = ZONE_FILTERS.find((f) => f.key === filter) ?? ZONE_FILTERS[0]!;
+const zones = zonesOf(greenZones, filter);
+
+// Обложка — WebP 400 и 800 px, нарезанные сборкой (ТЗ 5.3); в перечне фото
+// декоративное: название рядом, `alt` пустой.
+const cards: GreenZoneCardProps[] = await Promise.all(
+  zones.map(async (zone) => {
+    const cover = zone.gallery?.[0];
+    let photo: GreenZoneCardProps['photo'];
+    if (cover) {
+      const image = await getImage({
+        src: greenZonePhoto(cover.photoPath),
+        width: 400,
+        height: 300,
+        densities: [1, 2],
+        format: 'webp',
+        quality: 70,
+        fit: 'cover',
+      });
+      photo = { src: image.src, srcSet: image.srcSet.attribute, alt: '' };
+    }
+    return {
+      title: zone.title.uk,
+      href: withBase(zonePath(zone)),
+      address: zone.address.uk,
+      kindLabel: zone.kind === 'park' ? 'Парк' : 'Сквер',
+      area: areaLabel(zone),
+      photo,
+    };
+  }),
+);
+
+const description =
+  filter === 'park'
+    ? 'Парки Деснянського району, які доглядає КП УЗН: адреси, площі, історія та фото.'
+    : filter === 'square'
+      ? 'Сквери й паркові зони Деснянського району, які доглядає КП УЗН: адреси, площі, історія та фото.'
+      : 'Парки й сквери Деснянського району, які доглядає КП УЗН: адреси, площі, історія та фото.';
+// У трёх адресов один `h1`; заголовки вкладки и выдачи — разные.
+const title =
+  filter === 'all' ? `Зелені зони — ${SITE_NAME}` : `${current.label} — Зелені зони — ${SITE_NAME}`;
+---
+
+<BaseLayout section="Зелені зони" path={current.path} description={description} title={title}>
+  <h1 id="top">Зелені зони</h1>
+  <p class="lead">Парки й сквери Деснянського району, які доглядає підприємство.</p>
+
+  <nav class="zone-filter" aria-label="Тип об’єкта">
+    <ul class="zone-filter__list list-bare">
+      {ZONE_FILTERS.map((f) => (
+        <li>
+          <a
+            class={f.key === filter ? 'btn' : 'btn btn--ghost'}
+            href={withBase(f.path)}
+            aria-current={f.key === filter ? 'page' : undefined}
+          >
+            {f.label}
+            <span class="zone-filter__count">({zonesOf(greenZones, f.key).length})</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  {cards.length === 0 ? (
+    <p>
+      У цьому переліку поки немає об’єктів. <a href={withBase(ZONES_PATH)}>Усі зелені зони</a>
+    </p>
+  ) : (
+    <ul class="grid grid--3 list-bare zone-grid">
+      {cards.map((card) => (
+        <Fragment set:html={renderStatic(GreenZoneCard, card)} />
+      ))}
+    </ul>
+  )}
+
+  <p class="to-top">
+    <a href="#top">↑ Нагору</a>
+  </p>
+</BaseLayout>

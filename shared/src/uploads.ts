@@ -12,6 +12,8 @@ import { slugify } from './format/translit.js';
 export const UPLOAD_TARGETS = {
   leaders: { field: 'photoPath', accept: 'image', titleField: 'fullName' },
   'public-docs': { field: 'filePath', accept: 'document', titleField: 'title' },
+  /** Поле — список снимков галереи: путь у каждого пункта в `photoPath` (решение 060). */
+  'green-zones': { field: 'gallery', accept: 'image', titleField: 'title' },
 } as const;
 
 export type UploadEntity = keyof typeof UPLOAD_TARGETS;
@@ -78,4 +80,4 @@ export function provisionalSlug(title: string): string | null {
 
 /** Путь файла: `media/{entity}/{slug}-{8 знаков хэша}.{расширение}` (ТЗ 8.4, п. 5). */
 export const UPLOAD_PATH_RE =
-  /^media\/(leaders|public-docs)\/[a-z0-9]+(?:-[a-z0-9]+)*-[0-9a-f]{8}\.(jpg|png|webp|pdf|docx)$/u;
+  /^media\/(leaders|public-docs|green-zones)\/[a-z0-9]+(?:-[a-z0-9]+)*-[0-9a-f]{8}\.(jpg|png|webp|pdf|docx)$/u;

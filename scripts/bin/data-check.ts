@@ -12,6 +12,8 @@ import {
   envelopeSchema,
   feedFileSchema,
   feedRulesSchema,
+  greenZoneSchema,
+  greenZonesSeedSchema,
   leaderSchema,
   moderationItemSchema,
   publicDocSchema,
@@ -35,6 +37,7 @@ const ITEM_SCHEMAS: Record<string, ZodType> = {
   'contacts.json': contactSchema,
   'enterprise.json': enterpriseSchema,
   'feed-rules.json': feedRulesSchema,
+  'green-zones.json': greenZoneSchema,
   'leaders.json': leaderSchema,
   'moderation.json': moderationItemSchema,
   'public-docs.json': publicDocSchema,
@@ -134,6 +137,42 @@ async function checkTranslationSeed(problems: string[]): Promise<void> {
   );
 }
 
+/**
+ * Утверждённый перечень «Зелених зон» (решение 060): схема и наличие каждого
+ * снимка в `media/` — сервер вносит записи как есть, а проверка перед
+ * публикацией принимает эти файлы как лежащие в `main`.
+ */
+const GREEN_SEED_FILE = join(DATA_DIR, 'seed', 'green-zones.json');
+
+async function checkGreenZonesSeed(problems: string[]): Promise<void> {
+  let raw: string;
+  try {
+    raw = await readFile(GREEN_SEED_FILE, 'utf8');
+  } catch {
+    return;
+  }
+  const result = greenZonesSeedSchema.safeParse(JSON.parse(raw));
+  if (!result.success) {
+    const issue = result.error.issues[0];
+    problems.push(`seed/green-zones.json: ${issue?.path.join('.') || 'файл'} — ${issue?.message}`);
+    return;
+  }
+  let photos = 0;
+  for (const zone of result.data.items) {
+    for (const p of zone.gallery ?? []) {
+      photos += 1;
+      try {
+        await readFile(p.photoPath);
+      } catch {
+        problems.push(`seed/green-zones.json: ${zone.slug} — нет файла ${p.photoPath}`);
+      }
+    }
+  }
+  console.log(
+    `data:check — seed/green-zones.json: ок, ${result.data.items.length} объектов, ${photos} фото`,
+  );
+}
+
 /** Сущности-синглтоны (ТЗ 6.2, кардинальность): ровно одна запись в файле. */
 const SINGLETON_FILES = new Set(['enterprise.json', 'feed-rules.json']);
 
@@ -206,6 +245,7 @@ async function main(): Promise<void> {
 
   await checkSyncFiles(problems);
   await checkTranslationSeed(problems);
+  await checkGreenZonesSeed(problems);
 
   if (problems.length > 0) {
     console.error('data:check — не пройдено:');

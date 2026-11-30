@@ -84,3 +84,58 @@ export function mediaPathsIn(data: InitialData): Set<string> {
   walk(data);
   return out;
 }
+
+/**
+ * Записи сущности, появившейся после первой загрузки (решение 060, по
+ * образцу 059): утверждённый перечень вносится один раз, если у сущности ещё
+ * нет ни одной записи, включая «Кошик». Отметка `id` — в служебных записях
+ * дозаполнения: удалённые потом объекты при следующем запуске не вернутся.
+ *
+ * Записи получают статус «опубліковано» и `updatedAt` = сейчас: на сайт они
+ * уходят одной публикацией из админки, как правка. В журнал — `content.seed`.
+ */
+export async function seedKindOnce(
+  store: Store,
+  id: string,
+  kind: ContentKind,
+  items: readonly Record<string, unknown>[],
+  now: Date,
+): Promise<number | null> {
+  if ((await store.listBackfills()).includes(id)) return null;
+  const def = KINDS.find((k) => k.kind === kind);
+  if (!def || def.key !== 'slug') throw new Error(`seed ${id}: list kind expected`);
+  if ((await store.listContent(kind)).length > 0) {
+    await store.markBackfillApplied(id);
+    return 0;
+  }
+  let inserted = 0;
+  for (const raw of items) {
+    const data = def.schema.parse(raw);
+    try {
+      await store.insertContent({
+        kind,
+        key: String(data['slug']),
+        data,
+        status: 'published',
+        createdAt: now,
+        updatedAt: now,
+        deletedAt: null,
+        firstPublishedAt: null,
+      });
+      inserted += 1;
+    } catch (err) {
+      if (!(err instanceof DuplicateKeyError)) throw err;
+    }
+  }
+  await store.appendLog({
+    at: now,
+    userId: null,
+    action: 'content.seed',
+    entity: kind,
+    entityId: id,
+    result: 'ok',
+    details: { [kind]: inserted },
+  });
+  await store.markBackfillApplied(id);
+  return inserted;
+}

@@ -171,7 +171,14 @@ export function filesOf(kind: ContentKind, data: Record<string, unknown>): strin
   const target = (UPLOAD_TARGETS as Record<string, { field: string } | undefined>)[kind];
   if (!target) return [];
   const v = data[target.field];
-  return typeof v === 'string' ? [v] : [];
+  if (typeof v === 'string') return [v];
+  // Галерея — список снимков, путь у каждого в `photoPath` (решение 060).
+  if (Array.isArray(v)) {
+    return v
+      .map((item) => (item as { photoPath?: unknown } | null)?.photoPath)
+      .filter((p): p is string => typeof p === 'string');
+  }
+  return [];
 }
 
 /** Кто использует файлы: все записи, включая черновики и «Кошик». */

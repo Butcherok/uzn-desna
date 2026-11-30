@@ -53,6 +53,24 @@ export function feedPhoto(imagePath: string | null): ImageMetadata | null {
   return entry?.[1].default ?? null;
 }
 
+/**
+ * Фото «Зелених зон» (решение 060): начальные — из `main`, загруженные в
+ * админке — из `content-data`, как у руководства.
+ */
+const GREEN_ZONE_PHOTOS = import.meta.glob<{ default: ImageMetadata }>(
+  '../../../media/green-zones/*.{jpg,png,webp}',
+  { eager: true },
+);
+
+export function greenZonePhoto(photoPath: string): ImageMetadata {
+  const name = photoPath.slice(photoPath.lastIndexOf('/') + 1);
+  const entry = Object.entries(GREEN_ZONE_PHOTOS).find(([key]) => key.endsWith(`/${name}`));
+  if (entry === undefined) {
+    throw new Error(`Нет файла ${photoPath}: путь из data/green-zones.json не найден в media/`);
+  }
+  return entry[1].default;
+}
+
 export function leaderPhoto(photoPath: string): ImageMetadata {
   const name = photoPath.slice(photoPath.lastIndexOf('/') + 1);
   const entry = Object.entries(LEADER_PHOTOS).find(([key]) => key.endsWith(`/${name}`));

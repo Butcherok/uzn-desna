@@ -7,6 +7,7 @@ import {
   serviceSchema,
   staticBlockSchema,
   vacancySchema,
+  greenZoneSchema,
 } from '@uzn/shared';
 import { describe, expect, it } from 'vitest';
 import type { z } from 'zod';
@@ -29,6 +30,7 @@ const SCHEMAS: Record<Kind, z.ZodType> = {
   services: serviceSchema,
   'public-docs': publicDocSchema,
   vacancies: vacancySchema,
+  'green-zones': greenZoneSchema,
   'static-blocks': staticBlockSchema,
   enterprise: enterpriseSchema,
   'feed-rules': feedRulesSchema,

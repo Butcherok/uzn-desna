@@ -83,7 +83,11 @@ export type NavItem = {
   readonly children?: readonly NavItem[];
 };
 
-/** Верхнее меню (ТЗ 3.1): версия 1 и пункты версии 2 — «Вакансії», «Новини». */
+/**
+ * Верхнее меню (ТЗ 3.1): версия 1, пункты версии 2 — «Вакансії», «Новини» и
+ * версии 3 — «Зелені зони» (решение 060; при пустом перечне шапка пункт не
+ * выводит, ТЗ 4.11).
+ */
 export const NAV: readonly NavItem[] = [
   {
     label: 'Про підприємство',
@@ -95,6 +99,7 @@ export const NAV: readonly NavItem[] = [
     ],
   },
   { label: 'Послуги', path: '/services/' },
+  { label: 'Зелені зони', path: '/green-zones/' },
   { label: 'Контакти', path: '/contacts/' },
   { label: 'Новини', path: '/news/' },
 ];

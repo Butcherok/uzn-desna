@@ -16,6 +16,7 @@ import {
   staticBlocksFileSchema,
   tendersFileSchema,
   vacanciesFileSchema,
+  greenZonesFileSchema,
   SCHEMA_VERSION,
 } from '@uzn/shared';
 import type {
@@ -29,6 +30,7 @@ import type {
   Service,
   TendersFile,
   Vacancy,
+  GreenZone,
 } from '@uzn/shared';
 import contactsRaw from '../../../data/contacts.json';
 import enterpriseRaw from '../../../data/enterprise.json';
@@ -38,6 +40,7 @@ import publicDocsRaw from '../../../data/public-docs.json';
 import servicesRaw from '../../../data/services.json';
 import staticBlocksRaw from '../../../data/static-blocks.json';
 import vacanciesRaw from '../../../data/vacancies.json';
+import greenZonesRaw from '../../../data/green-zones.json';
 // Файл синхронизации (ТЗ 6.3). В `main` — заготовка; при деплое его
 // подменяет версия из ветки `sync-data` (решение 023).
 import tendersRaw from '../../../data/sync/tenders.json';
@@ -62,6 +65,7 @@ const publicDocsFile = parseFile('public-docs.json', publicDocsFileSchema, publi
 const servicesFile = parseFile('services.json', servicesFileSchema, servicesRaw);
 const staticBlocksFile = parseFile('static-blocks.json', staticBlocksFileSchema, staticBlocksRaw);
 const vacanciesFile = parseFile('vacancies.json', vacanciesFileSchema, vacanciesRaw);
+const greenZonesFile = parseFile('green-zones.json', greenZonesFileSchema, greenZonesRaw);
 const tendersFile = parseFile('sync/tenders.json', tendersFileSchema, tendersRaw);
 const feedFile = parseFile('sync/feed.json', feedFileSchema, feedRaw);
 
@@ -74,6 +78,7 @@ for (const [name, file] of [
   ['services.json', servicesFile],
   ['static-blocks.json', staticBlocksFile],
   ['vacancies.json', vacanciesFile],
+  ['green-zones.json', greenZonesFile],
   ['sync/tenders.json', tendersFile],
   ['sync/feed.json', feedFile],
 ] as const) {
@@ -99,6 +104,7 @@ export const contentUpdatedAt: string = [
   servicesFile,
   staticBlocksFile,
   vacanciesFile,
+  greenZonesFile,
 ]
   .map((file) => file.generatedAt)
   .reduce((latest, date) => (Date.parse(date) > Date.parse(latest) ? date : latest));
@@ -117,6 +123,8 @@ export const hiddenFeedKeys: ReadonlySet<string> = new Set(
   moderationFile.items.map((i) => i.urlKey),
 );
 export const vacancies: readonly Vacancy[] = vacanciesFile.items;
+/** «Зелені зони» (ТЗ 4.11; решение 060). Пустой перечень — раздела в меню нет. */
+export const greenZones: readonly GreenZone[] = greenZonesFile.items;
 
 /** `Enterprise` — синглтон (ТЗ 6.2): количество записей проверено схемой файла. */
 const [enterpriseRecord] = enterpriseFile.items;

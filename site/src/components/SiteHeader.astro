@@ -21,6 +21,8 @@ import { NAV, withBase, type NavItem } from '../config/site';
 import { EN_PAGES } from '../i18n/availability';
 import { localizedPath, type Lang } from '../i18n/lang';
 import { UI } from '../i18n/ui';
+import { greenZones } from '../gateway/data';
+import { ZONES_PATH } from '../domain/green-zones';
 import LangSwitch from './LangSwitch.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
 
@@ -40,7 +42,8 @@ const isCurrent = (path: string): boolean => path === currentPath;
  */
 const nav: readonly NavItem[] =
   lang === 'uk'
-    ? NAV
+    ? // Пустой перечень «Зелених зон» — пункта нет (ТЗ 4.11).
+      NAV.filter((item) => item.path !== ZONES_PATH || greenZones.length > 0)
     : [...EN_PAGES]
         .filter((path) => path !== '/')
         .map((path) => ({ label: ui.sections[path], path }));

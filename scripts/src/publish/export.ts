@@ -16,6 +16,7 @@ export const EXPORT_FILES = [
   'contacts.json',
   'enterprise.json',
   'feed-rules.json',
+  'green-zones.json',
   'leaders.json',
   'moderation.json',
   'public-docs.json',

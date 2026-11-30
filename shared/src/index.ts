@@ -61,6 +61,22 @@ export type {
 export { vacancySchema, vacanciesFileSchema } from './schemas/vacancy.js';
 export type { Vacancy } from './schemas/vacancy.js';
 export {
+  greenZoneSchema,
+  greenZonesFileSchema,
+  greenZonesSeedSchema,
+  greenZonePhotoSchema,
+  GREEN_ZONE_KINDS,
+  GREEN_ZONE_GALLERY_MAX,
+  GREEN_ZONE_DESCRIPTION_MAX,
+  GREEN_ZONE_DESCRIPTION_PREVIEW,
+} from './schemas/green-zone.js';
+export type {
+  GreenZone,
+  GreenZoneKind,
+  GreenZonePhoto,
+  GreenZonesSeed,
+} from './schemas/green-zone.js';
+export {
   feedItemSchema,
   feedFileSchema,
   feedRulesSchema,
