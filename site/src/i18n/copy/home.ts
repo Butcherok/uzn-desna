@@ -14,9 +14,10 @@ export interface HomeCopy {
    * английской версии на английской главной не выводится (решение 056).
    */
   cards: readonly { path: string; title: string; text: string }[];
-  newsTitle: string;
-  newsAllBefore: string;
-  newsLink: string;
+  /** Блок «Новини» — только на украинской главной (ТЗ 4.13) */
+  newsTitle?: string;
+  newsAllBefore?: string;
+  newsLink?: string;
   contactsTitle: string;
   contactsAllBefore: string;
 }
@@ -57,5 +58,33 @@ export const HOME_COPY: PageCopy<HomeCopy> = {
     newsLink: 'Новини',
     contactsTitle: 'Контакти',
     contactsAllBefore: 'Усі телефони підрозділів — на сторінці',
+  },
+  en: {
+    title: 'Desnianskyi Green Spaces — planting and care',
+    description:
+      'Desnianskyi Green Spaces: planting and care of green spaces in Desnianskyi District, Kyiv. Services and contacts.',
+    slogan: 'Planting and care — our everyday work',
+    bannerAlt:
+      'A park in Desnianskyi District: tree-lined paths with benches and street lamps lead to the district administration building and a cinema, with blocks of flats behind and people near the cinema',
+    sectionsLabel: 'Site sections',
+    cards: [
+      {
+        path: '/services/',
+        title: 'Services',
+        text: 'Planting, care of green spaces, landscaping, growing seedlings.',
+      },
+      {
+        path: '/contacts/',
+        title: 'Contact us',
+        text: 'Address, opening hours and phone numbers of our departments.',
+      },
+      {
+        path: '/about/',
+        title: 'About us',
+        text: 'What the enterprise does, its management and company details.',
+      },
+    ],
+    contactsTitle: 'Contact us',
+    contactsAllBefore: 'Phone numbers for all departments are listed under',
   },
 };

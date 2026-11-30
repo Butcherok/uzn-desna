@@ -49,6 +49,7 @@ const ACTIONS: Record<string, string> = {
   'content.purge-retired': 'Видалення записів розділу, якого більше немає',
   'content.backfill': 'Доповнення запису новими полями з початкових даних',
   'content.patch': 'Оновлення запису за рішенням Замовника',
+  'content.translate': 'Доповнення англійського перекладу із затвердженого файлу',
   'upload.create': 'Завантаження файлу',
   'upload.delete': 'Видалення файлу',
   'feed.hide': 'Приховано картку стрічки',
@@ -132,6 +133,17 @@ function fieldLabel(entity: string | null, name: string): string | null {
   return EXTRA_FIELDS[top] ?? null;
 }
 
+/** Перечень имён полей через запятую → подписи без повторов. */
+function fieldLabels(entity: string | null, names: unknown): string[] {
+  return [
+    ...new Set(
+      String(names)
+        .split(',')
+        .map((n) => fieldLabel(entity, n.trim())),
+    ),
+  ].filter((l): l is string => l !== null);
+}
+
 const MIME: Record<string, string> = {
   'application/pdf': 'PDF',
   'image/jpeg': 'JPEG',
@@ -164,14 +176,15 @@ export function detailsText(d: LogEntryView['details'], entity: string | null = 
         out.push(`Стан: ${STATUS[String(v)] ?? 'інший'}`);
         break;
       case 'fields': {
-        const labels = [
-          ...new Set(
-            String(v)
-              .split(',')
-              .map((n) => fieldLabel(entity, n.trim())),
-          ),
-        ].filter((l): l is string => l !== null);
+        const labels = fieldLabels(entity, v);
         if (labels.length > 0) out.push(`Поля: ${labels.join(', ')}`);
+        break;
+      }
+      case 'skipped': {
+        // Перевод из файла не подставлен: украинский текст изменился (решение 059).
+        const labels = fieldLabels(entity, v);
+        if (labels.length > 0)
+          out.push(`Без перекладу, бо змінився український текст: ${labels.join(', ')}`);
         break;
       }
       case 'slugFrom':

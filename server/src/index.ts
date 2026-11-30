@@ -8,9 +8,10 @@ import { buildApp } from './app.js';
 import { ConfigError, loadConfig } from './config/env.js';
 import { BOOTSTRAP_MESSAGES, bootstrapOwner } from './domain/bootstrap.js';
 import { backfillContent } from './domain/content-backfill.js';
+import { backfillTranslations } from './domain/translation-backfill.js';
 import { purgeRetiredContent } from './domain/content-retired.js';
 import { mediaPathsIn, seedContent } from './domain/content-seed.js';
-import { INITIAL_DATA } from './gateway/initial-data.js';
+import { EN_CONTENT, INITIAL_DATA } from './gateway/initial-data.js';
 import { MongoStore } from './gateway/mongo-store.js';
 import { fileURLToPath } from 'node:url';
 import { loadAdminAssets } from './gateway/admin-assets.js';
@@ -85,6 +86,8 @@ async function main(): Promise<void> {
       if (Object.keys(retired).length > 0) app.log.info({ retired }, 'retired content purged');
       const backfilled = await backfillContent(store, INITIAL_DATA, new Date());
       if (Object.keys(backfilled).length > 0) app.log.info({ backfilled }, 'content backfilled');
+      const translated = await backfillTranslations(store, EN_CONTENT, new Date());
+      if (translated) app.log.info({ translated }, 'english texts backfilled');
     } catch (err) {
       const delay = RETRY_DELAYS_MS[Math.min(attempt, RETRY_DELAYS_MS.length - 1)] ?? 60_000;
       app.log.warn({ err, retryInMs: delay }, 'database preparation failed, will retry');

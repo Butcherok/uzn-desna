@@ -1,0 +1,812 @@
+{
+  "schemaVersion": 1,
+  "approvedAt": "2026-11-30",
+  "approvedBy": "Замовник (Шкляр Р.П.), построчно, черновик від 27.11.2026",
+  "items": [
+    {
+      "kind": "enterprise",
+      "key": "singleton",
+      "path": ["nameFull"],
+      "uk": "Комунальне підприємство по утриманню зелених насаджень Деснянського району м. Києва",
+      "en": "Desnianskyi District Green Spaces Maintenance Enterprise, a municipal enterprise owned by the City of Kyiv"
+    },
+    {
+      "kind": "enterprise",
+      "key": "singleton",
+      "path": ["legalForm"],
+      "uk": "Комунальне підприємство",
+      "en": "Municipal enterprise"
+    },
+    {
+      "kind": "enterprise",
+      "key": "singleton",
+      "path": ["ownerBody"],
+      "uk": "Територіальна громада міста Києва в особі Київської міської ради",
+      "en": "The territorial community of the city of Kyiv, represented by the Kyiv City Council"
+    },
+    {
+      "kind": "enterprise",
+      "key": "singleton",
+      "path": ["governedBy"],
+      "uk": "Департамент міського благоустрою та збереження природного середовища виконавчого органу Київської міської ради (КМДА)",
+      "en": "Department of Urban Improvement and Preservation of the Natural Environment, Executive Body of the Kyiv City Council (Kyiv City State Administration, KMDA)"
+    },
+    {
+      "kind": "enterprise",
+      "key": "singleton",
+      "path": ["coordinatedBy"],
+      "uk": "КО «Київзеленбуд»",
+      "en": "Kyivzelenbud municipal association"
+    },
+    {
+      "kind": "enterprise",
+      "key": "singleton",
+      "path": ["kved", 0, "title"],
+      "uk": "Інші види діяльності із прибирання",
+      "en": "Other cleaning activities"
+    },
+    {
+      "kind": "enterprise",
+      "key": "singleton",
+      "path": ["kved", 1, "title"],
+      "uk": "Надання ландшафтних послуг",
+      "en": "Landscape service activities"
+    },
+    {
+      "kind": "enterprise",
+      "key": "singleton",
+      "path": ["legalBasis", 0],
+      "uk": "Статут, затверджений розпорядженням Київської міської державної адміністрації від 17.12.2001 № 2715, зі змінами від 17.02.2009 № 181 та від 31.12.2014 № 1574.",
+      "en": "Charter approved by Order of the Kyiv City State Administration No. 2715 of 17 December 2001, as amended by Orders No. 181 of 17 February 2009 and No. 1574 of 31 December 2014."
+    },
+    {
+      "kind": "enterprise",
+      "key": "singleton",
+      "path": ["legalBasis", 1],
+      "uk": "Закупівлі здійснюються за Законом України «Про публічні закупівлі» № 922-VIII через систему Prozorro.",
+      "en": "Procurement is carried out through the Prozorro system under the Law of Ukraine “On Public Procurement” No. 922-VIII."
+    },
+    {
+      "kind": "enterprise",
+      "key": "singleton",
+      "path": ["infoReference"],
+      "uk": "КП УЗН Деснянського району — комунальне підприємство по утриманню зелених насаджень Деснянського району м. Києва. Самостійна юридична особа, створена рішенням Київської міської ради; власник — територіальна громада міста Києва. Підприємство входить до складу КО «Київзеленбуд».\nОсновне завдання колективу — догляд і збереження у належному санітарному та естетичному стані зелених насаджень району: парків, скверів, бульварів і насаджень уздовж центральних вулиць. Напрями роботи: озеленення, догляд за насадженнями, ландшафтні роботи, поточний і капітальний ремонт зелених насаджень, вирощування розсади, утримання газонів.\nЩодня про зелень району дбають 223 працівники підприємства. Під нашою опікою — 1116,6 гектара: від великих парків і урочищ до скверів, бульварів і зелених смуг уздовж вулиць.",
+      "en": "Desnianskyi Green Spaces is the municipal enterprise that maintains the green spaces of Desnianskyi District, Kyiv. It is an independent legal entity established by a decision of the Kyiv City Council and owned by the territorial community of the city of Kyiv. The enterprise is part of the Kyivzelenbud municipal association.\nThe team’s main task is to look after the district’s green spaces — parks, public gardens, boulevards and plantings along the main streets — and keep them in good sanitary and aesthetic condition. Our work covers planting, care of plantings, landscaping, routine and major restoration of green spaces, growing seedlings and lawn maintenance.\nEvery day 223 members of staff look after the district’s greenery. We care for 1,116.6 hectares, from large parks and natural woodland areas to public gardens, boulevards and green strips along the streets."
+    },
+    {
+      "kind": "enterprise",
+      "key": "singleton",
+      "path": ["areas", 0, "name"],
+      "uk": "Парки",
+      "en": "Parks"
+    },
+    {
+      "kind": "enterprise",
+      "key": "singleton",
+      "path": ["areas", 1, "name"],
+      "uk": "Паркова зона",
+      "en": "Park zone"
+    },
+    {
+      "kind": "enterprise",
+      "key": "singleton",
+      "path": ["areas", 2, "name"],
+      "uk": "Сквери",
+      "en": "Public gardens"
+    },
+    {
+      "kind": "enterprise",
+      "key": "singleton",
+      "path": ["areas", 3, "name"],
+      "uk": "Бульвари",
+      "en": "Boulevards"
+    },
+    {
+      "kind": "enterprise",
+      "key": "singleton",
+      "path": ["areas", 4, "name"],
+      "uk": "Озеленювальні території",
+      "en": "Landscaped areas"
+    },
+    {
+      "kind": "enterprise",
+      "key": "singleton",
+      "path": ["areas", 5, "name"],
+      "uk": "Провулки",
+      "en": "Lanes"
+    },
+    {
+      "kind": "enterprise",
+      "key": "singleton",
+      "path": ["areas", 6, "name"],
+      "uk": "Розподільчі смуги уздовж вулиць",
+      "en": "Central reservations along streets"
+    },
+    {
+      "kind": "enterprise",
+      "key": "singleton",
+      "path": ["areas", 7, "name"],
+      "uk": "Транспортні розв'язки",
+      "en": "Road junctions"
+    },
+    {
+      "kind": "enterprise",
+      "key": "singleton",
+      "path": ["areas", 8, "name"],
+      "uk": "Урочища",
+      "en": "Natural woodland areas"
+    },
+    {
+      "kind": "contacts",
+      "key": "operatyvnyi-cherhovyi",
+      "path": ["role"],
+      "uk": "Координує роботу підприємства в неробочий час, у вихідні та святкові дні.",
+      "en": "Coordinates work out of hours, at weekends and on public holidays."
+    },
+    {
+      "kind": "services",
+      "key": "blahoustrii-ozelenennia",
+      "path": ["title"],
+      "uk": "Комплексний благоустрій та озеленення територій",
+      "en": "Comprehensive landscaping and planting"
+    },
+    {
+      "kind": "services",
+      "key": "blahoustrii-ozelenennia",
+      "path": ["summary"],
+      "uk": "Озеленення території разом із роботами з її благоустрою.",
+      "en": "Planting a site together with improving its grounds."
+    },
+    {
+      "kind": "services",
+      "key": "blahoustrii-ozelenennia",
+      "path": ["group"],
+      "uk": "Озеленення та квітники",
+      "en": "Planting and flower beds"
+    },
+    {
+      "kind": "services",
+      "key": "hazony",
+      "path": ["title"],
+      "uk": "Влаштування та відновлення газонів",
+      "en": "Laying and restoring lawns"
+    },
+    {
+      "kind": "services",
+      "key": "hazony",
+      "path": ["summary"],
+      "uk": "Створення нового газону або відновлення пошкодженого.",
+      "en": "Creating a new lawn or restoring a damaged one."
+    },
+    {
+      "kind": "services",
+      "key": "hazony",
+      "path": ["group"],
+      "uk": "Озеленення та квітники",
+      "en": "Planting and flower beds"
+    },
+    {
+      "kind": "services",
+      "key": "posadka-derev-kushchiv",
+      "path": ["title"],
+      "uk": "Посадка декоративних дерев і кущів",
+      "en": "Planting ornamental trees and shrubs"
+    },
+    {
+      "kind": "services",
+      "key": "posadka-derev-kushchiv",
+      "path": ["summary"],
+      "uk": "Висадження декоративних дерев і кущів на території.",
+      "en": "Planting ornamental trees and shrubs on a site."
+    },
+    {
+      "kind": "services",
+      "key": "posadka-derev-kushchiv",
+      "path": ["group"],
+      "uk": "Озеленення та квітники",
+      "en": "Planting and flower beds"
+    },
+    {
+      "kind": "services",
+      "key": "kvitnyky",
+      "path": ["title"],
+      "uk": "Влаштування квітників і квіткового оформлення",
+      "en": "Flower beds and floral displays"
+    },
+    {
+      "kind": "services",
+      "key": "kvitnyky",
+      "path": ["summary"],
+      "uk": "Квітники з однорічних, двохрічних і багаторічних рослин, а також цибулинних, бульбових і декоративних квітучих.",
+      "en": "Flower beds of annuals, biennials and perennials, as well as bulbs, tubers and ornamental flowering plants."
+    },
+    {
+      "kind": "services",
+      "key": "kvitnyky",
+      "path": ["group"],
+      "uk": "Озеленення та квітники",
+      "en": "Planting and flower beds"
+    },
+    {
+      "kind": "services",
+      "key": "rozsada",
+      "path": ["title"],
+      "uk": "Вирощування та реалізація розсади",
+      "en": "Growing and selling seedlings"
+    },
+    {
+      "kind": "services",
+      "key": "rozsada",
+      "path": ["summary"],
+      "uk": "Вирощування розсади квітів і декоративних рослин та її продаж.",
+      "en": "Growing seedlings of flowers and ornamental plants for sale."
+    },
+    {
+      "kind": "services",
+      "key": "rozsada",
+      "path": ["group"],
+      "uk": "Озеленення та квітники",
+      "en": "Planting and flower beds"
+    },
+    {
+      "kind": "services",
+      "key": "fitoreklama",
+      "path": ["title"],
+      "uk": "Фітореклама",
+      "en": "Floral advertising"
+    },
+    {
+      "kind": "services",
+      "key": "fitoreklama",
+      "path": ["summary"],
+      "uk": "Реклама на квітниках і газоні.",
+      "en": "Advertising laid out in flower beds and lawns."
+    },
+    {
+      "kind": "services",
+      "key": "fitoreklama",
+      "path": ["group"],
+      "uk": "Озеленення та квітники",
+      "en": "Planting and flower beds"
+    },
+    {
+      "kind": "services",
+      "key": "vykoshuvannia-hazoniv",
+      "path": ["title"],
+      "uk": "Викошування газонів",
+      "en": "Lawn mowing"
+    },
+    {
+      "kind": "services",
+      "key": "vykoshuvannia-hazoniv",
+      "path": ["summary"],
+      "uk": "Викошування газону.",
+      "en": "Mowing lawns."
+    },
+    {
+      "kind": "services",
+      "key": "vykoshuvannia-hazoniv",
+      "path": ["group"],
+      "uk": "Догляд за насадженнями",
+      "en": "Care of plantings"
+    },
+    {
+      "kind": "services",
+      "key": "propoliuvannia-kvitnykiv",
+      "path": ["title"],
+      "uk": "Прополювання та розпушування квітників",
+      "en": "Weeding and loosening flower beds"
+    },
+    {
+      "kind": "services",
+      "key": "propoliuvannia-kvitnykiv",
+      "path": ["summary"],
+      "uk": "Прополювання і розпушування ґрунту у квітниках.",
+      "en": "Weeding flower beds and loosening the soil."
+    },
+    {
+      "kind": "services",
+      "key": "propoliuvannia-kvitnykiv",
+      "path": ["group"],
+      "uk": "Догляд за насадженнями",
+      "en": "Care of plantings"
+    },
+    {
+      "kind": "services",
+      "key": "poliv",
+      "path": ["title"],
+      "uk": "Підкореневий полив",
+      "en": "Root watering"
+    },
+    {
+      "kind": "services",
+      "key": "poliv",
+      "path": ["summary"],
+      "uk": "Підкореневий полив дерев, газонів і квітників.",
+      "en": "Watering trees, lawns and flower beds at the roots."
+    },
+    {
+      "kind": "services",
+      "key": "poliv",
+      "path": ["group"],
+      "uk": "Догляд за насадженнями",
+      "en": "Care of plantings"
+    },
+    {
+      "kind": "services",
+      "key": "dohliad-nasadzhen-mista",
+      "path": ["title"],
+      "uk": "Догляд за зеленими насадженнями міста",
+      "en": "Care of the city's green spaces"
+    },
+    {
+      "kind": "services",
+      "key": "dohliad-nasadzhen-mista",
+      "path": ["summary"],
+      "uk": "Утримання міських зелених насаджень на підпорядкованих територіях.",
+      "en": "Maintaining the city's green spaces on the sites in our care."
+    },
+    {
+      "kind": "services",
+      "key": "dohliad-nasadzhen-mista",
+      "path": ["group"],
+      "uk": "Догляд за насадженнями",
+      "en": "Care of plantings"
+    },
+    {
+      "kind": "services",
+      "key": "rekomendatsii-dohliad",
+      "path": ["title"],
+      "uk": "Рекомендації з догляду за рослинами",
+      "en": "Plant care advice"
+    },
+    {
+      "kind": "services",
+      "key": "rekomendatsii-dohliad",
+      "path": ["summary"],
+      "uk": "Поради, як доглядати за висадженими деревами, кущами, газоном і квітником.",
+      "en": "Advice on caring for newly planted trees, shrubs, lawns and flower beds."
+    },
+    {
+      "kind": "services",
+      "key": "rekomendatsii-dohliad",
+      "path": ["group"],
+      "uk": "Догляд за насадженнями",
+      "en": "Care of plantings"
+    },
+    {
+      "kind": "services",
+      "key": "obrizka-derev-kushchiv",
+      "path": ["title"],
+      "uk": "Санітарна та формувальна обрізка дерев і кущів",
+      "en": "Sanitary and formative pruning of trees and shrubs"
+    },
+    {
+      "kind": "services",
+      "key": "obrizka-derev-kushchiv",
+      "path": ["summary"],
+      "uk": "Обрізка сухих і пошкоджених гілок, формування крони дерев та кущів.",
+      "en": "Removing dead and damaged branches and shaping the crowns of trees and shrubs."
+    },
+    {
+      "kind": "services",
+      "key": "obrizka-derev-kushchiv",
+      "path": ["group"],
+      "uk": "Роботи з деревами",
+      "en": "Tree work"
+    },
+    {
+      "kind": "services",
+      "key": "kronuvannia-derev",
+      "path": ["title"],
+      "uk": "Кронування дерев",
+      "en": "Crown reduction"
+    },
+    {
+      "kind": "services",
+      "key": "kronuvannia-derev",
+      "path": ["summary"],
+      "uk": "Зменшення та формування крони дерева.",
+      "en": "Reducing and shaping a tree's crown."
+    },
+    {
+      "kind": "services",
+      "key": "kronuvannia-derev",
+      "path": ["group"],
+      "uk": "Роботи з деревами",
+      "en": "Tree work"
+    },
+    {
+      "kind": "services",
+      "key": "znesennia-sukhostoiu",
+      "path": ["title"],
+      "uk": "Знесення сухостійних дерев",
+      "en": "Felling dead trees"
+    },
+    {
+      "kind": "services",
+      "key": "znesennia-sukhostoiu",
+      "path": ["summary"],
+      "uk": "Видалення сухих дерев.",
+      "en": "Removing dead trees."
+    },
+    {
+      "kind": "services",
+      "key": "znesennia-sukhostoiu",
+      "path": ["group"],
+      "uk": "Роботи з деревами",
+      "en": "Tree work"
+    },
+    {
+      "kind": "services",
+      "key": "vydalennia-omely",
+      "path": ["title"],
+      "uk": "Видалення омели",
+      "en": "Mistletoe removal"
+    },
+    {
+      "kind": "services",
+      "key": "vydalennia-omely",
+      "path": ["summary"],
+      "uk": "Зняття омели з дерев.",
+      "en": "Removing mistletoe from trees."
+    },
+    {
+      "kind": "services",
+      "key": "vydalennia-omely",
+      "path": ["group"],
+      "uk": "Роботи з деревами",
+      "en": "Tree work"
+    },
+    {
+      "kind": "services",
+      "key": "korchuvannia-pniv",
+      "path": ["title"],
+      "uk": "Корчування пнів",
+      "en": "Stump removal"
+    },
+    {
+      "kind": "services",
+      "key": "korchuvannia-pniv",
+      "path": ["summary"],
+      "uk": "Видалення пнів після зрізаних дерев.",
+      "en": "Removing the stumps of felled trees."
+    },
+    {
+      "kind": "services",
+      "key": "korchuvannia-pniv",
+      "path": ["group"],
+      "uk": "Роботи з деревами",
+      "en": "Tree work"
+    },
+    {
+      "kind": "services",
+      "key": "podribnennia-hillia",
+      "path": ["title"],
+      "uk": "Подрібнення гілля на щепу",
+      "en": "Chipping branches"
+    },
+    {
+      "kind": "services",
+      "key": "podribnennia-hillia",
+      "path": ["summary"],
+      "uk": "Переробка зрізаного гілля на щепу.",
+      "en": "Turning cut branches into wood chips."
+    },
+    {
+      "kind": "services",
+      "key": "podribnennia-hillia",
+      "path": ["group"],
+      "uk": "Роботи з деревами",
+      "en": "Tree work"
+    },
+    {
+      "kind": "services",
+      "key": "vyvezennia-derevyny",
+      "path": ["title"],
+      "uk": "Вивезення зрізаної деревини",
+      "en": "Removal of cut timber"
+    },
+    {
+      "kind": "services",
+      "key": "vyvezennia-derevyny",
+      "path": ["summary"],
+      "uk": "Вивезення стовбурів і гілля після робіт з деревами.",
+      "en": "Taking away trunks and branches after tree work."
+    },
+    {
+      "kind": "services",
+      "key": "vyvezennia-derevyny",
+      "path": ["group"],
+      "uk": "Роботи з деревами",
+      "en": "Tree work"
+    },
+    {
+      "kind": "services",
+      "key": "avtovyshka",
+      "path": ["title"],
+      "uk": "Послуги автовишки",
+      "en": "Cherry picker services"
+    },
+    {
+      "kind": "services",
+      "key": "avtovyshka",
+      "path": ["summary"],
+      "uk": "Автовишка для робіт на висоті.",
+      "en": "A cherry picker for work at height."
+    },
+    {
+      "kind": "services",
+      "key": "avtovyshka",
+      "path": ["group"],
+      "uk": "Техніка та транспорт",
+      "en": "Machinery and transport"
+    },
+    {
+      "kind": "services",
+      "key": "avtotransport-tekhnika",
+      "path": ["title"],
+      "uk": "Послуги автотранспорту та спеціальної техніки",
+      "en": "Vehicles and special machinery"
+    },
+    {
+      "kind": "services",
+      "key": "avtotransport-tekhnika",
+      "path": ["summary"],
+      "uk": "Автопідіймачі, трактори, екскаватори, вантажні автомобілі, поливо-мийні машини та інша спеціальна техніка.",
+      "en": "Aerial lifts, tractors, excavators, lorries, watering and street-washing vehicles and other special machinery."
+    },
+    {
+      "kind": "services",
+      "key": "avtotransport-tekhnika",
+      "path": ["group"],
+      "uk": "Техніка та транспорт",
+      "en": "Machinery and transport"
+    },
+    {
+      "kind": "services",
+      "key": "gruntovi-roboty",
+      "path": ["title"],
+      "uk": "Ґрунтові роботи",
+      "en": "Groundworks"
+    },
+    {
+      "kind": "services",
+      "key": "gruntovi-roboty",
+      "path": ["summary"],
+      "uk": "Роботи з ґрунтом на ділянці.",
+      "en": "Soil work on a site."
+    },
+    {
+      "kind": "services",
+      "key": "gruntovi-roboty",
+      "path": ["group"],
+      "uk": "Техніка та транспорт",
+      "en": "Machinery and transport"
+    },
+    {
+      "kind": "services",
+      "key": "landshaftnyi-dyzain",
+      "path": ["title"],
+      "uk": "Послуги ландшафтного дизайну та проектування",
+      "en": "Landscape design and planning"
+    },
+    {
+      "kind": "services",
+      "key": "landshaftnyi-dyzain",
+      "path": ["summary"],
+      "uk": "Робочий проєкт, генеральний план, дендрологічний план з асортиментом рослин і рекомендаціями щодо догляду за ними.",
+      "en": "Detailed design, master plan and planting plan with a plant list and care recommendations."
+    },
+    {
+      "kind": "services",
+      "key": "landshaftnyi-dyzain",
+      "path": ["group"],
+      "uk": "Проектування та ремонт насаджень",
+      "en": "Design and restoration of green spaces"
+    },
+    {
+      "kind": "services",
+      "key": "remont-nasadzhen",
+      "path": ["title"],
+      "uk": "Поточний і капітальний ремонт зелених насаджень",
+      "en": "Routine and major restoration of green spaces"
+    },
+    {
+      "kind": "services",
+      "key": "remont-nasadzhen",
+      "path": ["summary"],
+      "uk": "Відновлення зелених насаджень — поточне або капітальне.",
+      "en": "Restoring green spaces, either as routine or as major work."
+    },
+    {
+      "kind": "services",
+      "key": "remont-nasadzhen",
+      "path": ["group"],
+      "uk": "Проектування та ремонт насаджень",
+      "en": "Design and restoration of green spaces"
+    },
+    {
+      "kind": "services",
+      "key": "obiekty-blahoustroiu",
+      "path": ["title"],
+      "uk": "Виготовлення об'єктів благоустрою",
+      "en": "Making street furniture"
+    },
+    {
+      "kind": "services",
+      "key": "obiekty-blahoustroiu",
+      "path": ["summary"],
+      "uk": "Лави, урни, альтанки та огорожі.",
+      "en": "Benches, litter bins, gazebos and fences."
+    },
+    {
+      "kind": "services",
+      "key": "obiekty-blahoustroiu",
+      "path": ["group"],
+      "uk": "Благоустрій і прибирання",
+      "en": "Street furniture and cleaning"
+    },
+    {
+      "kind": "services",
+      "key": "klininh-terytorii",
+      "path": ["title"],
+      "uk": "Клінінг прилеглої території",
+      "en": "Cleaning of adjacent grounds"
+    },
+    {
+      "kind": "services",
+      "key": "klininh-terytorii",
+      "path": ["summary"],
+      "uk": "Прибирання території, прилеглої до об'єкта.",
+      "en": "Cleaning the grounds around a building or site."
+    },
+    {
+      "kind": "services",
+      "key": "klininh-terytorii",
+      "path": ["group"],
+      "uk": "Благоустрій і прибирання",
+      "en": "Street furniture and cleaning"
+    },
+    {
+      "kind": "leaders",
+      "key": "karp-ye-a",
+      "path": ["fullName"],
+      "uk": "Карп Євген Анатолійович",
+      "en": "Yevhen Anatoliiovych Karp"
+    },
+    {
+      "kind": "leaders",
+      "key": "karp-ye-a",
+      "path": ["position"],
+      "uk": "Директор",
+      "en": "Director"
+    },
+    {
+      "kind": "leaders",
+      "key": "karp-ye-a",
+      "path": ["photoAlt"],
+      "uk": "Фотопортрет: Карп Євген Анатолійович, директор підприємства",
+      "en": "Portrait photo: Yevhen Anatoliiovych Karp, Director of the enterprise"
+    },
+    {
+      "kind": "leaders",
+      "key": "karp-ye-a",
+      "path": ["bio"],
+      "uk": "Дата народження — 22 серпня 1979 року. Місце народження — м. Потсдам, НДР. Громадянство — громадянин України.\nОсвіта вища: у 2000 році закінчив Київський військовий інститут керівного інженерного складу Національної академії оборони України, у 2009 році — Національний університет біоресурсів і природокористування України.\nТрудова діяльність: 1996–2006 — військова служба у Збройних силах України; 2006–2007 — механізатор підприємства; 2007 — майстер з ремонту машин, механізмів, тепло- та водообладнання; 2007–2008 — заступник директора з питань розвитку, експлуатації машин і механізмів; 2008–2010 — головний інженер; 2010–2011 — тимчасово виконувач обов'язків директора; 2011–2012 — головний інженер; 2012–2013 — перший заступник директора; 2013–2015 — заступник директора з ремонту та експлуатації. З 2015 року — директор підприємства.\nОдружений, виховує доньку.",
+      "en": "Date of birth: 22 August 1979. Place of birth: Potsdam, German Democratic Republic. Citizenship: Ukrainian.\nHigher education: graduated in 2000 from the Kyiv Military Institute of Senior Engineering Staff of the National Defence Academy of Ukraine, and in 2009 from the National University of Life and Environmental Sciences of Ukraine.\nCareer: 1996–2006 — military service in the Armed Forces of Ukraine; 2006–2007 — machine operator at the enterprise; 2007 — foreman for the repair of machinery, mechanisms, heating and water equipment; 2007–2008 — Deputy Director for Development and Operation of Machinery and Mechanisms; 2008–2010 — Chief Engineer; 2010–2011 — Acting Director; 2011–2012 — Chief Engineer; 2012–2013 — First Deputy Director; 2013–2015 — Deputy Director for Repair and Operation. Director of the enterprise since 2015.\nMarried, with a daughter."
+    },
+    {
+      "kind": "leaders",
+      "key": "kravchenko-o-p",
+      "path": ["fullName"],
+      "uk": "Кравченко Олег Петрович",
+      "en": "Oleh Petrovych Kravchenko"
+    },
+    {
+      "kind": "leaders",
+      "key": "kravchenko-o-p",
+      "path": ["position"],
+      "uk": "Головний інженер",
+      "en": "Chief Engineer"
+    },
+    {
+      "kind": "leaders",
+      "key": "kravchenko-o-p",
+      "path": ["photoAlt"],
+      "uk": "Фотопортрет: Кравченко Олег Петрович, головний інженер",
+      "en": "Portrait photo: Oleh Petrovych Kravchenko, Chief Engineer"
+    },
+    {
+      "kind": "leaders",
+      "key": "kravchenko-o-p",
+      "path": ["bio"],
+      "uk": "Дата народження — 5 квітня 1980 року. Місце народження — м. Новгород-Сіверський Чернігівської області. Громадянство — громадянин України.\nОсвіта повна вища: у 2002 році закінчив Національний аграрний університет за спеціальністю «Лісове і садово-паркове господарство».\nТрудова діяльність на підприємстві з 2002 року: майстер бригади з відновлення зелених насаджень; 2003 — начальник дільниць з відновлення зелених насаджень та комплексного благоустрою; 2005 — начальник агро-виробничої служби; 2012 — головний агроном; 2013 — заступник директора з питань озеленення та благоустрою. З 2016 року — головний інженер підприємства.",
+      "en": "Date of birth: 5 April 1980. Place of birth: Novhorod-Siverskyi, Chernihiv Region. Citizenship: Ukrainian.\nComplete higher education: graduated in 2002 from the National Agrarian University, majoring in Forestry and Landscape Gardening.\nCareer at the enterprise since 2002: foreman of the green space restoration team; 2003 — head of the green space restoration and comprehensive landscaping sections; 2005 — head of the agricultural production service; 2012 — chief agronomist; 2013 — Deputy Director for Planting and Landscaping. Chief Engineer of the enterprise since 2016."
+    },
+    {
+      "kind": "leaders",
+      "key": "levchenko-v-a",
+      "path": ["fullName"],
+      "uk": "Левченко Володимир Андрійович",
+      "en": "Volodymyr Andriiovych Levchenko"
+    },
+    {
+      "kind": "leaders",
+      "key": "levchenko-v-a",
+      "path": ["position"],
+      "uk": "Заступник директора підприємства",
+      "en": "Deputy Director"
+    },
+    {
+      "kind": "leaders",
+      "key": "levchenko-v-a",
+      "path": ["photoAlt"],
+      "uk": "Фотопортрет: Левченко Володимир Андрійович, заступник директора підприємства",
+      "en": "Portrait photo: Volodymyr Andriiovych Levchenko, Deputy Director of the enterprise"
+    },
+    {
+      "kind": "leaders",
+      "key": "levchenko-v-a",
+      "path": ["bio"],
+      "uk": "Дата народження — 23 листопада 1978 року. Місце народження — с. Топорище Володарсько-Волинського району Житомирської області. Громадянство — громадянин України.\nОсвіта вища: у 2007 році закінчив Національний аграрний університет за спеціальністю «Лісове і садово-паркове господарство».\nТрудова діяльність: 2001 — помічник лісничого Деснянського лісництва Державної резиденції «Залісся»; 2006 — лісничий Рожнянського лісництва; 2008 — майстер лісу Сорокошицького лісництва ДП «Остерський лісгосп». На підприємстві з 2008 року: майстер зеленого господарства дільниці; 2009 — провідний майстер дільниці з благоустрою парків; 2012 — озеленювач на дільниці з відновлення зелених насаджень; 2013 — начальник служби з експлуатації, розвитку та контролю за зеленими насадженнями. З 2016 року — заступник директора з питань озеленення та благоустрою.",
+      "en": "Date of birth: 23 November 1978. Place of birth: Toporyshche village, Volodarsko-Volynskyi District, Zhytomyr Region. Citizenship: Ukrainian.\nHigher education: graduated in 2007 from the National Agrarian University, majoring in Forestry and Landscape Gardening.\nCareer: 2001 — assistant forester, Desnianske forestry unit of the Zalissia State Residence; 2006 — forester, Rozhnianske forestry unit; 2008 — forest foreman, Sorokoshytske forestry unit of the Oster Forestry State Enterprise (DP Osterskyi Lishosp). At the enterprise since 2008: green space foreman of a section; 2009 — lead foreman of the park landscaping section; 2012 — landscape gardener at the green space restoration section; 2013 — head of the service for the operation, development and monitoring of green spaces. Deputy Director for Planting and Landscaping since 2016."
+    },
+    {
+      "kind": "leaders",
+      "key": "klymenko-o-yu",
+      "path": ["fullName"],
+      "uk": "Клименко Олена Юхимівна",
+      "en": "Olena Yukhymivna Klymenko"
+    },
+    {
+      "kind": "leaders",
+      "key": "klymenko-o-yu",
+      "path": ["position"],
+      "uk": "Заступник директора підприємства",
+      "en": "Deputy Director"
+    },
+    {
+      "kind": "leaders",
+      "key": "klymenko-o-yu",
+      "path": ["photoAlt"],
+      "uk": "Фотопортрет: Клименко Олена Юхимівна, заступник директора підприємства",
+      "en": "Portrait photo: Olena Yukhymivna Klymenko, Deputy Director of the enterprise"
+    },
+    {
+      "kind": "leaders",
+      "key": "klymenko-o-yu",
+      "path": ["bio"],
+      "uk": "Дата народження — 13 травня 1958 року. Місце народження — с. Топорище Володарсько-Волинського району Житомирської області. Громадянство — громадянка України.\nОсвіта вища: у 1991 році закінчила Київський технологічний інститут харчової промисловості за спеціальністю «Економіка і організація промисловості продовольчих товарів».\nТрудова діяльність: 1979–1998 — ведучий спеціаліст з праці та соціальних відносин ВАТ «Райдуга»; 2000–2004 — головний економіст «Фітосервіс». З 2004 року — заступник директора з планово-економічних питань підприємства.",
+      "en": "Date of birth: 13 May 1958. Place of birth: Toporyshche village, Volodarsko-Volynskyi District, Zhytomyr Region. Citizenship: Ukrainian.\nHigher education: graduated in 1991 from the Kyiv Technological Institute of the Food Industry, majoring in Economics and Organisation of the Food Industry.\nCareer: 1979–1998 — lead specialist in labour and social relations, Raiduha OJSC; 2000–2004 — chief economist, Fitoservis. Deputy Director for Planning and Economics at the enterprise since 2004."
+    },
+    {
+      "kind": "leaders",
+      "key": "stepanenko-t-m",
+      "path": ["fullName"],
+      "uk": "Степаненко Тетяна Миколаївна",
+      "en": "Tetiana Mykolaivna Stepanenko"
+    },
+    {
+      "kind": "leaders",
+      "key": "stepanenko-t-m",
+      "path": ["position"],
+      "uk": "Головний бухгалтер",
+      "en": "Chief Accountant"
+    },
+    {
+      "kind": "leaders",
+      "key": "stepanenko-t-m",
+      "path": ["photoAlt"],
+      "uk": "Фотопортрет: Степаненко Тетяна Миколаївна, головний бухгалтер",
+      "en": "Portrait photo: Tetiana Mykolaivna Stepanenko, Chief Accountant"
+    },
+    {
+      "kind": "leaders",
+      "key": "stepanenko-t-m",
+      "path": ["bio"],
+      "uk": "Дата народження — 11 січня 1969 року. Місце народження — м. Конотоп Сумської області. Громадянство — громадянка України.\nОсвіта повна вища: у 1994 році закінчила Київський політехнічний інститут за спеціальністю «Технологія машинобудування», інженер-механік.\nТрудова діяльність: 1994–2006 — комерційні підприємства «Восток», «Інтер-Контракт», «Гледфарм ЛТД», Торговий дім «Паланок», «Планокфарм»; 2006–2007 — бухгалтер ЖБК «Маяк-7»; 2007–2008 — бухгалтер ТОВ «А-400»; 2008–2009 — головний бухгалтер МБФ «Фундація юридичних клінік України». З 2009 року — головний бухгалтер підприємства.",
+      "en": "Date of birth: 11 January 1969. Place of birth: Konotop, Sumy Region. Citizenship: Ukrainian.\nComplete higher education: graduated in 1994 from the Kyiv Polytechnic Institute, majoring in Mechanical Engineering Technology, qualified as a mechanical engineer.\nCareer: 1994–2006 — commercial companies Vostok, Inter-Kontrakt, Hledfarm LTD, Palanok Trading House and Planokfarm; 2006–2007 — accountant, Maiak-7 housing construction cooperative; 2007–2008 — accountant, A-400 LLC; 2008–2009 — chief accountant, Foundation of Legal Clinics of Ukraine international charitable foundation. Chief Accountant of the enterprise since 2009."
+    }
+  ]
+}

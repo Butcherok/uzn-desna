@@ -56,6 +56,16 @@ describe('action log labels (TZ 9.7)', () => {
     expect(filterQuery({ user: 'none', from: '', to: '' }, 3)).toEqual({ user: 'none', page: '3' });
   });
 
+  it('english texts from the approved file: field labels, skipped ones named (decision 059)', () => {
+    expect(detailsText({ fields: 'title, summary, group' }, 'services')).toMatch(/^Поля: /u);
+    const line = detailsText({ fields: 'group', skipped: 'summary' }, 'services');
+    expect(line).toMatch(/ · Без перекладу, бо змінився український текст: /u);
+    expect(line).not.toMatch(/summary|group/u);
+    expect(detailsText({ fields: 'areas.2.name, kved.0.title' }, 'enterprise')).not.toMatch(
+      /areas|kved/u,
+    );
+  });
+
   it('no service codes from the live log (12.3, defect D1)', () => {
     const lines = [
       detailsText({ fields: 'slug,title,publishedWhere,filePath,featured,order' }, 'public-docs'),

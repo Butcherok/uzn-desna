@@ -3,10 +3,10 @@
  * интерфейса нет»; решение 056). Ключ без перевода не проходит проверку
  * типов: у обоих языков один и тот же тип `UiStrings`.
  *
- * Украинские строки — прежние строки оболочки, слово в слово. Английские —
- * черновик разработчика на утверждение Заказчика (ТЗ 4.13, В4). Английское
- * название — вариант 2 «как назвали бы в Англии» (решение Заказчика
- * 27.11.2026 ждёт утверждения): меняется здесь, одной строкой на язык.
+ * Украинские строки — прежние строки оболочки, слово в слово. Английские
+ * утверждены Заказчиком построчно 30.11.2026 (ТЗ 4.13, В4; решение 059).
+ * Английское название утверждено 27.11.2026 (решение 056, п. 10): меняется
+ * здесь, одной строкой на язык.
  */
 import type { Lang } from './lang';
 
@@ -111,7 +111,7 @@ export const UI: Record<Lang, UiStrings> = {
     themeGroup: 'Colour theme',
     themeLight: 'Light theme',
     themeDark: 'Dark theme',
-    address: '26 Heroiv Enerhetykiv Street, Kyiv 02232, Ukraine',
+    address: '26 Heroiv Enerhetykiv St, Kyiv 02232, Ukraine',
     edrpou: 'EDRPOU code',
     ogImageAlt:
       'A park in Desnianskyi District: tree-lined paths with benches and street lamps lead to the district administration building and a cinema, with blocks of flats behind',
