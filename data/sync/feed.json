@@ -1,9 +1,69 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-27T14:24:36.677Z",
+  "generatedAt": "2026-11-30T16:14:38.498Z",
   "source": "sync",
   "state": "data",
   "items": [
+    {
+      "urlKey": "theconversation.com/how-a-quarry-saved-an-indiana-city-from-flooding-the-freak-event-is-a-model-for-future-flood-control-296126",
+      "url": "https://theconversation.com/how-a-quarry-saved-an-indiana-city-from-flooding-the-freak-event-is-a-model-for-future-flood-control-296126",
+      "title": "How a quarry saved an Indiana city from flooding – the freak event is a model for future flood control",
+      "sourceId": "theconversation",
+      "sourceName": "The Conversation",
+      "sourceDomain": "theconversation.com",
+      "lang": "en",
+      "publishedAt": "2026-11-30T13:37:22.000Z",
+      "excerpt": "Cities in the Midwest and elsewhere aren’t prepared for a future with more intense storms. ‘Water parking’ is a creative way to help lower the risk.",
+      "category": null,
+      "imagePath": "media/feed/b0f5b9edb8df.webp",
+      "via": "tag",
+      "fetchedAt": "2026-11-30T16:14:38.498Z"
+    },
+    {
+      "urlKey": "desna.kyivzelenbud.com/news/foto/vidnovlyuyemo-zeleni-zony-pislya-vorozhyh-obstriliv",
+      "url": "https://desna.kyivzelenbud.com/news/foto/vidnovlyuyemo-zeleni-zony-pislya-vorozhyh-obstriliv/",
+      "title": "💚 Відновлюємо зелені зони після ворожих обстрілів!",
+      "sourceId": "desna",
+      "sourceName": "КП УЗН Деснянського району",
+      "sourceDomain": "desna.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-11-30T13:00:47.000Z",
+      "excerpt": "19 жовтня 2026 року внаслідок ворожого обстрілу зазнав пошкоджень парк ДШК у Деснянському районі столиці. Працівники КП УЗН Деснянського району м. Києва провели роботи з відновлення газону, щоб…",
+      "category": null,
+      "imagePath": "media/feed/253b34858e34.webp",
+      "via": "tag",
+      "fetchedAt": "2026-11-30T16:14:38.498Z"
+    },
+    {
+      "urlKey": "dnipro.kyivzelenbud.com/news/20-sosen-zvychajnyh-u-parku-za-kinoteatrom-dnipro",
+      "url": "https://dnipro.kyivzelenbud.com/news/20-sosen-zvychajnyh-u-parku-za-kinoteatrom-dnipro/",
+      "title": "🌲 +20 сосен звичайних у парку за кінотеатром Дніпро!",
+      "sourceId": "dnipro",
+      "sourceName": "КП УЗН Дніпровського району",
+      "sourceDomain": "dnipro.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-11-30T07:36:54.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/4db7ca690747.webp",
+      "via": "tag",
+      "fetchedAt": "2026-11-30T16:14:38.498Z"
+    },
+    {
+      "urlKey": "podol.kyivzelenbud.com/news/dbayemo-pro-komfort-u-parkah-i-skverah",
+      "url": "https://podol.kyivzelenbud.com/news/dbayemo-pro-komfort-u-parkah-i-skverah/",
+      "title": "Дбаємо про комфорт у парках і скверах 🛠️",
+      "sourceId": "podol",
+      "sourceName": "КП УЗН Подільського району",
+      "sourceDomain": "podol.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-11-30T04:58:37.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/2c54afc9937e.webp",
+      "via": "tag",
+      "fetchedAt": "2026-11-30T16:14:38.498Z"
+    },
     {
       "urlKey": "desna.kyivzelenbud.com/news/na-prospekti-chervonoyi-kalyny-vysadzhuyut-yevropejski-lypy",
       "url": "https://desna.kyivzelenbud.com/news/na-prospekti-chervonoyi-kalyny-vysadzhuyut-yevropejski-lypy/",
@@ -35,6 +95,51 @@
       "fetchedAt": "2026-11-27T14:24:36.677Z"
     },
     {
+      "urlKey": "dnipro.kyivzelenbud.com/news/ozelenennya-na-reversi-ale-rezultat-upered",
+      "url": "https://dnipro.kyivzelenbud.com/news/ozelenennya-na-reversi-ale-rezultat-upered/",
+      "title": "Озеленення на реверсі, але результат – уперед",
+      "sourceId": "dnipro",
+      "sourceName": "КП УЗН Дніпровського району",
+      "sourceDomain": "dnipro.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-11-27T07:30:06.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/cd1189e505a1.webp",
+      "via": "tag",
+      "fetchedAt": "2026-11-30T16:14:38.498Z"
+    },
+    {
+      "urlKey": "dnipro.kyivzelenbud.com/news/shhe-bilshe-zeleni-dlya-nashogo-mista",
+      "url": "https://dnipro.kyivzelenbud.com/news/shhe-bilshe-zeleni-dlya-nashogo-mista/",
+      "title": "Ще більше зелені для нашого міста!",
+      "sourceId": "dnipro",
+      "sourceName": "КП УЗН Дніпровського району",
+      "sourceDomain": "dnipro.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-11-26T07:27:08.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/0d4281ed61b0.webp",
+      "via": "tag",
+      "fetchedAt": "2026-11-30T16:14:38.498Z"
+    },
+    {
+      "urlKey": "dnipro.kyivzelenbud.com/news/informuyemo-pro-demontazh-gojdalky-u-parku-na-dniprovskij-naberezhnij",
+      "url": "https://dnipro.kyivzelenbud.com/news/informuyemo-pro-demontazh-gojdalky-u-parku-na-dniprovskij-naberezhnij/",
+      "title": "Інформуємо про демонтаж гойдалки у парку на Дніпровській набережній.",
+      "sourceId": "dnipro",
+      "sourceName": "КП УЗН Дніпровського району",
+      "sourceDomain": "dnipro.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-11-26T07:25:37.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/632d053bc328.webp",
+      "via": "tag",
+      "fetchedAt": "2026-11-30T16:14:38.498Z"
+    },
+    {
       "urlKey": "podol.kyivzelenbud.com/news/podilskyj-rajon-staye-shhe-zelenishym",
       "url": "https://podol.kyivzelenbud.com/news/podilskyj-rajon-staye-shhe-zelenishym/",
       "title": "Подільський район стає ще зеленішим 🌳",
@@ -63,6 +168,21 @@
       "imagePath": "media/feed/395c592724c2.webp",
       "via": "tag",
       "fetchedAt": "2026-11-27T07:04:49.445Z"
+    },
+    {
+      "urlKey": "dnipro.kyivzelenbud.com/news/pershyj-snig-tse-zavzhdy-osoblyva-atmosfera-trohy-zymovoyi-magiyi-ta-novyj-nastrij-mista",
+      "url": "https://dnipro.kyivzelenbud.com/news/pershyj-snig-tse-zavzhdy-osoblyva-atmosfera-trohy-zymovoyi-magiyi-ta-novyj-nastrij-mista/",
+      "title": "Перший сніг — це завжди особлива атмосфера, трохи зимової магії та новий настрій міста ❄️",
+      "sourceId": "dnipro",
+      "sourceName": "КП УЗН Дніпровського району",
+      "sourceDomain": "dnipro.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-11-25T07:24:27.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/5fd0ccb0cf8c.webp",
+      "via": "tag",
+      "fetchedAt": "2026-11-30T16:14:38.498Z"
     },
     {
       "urlKey": "podol.kyivzelenbud.com/news/vidnovlyuyemo-gazony-podilskogo-rajonu",
@@ -3920,7 +4040,7 @@
       "fetchedAt": "2026-11-20T08:48:40.822Z"
     }
   ],
-  "fetchedAt": "2026-11-27T14:24:36.677Z",
-  "lastSuccessAt": "2026-11-27T14:24:36.677Z",
+  "fetchedAt": "2026-11-30T16:14:38.498Z",
+  "lastSuccessAt": "2026-11-30T16:14:38.498Z",
   "sourceErrors": []
 }
