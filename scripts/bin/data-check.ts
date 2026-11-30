@@ -19,6 +19,7 @@ import {
   staticBlockSchema,
   syncStateFileSchema,
   tendersFileSchema,
+  translationSeedSchema,
   vacancySchema,
   SCHEMA_VERSION,
 } from '@uzn/shared';
@@ -77,6 +78,60 @@ async function checkSyncFiles(problems: string[]): Promise<void> {
     }
     console.log(`data:check — sync/${name}: ок`);
   }
+}
+
+/**
+ * Утверждённые английские тексты (решение 059): файл обязан пройти схему —
+ * его читает сервер при запуске. Расхождение `uk` с текущими данными — не
+ * ошибка, а предупреждение: украинский текст поменяли после утверждения, такой
+ * перевод сервер не подставит, его вводят в админке.
+ */
+const SEED_FILE = join(DATA_DIR, 'seed', 'en-content.json');
+
+async function checkTranslationSeed(problems: string[]): Promise<void> {
+  let raw: string;
+  try {
+    raw = await readFile(SEED_FILE, 'utf8');
+  } catch {
+    return; // файла нет — нечего проверять
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch (error) {
+    problems.push(`seed/en-content.json: не разбирается как JSON (${(error as Error).message})`);
+    return;
+  }
+  const result = translationSeedSchema.safeParse(parsed);
+  if (!result.success) {
+    const issue = result.error.issues[0];
+    problems.push(`seed/en-content.json: ${issue?.path.join('.') || 'файл'} — ${issue?.message}`);
+    return;
+  }
+  const cache = new Map<string, Record<string, unknown>[]>();
+  let drift = 0;
+  for (const item of result.data.items) {
+    if (!cache.has(item.kind)) {
+      const file = JSON.parse(await readFile(join(DATA_DIR, `${item.kind}.json`), 'utf8')) as {
+        items: Record<string, unknown>[];
+      };
+      cache.set(item.kind, file.items);
+    }
+    const items = cache.get(item.kind) ?? [];
+    let node: unknown =
+      item.key === 'singleton' ? items[0] : items.find((r) => r['slug'] === item.key);
+    for (const step of item.path)
+      node = (node as Record<string | number, unknown> | undefined)?.[step];
+    if ((node as { uk?: unknown } | undefined)?.uk !== item.uk) {
+      drift += 1;
+      console.log(
+        `data:check — seed/en-content.json: украинский текст изменился, перевод не подставится: ${item.kind}/${item.key}/${item.path.join('.')}`,
+      );
+    }
+  }
+  console.log(
+    `data:check — seed/en-content.json: ок, ${result.data.items.length} полей, расхождений ${drift}`,
+  );
 }
 
 /** Сущности-синглтоны (ТЗ 6.2, кардинальность): ровно одна запись в файле. */
@@ -150,6 +205,7 @@ async function main(): Promise<void> {
   }
 
   await checkSyncFiles(problems);
+  await checkTranslationSeed(problems);
 
   if (problems.length > 0) {
     console.error('data:check — не пройдено:');

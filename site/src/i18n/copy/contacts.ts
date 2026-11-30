@@ -24,4 +24,15 @@ export const CONTACTS_COPY: PageCopy<ContactsCopy> = {
     newTab: '(відкриється в новій вкладці)',
     facebookLink: 'Сторінка підприємства у Facebook',
   },
+  en: {
+    description:
+      'Address, phone numbers and opening hours of Desnianskyi Green Spaces: front office, accounts department, human resources, duty officer. How to get here and our Facebook page.',
+    emailTitle: 'Email',
+    emailNote: '— for enquiries and information requests.',
+    routeTitle: 'How to get here',
+    addressLabel: 'Address:',
+    mapLink: 'Show on Google Maps',
+    newTab: '(opens in a new tab)',
+    facebookLink: 'Our Facebook page (in Ukrainian)',
+  },
 };
