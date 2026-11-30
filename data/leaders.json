@@ -1,22 +1,26 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-21T11:42:35.372Z",
+  "generatedAt": "2026-11-30T07:18:12.040Z",
   "source": "admin-export",
   "items": [
     {
       "slug": "karp-ye-a",
       "fullName": {
-        "uk": "Карп Євген Анатолійович"
+        "uk": "Карп Євген Анатолійович",
+        "en": "Yevhen Anatoliiovych Karp"
       },
       "position": {
-        "uk": "Директор"
+        "uk": "Директор",
+        "en": "Director"
       },
       "bio": {
-        "uk": "Дата народження — 22 серпня 1979 року. Місце народження — м. Потсдам, НДР. Громадянство — громадянин України.\nОсвіта вища: у 2000 році закінчив Київський військовий інститут керівного інженерного складу Національної академії оборони України, у 2009 році — Національний університет біоресурсів і природокористування України.\nТрудова діяльність: 1996–2006 — військова служба у Збройних силах України; 2006–2007 — механізатор підприємства; 2007 — майстер з ремонту машин, механізмів, тепло- та водообладнання; 2007–2008 — заступник директора з питань розвитку, експлуатації машин і механізмів; 2008–2010 — головний інженер; 2010–2011 — тимчасово виконувач обов'язків директора; 2011–2012 — головний інженер; 2012–2013 — перший заступник директора; 2013–2015 — заступник директора з ремонту та експлуатації. З 2015 року — директор підприємства.\nОдружений, виховує доньку."
+        "uk": "Дата народження — 22 серпня 1979 року. Місце народження — м. Потсдам, НДР. Громадянство — громадянин України.\nОсвіта вища: у 2000 році закінчив Київський військовий інститут керівного інженерного складу Національної академії оборони України, у 2009 році — Національний університет біоресурсів і природокористування України.\nТрудова діяльність: 1996–2006 — військова служба у Збройних силах України; 2006–2007 — механізатор підприємства; 2007 — майстер з ремонту машин, механізмів, тепло- та водообладнання; 2007–2008 — заступник директора з питань розвитку, експлуатації машин і механізмів; 2008–2010 — головний інженер; 2010–2011 — тимчасово виконувач обов'язків директора; 2011–2012 — головний інженер; 2012–2013 — перший заступник директора; 2013–2015 — заступник директора з ремонту та експлуатації. З 2015 року — директор підприємства.\nОдружений, виховує доньку.",
+        "en": "Date of birth: 22 August 1979. Place of birth: Potsdam, German Democratic Republic. Citizenship: Ukrainian.\nHigher education: graduated in 2000 from the Kyiv Military Institute of Senior Engineering Staff of the National Defence Academy of Ukraine, and in 2009 from the National University of Life and Environmental Sciences of Ukraine.\nCareer: 1996–2006 — military service in the Armed Forces of Ukraine; 2006–2007 — machine operator at the enterprise; 2007 — foreman for the repair of machinery, mechanisms, heating and water equipment; 2007–2008 — Deputy Director for Development and Operation of Machinery and Mechanisms; 2008–2010 — Chief Engineer; 2010–2011 — Acting Director; 2011–2012 — Chief Engineer; 2012–2013 — First Deputy Director; 2013–2015 — Deputy Director for Repair and Operation. Director of the enterprise since 2015.\nMarried, with a daughter."
       },
       "photoPath": "media/leaders/karp-ye-a-fe70b24d.jpg",
       "photoAlt": {
-        "uk": "Фотопортрет: Карп Євген Анатолійович, директор підприємства"
+        "uk": "Фотопортрет: Карп Євген Анатолійович, директор підприємства",
+        "en": "Portrait photo: Yevhen Anatoliiovych Karp, Director of the enterprise"
       },
       "since": "2015-11-16",
       "order": 1
@@ -24,68 +28,84 @@
     {
       "slug": "kravchenko-o-p",
       "fullName": {
-        "uk": "Кравченко Олег Петрович"
+        "uk": "Кравченко Олег Петрович",
+        "en": "Oleh Petrovych Kravchenko"
       },
       "position": {
-        "uk": "Головний інженер"
+        "uk": "Головний інженер",
+        "en": "Chief Engineer"
       },
       "bio": {
-        "uk": "Дата народження — 5 квітня 1980 року. Місце народження — м. Новгород-Сіверський Чернігівської області. Громадянство — громадянин України.\nОсвіта повна вища: у 2002 році закінчив Національний аграрний університет за спеціальністю «Лісове і садово-паркове господарство».\nТрудова діяльність на підприємстві з 2002 року: майстер бригади з відновлення зелених насаджень; 2003 — начальник дільниць з відновлення зелених насаджень та комплексного благоустрою; 2005 — начальник агро-виробничої служби; 2012 — головний агроном; 2013 — заступник директора з питань озеленення та благоустрою. З 2016 року — головний інженер підприємства."
+        "uk": "Дата народження — 5 квітня 1980 року. Місце народження — м. Новгород-Сіверський Чернігівської області. Громадянство — громадянин України.\nОсвіта повна вища: у 2002 році закінчив Національний аграрний університет за спеціальністю «Лісове і садово-паркове господарство».\nТрудова діяльність на підприємстві з 2002 року: майстер бригади з відновлення зелених насаджень; 2003 — начальник дільниць з відновлення зелених насаджень та комплексного благоустрою; 2005 — начальник агро-виробничої служби; 2012 — головний агроном; 2013 — заступник директора з питань озеленення та благоустрою. З 2016 року — головний інженер підприємства.",
+        "en": "Date of birth: 5 April 1980. Place of birth: Novhorod-Siverskyi, Chernihiv Region. Citizenship: Ukrainian.\nComplete higher education: graduated in 2002 from the National Agrarian University, majoring in Forestry and Landscape Gardening.\nCareer at the enterprise since 2002: foreman of the green space restoration team; 2003 — head of the green space restoration and comprehensive landscaping sections; 2005 — head of the agricultural production service; 2012 — chief agronomist; 2013 — Deputy Director for Planting and Landscaping. Chief Engineer of the enterprise since 2016."
       },
       "photoPath": "media/leaders/kravchenko-o-p-4f9a985e.jpg",
       "photoAlt": {
-        "uk": "Фотопортрет: Кравченко Олег Петрович, головний інженер"
+        "uk": "Фотопортрет: Кравченко Олег Петрович, головний інженер",
+        "en": "Portrait photo: Oleh Petrovych Kravchenko, Chief Engineer"
       },
       "order": 2
     },
     {
       "slug": "levchenko-v-a",
       "fullName": {
-        "uk": "Левченко Володимир Андрійович"
+        "uk": "Левченко Володимир Андрійович",
+        "en": "Volodymyr Andriiovych Levchenko"
       },
       "position": {
-        "uk": "Заступник директора підприємства"
+        "uk": "Заступник директора підприємства",
+        "en": "Deputy Director"
       },
       "bio": {
-        "uk": "Дата народження — 23 листопада 1978 року. Місце народження — с. Топорище Володарсько-Волинського району Житомирської області. Громадянство — громадянин України.\nОсвіта вища: у 2007 році закінчив Національний аграрний університет за спеціальністю «Лісове і садово-паркове господарство».\nТрудова діяльність: 2001 — помічник лісничого Деснянського лісництва Державної резиденції «Залісся»; 2006 — лісничий Рожнянського лісництва; 2008 — майстер лісу Сорокошицького лісництва ДП «Остерський лісгосп». На підприємстві з 2008 року: майстер зеленого господарства дільниці; 2009 — провідний майстер дільниці з благоустрою парків; 2012 — озеленювач на дільниці з відновлення зелених насаджень; 2013 — начальник служби з експлуатації, розвитку та контролю за зеленими насадженнями. З 2016 року — заступник директора з питань озеленення та благоустрою."
+        "uk": "Дата народження — 23 листопада 1978 року. Місце народження — с. Топорище Володарсько-Волинського району Житомирської області. Громадянство — громадянин України.\nОсвіта вища: у 2007 році закінчив Національний аграрний університет за спеціальністю «Лісове і садово-паркове господарство».\nТрудова діяльність: 2001 — помічник лісничого Деснянського лісництва Державної резиденції «Залісся»; 2006 — лісничий Рожнянського лісництва; 2008 — майстер лісу Сорокошицького лісництва ДП «Остерський лісгосп». На підприємстві з 2008 року: майстер зеленого господарства дільниці; 2009 — провідний майстер дільниці з благоустрою парків; 2012 — озеленювач на дільниці з відновлення зелених насаджень; 2013 — начальник служби з експлуатації, розвитку та контролю за зеленими насадженнями. З 2016 року — заступник директора з питань озеленення та благоустрою.",
+        "en": "Date of birth: 23 November 1978. Place of birth: Toporyshche village, Volodarsko-Volynskyi District, Zhytomyr Region. Citizenship: Ukrainian.\nHigher education: graduated in 2007 from the National Agrarian University, majoring in Forestry and Landscape Gardening.\nCareer: 2001 — assistant forester, Desnianske forestry unit of the Zalissia State Residence; 2006 — forester, Rozhnianske forestry unit; 2008 — forest foreman, Sorokoshytske forestry unit of the Oster Forestry State Enterprise (DP Osterskyi Lishosp). At the enterprise since 2008: green space foreman of a section; 2009 — lead foreman of the park landscaping section; 2012 — landscape gardener at the green space restoration section; 2013 — head of the service for the operation, development and monitoring of green spaces. Deputy Director for Planting and Landscaping since 2016."
       },
       "photoPath": "media/leaders/levchenko-v-a-e12c7b82.jpg",
       "photoAlt": {
-        "uk": "Фотопортрет: Левченко Володимир Андрійович, заступник директора підприємства"
+        "uk": "Фотопортрет: Левченко Володимир Андрійович, заступник директора підприємства",
+        "en": "Portrait photo: Volodymyr Andriiovych Levchenko, Deputy Director of the enterprise"
       },
       "order": 3
     },
     {
       "slug": "klymenko-o-yu",
       "fullName": {
-        "uk": "Клименко Олена Юхимівна"
+        "uk": "Клименко Олена Юхимівна",
+        "en": "Olena Yukhymivna Klymenko"
       },
       "position": {
-        "uk": "Заступник директора підприємства"
+        "uk": "Заступник директора підприємства",
+        "en": "Deputy Director"
       },
       "bio": {
-        "uk": "Дата народження — 13 травня 1958 року. Місце народження — с. Топорище Володарсько-Волинського району Житомирської області. Громадянство — громадянка України.\nОсвіта вища: у 1991 році закінчила Київський технологічний інститут харчової промисловості за спеціальністю «Економіка і організація промисловості продовольчих товарів».\nТрудова діяльність: 1979–1998 — ведучий спеціаліст з праці та соціальних відносин ВАТ «Райдуга»; 2000–2004 — головний економіст «Фітосервіс». З 2004 року — заступник директора з планово-економічних питань підприємства."
+        "uk": "Дата народження — 13 травня 1958 року. Місце народження — с. Топорище Володарсько-Волинського району Житомирської області. Громадянство — громадянка України.\nОсвіта вища: у 1991 році закінчила Київський технологічний інститут харчової промисловості за спеціальністю «Економіка і організація промисловості продовольчих товарів».\nТрудова діяльність: 1979–1998 — ведучий спеціаліст з праці та соціальних відносин ВАТ «Райдуга»; 2000–2004 — головний економіст «Фітосервіс». З 2004 року — заступник директора з планово-економічних питань підприємства.",
+        "en": "Date of birth: 13 May 1958. Place of birth: Toporyshche village, Volodarsko-Volynskyi District, Zhytomyr Region. Citizenship: Ukrainian.\nHigher education: graduated in 1991 from the Kyiv Technological Institute of the Food Industry, majoring in Economics and Organisation of the Food Industry.\nCareer: 1979–1998 — lead specialist in labour and social relations, Raiduha OJSC; 2000–2004 — chief economist, Fitoservis. Deputy Director for Planning and Economics at the enterprise since 2004."
       },
       "photoPath": "media/leaders/klymenko-o-yu-24405086.jpg",
       "photoAlt": {
-        "uk": "Фотопортрет: Клименко Олена Юхимівна, заступник директора підприємства"
+        "uk": "Фотопортрет: Клименко Олена Юхимівна, заступник директора підприємства",
+        "en": "Portrait photo: Olena Yukhymivna Klymenko, Deputy Director of the enterprise"
       },
       "order": 4
     },
     {
       "slug": "stepanenko-t-m",
       "fullName": {
-        "uk": "Степаненко Тетяна Миколаївна"
+        "uk": "Степаненко Тетяна Миколаївна",
+        "en": "Tetiana Mykolaivna Stepanenko"
       },
       "position": {
-        "uk": "Головний бухгалтер"
+        "uk": "Головний бухгалтер",
+        "en": "Chief Accountant"
       },
       "bio": {
-        "uk": "Дата народження — 11 січня 1969 року. Місце народження — м. Конотоп Сумської області. Громадянство — громадянка України.\nОсвіта повна вища: у 1994 році закінчила Київський політехнічний інститут за спеціальністю «Технологія машинобудування», інженер-механік.\nТрудова діяльність: 1994–2006 — комерційні підприємства «Восток», «Інтер-Контракт», «Гледфарм ЛТД», Торговий дім «Паланок», «Планокфарм»; 2006–2007 — бухгалтер ЖБК «Маяк-7»; 2007–2008 — бухгалтер ТОВ «А-400»; 2008–2009 — головний бухгалтер МБФ «Фундація юридичних клінік України». З 2009 року — головний бухгалтер підприємства."
+        "uk": "Дата народження — 11 січня 1969 року. Місце народження — м. Конотоп Сумської області. Громадянство — громадянка України.\nОсвіта повна вища: у 1994 році закінчила Київський політехнічний інститут за спеціальністю «Технологія машинобудування», інженер-механік.\nТрудова діяльність: 1994–2006 — комерційні підприємства «Восток», «Інтер-Контракт», «Гледфарм ЛТД», Торговий дім «Паланок», «Планокфарм»; 2006–2007 — бухгалтер ЖБК «Маяк-7»; 2007–2008 — бухгалтер ТОВ «А-400»; 2008–2009 — головний бухгалтер МБФ «Фундація юридичних клінік України». З 2009 року — головний бухгалтер підприємства.",
+        "en": "Date of birth: 11 January 1969. Place of birth: Konotop, Sumy Region. Citizenship: Ukrainian.\nComplete higher education: graduated in 1994 from the Kyiv Polytechnic Institute, majoring in Mechanical Engineering Technology, qualified as a mechanical engineer.\nCareer: 1994–2006 — commercial companies Vostok, Inter-Kontrakt, Hledfarm LTD, Palanok Trading House and Planokfarm; 2006–2007 — accountant, Maiak-7 housing construction cooperative; 2007–2008 — accountant, A-400 LLC; 2008–2009 — chief accountant, Foundation of Legal Clinics of Ukraine international charitable foundation. Chief Accountant of the enterprise since 2009."
       },
       "photoPath": "media/leaders/stepanenko-t-m-99176014.jpg",
       "photoAlt": {
-        "uk": "Фотопортрет: Степаненко Тетяна Миколаївна, головний бухгалтер"
+        "uk": "Фотопортрет: Степаненко Тетяна Миколаївна, головний бухгалтер",
+        "en": "Portrait photo: Tetiana Mykolaivna Stepanenko, Chief Accountant"
       },
       "order": 5
     }

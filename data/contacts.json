@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-26T18:31:19.658Z",
+  "generatedAt": "2026-11-30T07:18:12.040Z",
   "source": "admin-export",
   "items": [
     {
@@ -63,7 +63,8 @@
         "en": "Around the clock, every day"
       },
       "role": {
-        "uk": "Координує роботу підприємства в неробочий час, у вихідні та святкові дні."
+        "uk": "Координує роботу підприємства в неробочий час, у вихідні та святкові дні.",
+        "en": "Coordinates work out of hours, at weekends and on public holidays."
       },
       "roundClock": true,
       "confirmed": true,

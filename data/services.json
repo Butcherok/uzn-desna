@@ -1,189 +1,406 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-17T19:00:00.000Z",
+  "generatedAt": "2026-11-30T07:18:12.040Z",
   "source": "admin-export",
   "items": [
     {
       "slug": "blahoustrii-ozelenennia",
-      "title": { "uk": "Комплексний благоустрій та озеленення територій" },
-      "summary": { "uk": "Озеленення території разом із роботами з її благоустрою." },
-      "group": { "uk": "Озеленення та квітники" },
+      "title": {
+        "uk": "Комплексний благоустрій та озеленення територій",
+        "en": "Comprehensive landscaping and planting"
+      },
+      "summary": {
+        "uk": "Озеленення території разом із роботами з її благоустрою.",
+        "en": "Planting a site together with improving its grounds."
+      },
+      "group": {
+        "uk": "Озеленення та квітники",
+        "en": "Planting and flower beds"
+      },
       "order": 1
     },
     {
       "slug": "hazony",
-      "title": { "uk": "Влаштування та відновлення газонів" },
-      "summary": { "uk": "Створення нового газону або відновлення пошкодженого." },
-      "group": { "uk": "Озеленення та квітники" },
+      "title": {
+        "uk": "Влаштування та відновлення газонів",
+        "en": "Laying and restoring lawns"
+      },
+      "summary": {
+        "uk": "Створення нового газону або відновлення пошкодженого.",
+        "en": "Creating a new lawn or restoring a damaged one."
+      },
+      "group": {
+        "uk": "Озеленення та квітники",
+        "en": "Planting and flower beds"
+      },
       "order": 2
     },
     {
       "slug": "posadka-derev-kushchiv",
-      "title": { "uk": "Посадка декоративних дерев і кущів" },
-      "summary": { "uk": "Висадження декоративних дерев і кущів на території." },
-      "group": { "uk": "Озеленення та квітники" },
+      "title": {
+        "uk": "Посадка декоративних дерев і кущів",
+        "en": "Planting ornamental trees and shrubs"
+      },
+      "summary": {
+        "uk": "Висадження декоративних дерев і кущів на території.",
+        "en": "Planting ornamental trees and shrubs on a site."
+      },
+      "group": {
+        "uk": "Озеленення та квітники",
+        "en": "Planting and flower beds"
+      },
       "order": 3
     },
     {
       "slug": "kvitnyky",
-      "title": { "uk": "Влаштування квітників і квіткового оформлення" },
-      "summary": {
-        "uk": "Квітники з однорічних, двохрічних і багаторічних рослин, а також цибулинних, бульбових і декоративних квітучих."
+      "title": {
+        "uk": "Влаштування квітників і квіткового оформлення",
+        "en": "Flower beds and floral displays"
       },
-      "group": { "uk": "Озеленення та квітники" },
+      "summary": {
+        "uk": "Квітники з однорічних, двохрічних і багаторічних рослин, а також цибулинних, бульбових і декоративних квітучих.",
+        "en": "Flower beds of annuals, biennials and perennials, as well as bulbs, tubers and ornamental flowering plants."
+      },
+      "group": {
+        "uk": "Озеленення та квітники",
+        "en": "Planting and flower beds"
+      },
       "order": 4
     },
     {
       "slug": "rozsada",
-      "title": { "uk": "Вирощування та реалізація розсади" },
-      "summary": { "uk": "Вирощування розсади квітів і декоративних рослин та її продаж." },
-      "group": { "uk": "Озеленення та квітники" },
+      "title": {
+        "uk": "Вирощування та реалізація розсади",
+        "en": "Growing and selling seedlings"
+      },
+      "summary": {
+        "uk": "Вирощування розсади квітів і декоративних рослин та її продаж.",
+        "en": "Growing seedlings of flowers and ornamental plants for sale."
+      },
+      "group": {
+        "uk": "Озеленення та квітники",
+        "en": "Planting and flower beds"
+      },
       "order": 5
     },
     {
       "slug": "fitoreklama",
-      "title": { "uk": "Фітореклама" },
-      "summary": { "uk": "Реклама на квітниках і газоні." },
-      "group": { "uk": "Озеленення та квітники" },
+      "title": {
+        "uk": "Фітореклама",
+        "en": "Floral advertising"
+      },
+      "summary": {
+        "uk": "Реклама на квітниках і газоні.",
+        "en": "Advertising laid out in flower beds and lawns."
+      },
+      "group": {
+        "uk": "Озеленення та квітники",
+        "en": "Planting and flower beds"
+      },
       "order": 6
     },
     {
       "slug": "vykoshuvannia-hazoniv",
-      "title": { "uk": "Викошування газонів" },
-      "summary": { "uk": "Викошування газону." },
-      "group": { "uk": "Догляд за насадженнями" },
+      "title": {
+        "uk": "Викошування газонів",
+        "en": "Lawn mowing"
+      },
+      "summary": {
+        "uk": "Викошування газону.",
+        "en": "Mowing lawns."
+      },
+      "group": {
+        "uk": "Догляд за насадженнями",
+        "en": "Care of plantings"
+      },
       "order": 7
     },
     {
       "slug": "propoliuvannia-kvitnykiv",
-      "title": { "uk": "Прополювання та розпушування квітників" },
-      "summary": { "uk": "Прополювання і розпушування ґрунту у квітниках." },
-      "group": { "uk": "Догляд за насадженнями" },
+      "title": {
+        "uk": "Прополювання та розпушування квітників",
+        "en": "Weeding and loosening flower beds"
+      },
+      "summary": {
+        "uk": "Прополювання і розпушування ґрунту у квітниках.",
+        "en": "Weeding flower beds and loosening the soil."
+      },
+      "group": {
+        "uk": "Догляд за насадженнями",
+        "en": "Care of plantings"
+      },
       "order": 8
     },
     {
       "slug": "poliv",
-      "title": { "uk": "Підкореневий полив" },
-      "summary": { "uk": "Підкореневий полив дерев, газонів і квітників." },
-      "group": { "uk": "Догляд за насадженнями" },
+      "title": {
+        "uk": "Підкореневий полив",
+        "en": "Root watering"
+      },
+      "summary": {
+        "uk": "Підкореневий полив дерев, газонів і квітників.",
+        "en": "Watering trees, lawns and flower beds at the roots."
+      },
+      "group": {
+        "uk": "Догляд за насадженнями",
+        "en": "Care of plantings"
+      },
       "order": 9
     },
     {
       "slug": "dohliad-nasadzhen-mista",
-      "title": { "uk": "Догляд за зеленими насадженнями міста" },
-      "summary": { "uk": "Утримання міських зелених насаджень на підпорядкованих територіях." },
-      "group": { "uk": "Догляд за насадженнями" },
+      "title": {
+        "uk": "Догляд за зеленими насадженнями міста",
+        "en": "Care of the city's green spaces"
+      },
+      "summary": {
+        "uk": "Утримання міських зелених насаджень на підпорядкованих територіях.",
+        "en": "Maintaining the city's green spaces on the sites in our care."
+      },
+      "group": {
+        "uk": "Догляд за насадженнями",
+        "en": "Care of plantings"
+      },
       "order": 10
     },
     {
       "slug": "rekomendatsii-dohliad",
-      "title": { "uk": "Рекомендації з догляду за рослинами" },
-      "summary": {
-        "uk": "Поради, як доглядати за висадженими деревами, кущами, газоном і квітником."
+      "title": {
+        "uk": "Рекомендації з догляду за рослинами",
+        "en": "Plant care advice"
       },
-      "group": { "uk": "Догляд за насадженнями" },
+      "summary": {
+        "uk": "Поради, як доглядати за висадженими деревами, кущами, газоном і квітником.",
+        "en": "Advice on caring for newly planted trees, shrubs, lawns and flower beds."
+      },
+      "group": {
+        "uk": "Догляд за насадженнями",
+        "en": "Care of plantings"
+      },
       "order": 11
     },
     {
       "slug": "obrizka-derev-kushchiv",
-      "title": { "uk": "Санітарна та формувальна обрізка дерев і кущів" },
-      "summary": { "uk": "Обрізка сухих і пошкоджених гілок, формування крони дерев та кущів." },
-      "group": { "uk": "Роботи з деревами" },
+      "title": {
+        "uk": "Санітарна та формувальна обрізка дерев і кущів",
+        "en": "Sanitary and formative pruning of trees and shrubs"
+      },
+      "summary": {
+        "uk": "Обрізка сухих і пошкоджених гілок, формування крони дерев та кущів.",
+        "en": "Removing dead and damaged branches and shaping the crowns of trees and shrubs."
+      },
+      "group": {
+        "uk": "Роботи з деревами",
+        "en": "Tree work"
+      },
       "order": 12
     },
     {
       "slug": "kronuvannia-derev",
-      "title": { "uk": "Кронування дерев" },
-      "summary": { "uk": "Зменшення та формування крони дерева." },
-      "group": { "uk": "Роботи з деревами" },
+      "title": {
+        "uk": "Кронування дерев",
+        "en": "Crown reduction"
+      },
+      "summary": {
+        "uk": "Зменшення та формування крони дерева.",
+        "en": "Reducing and shaping a tree's crown."
+      },
+      "group": {
+        "uk": "Роботи з деревами",
+        "en": "Tree work"
+      },
       "order": 13
     },
     {
       "slug": "znesennia-sukhostoiu",
-      "title": { "uk": "Знесення сухостійних дерев" },
-      "summary": { "uk": "Видалення сухих дерев." },
-      "group": { "uk": "Роботи з деревами" },
+      "title": {
+        "uk": "Знесення сухостійних дерев",
+        "en": "Felling dead trees"
+      },
+      "summary": {
+        "uk": "Видалення сухих дерев.",
+        "en": "Removing dead trees."
+      },
+      "group": {
+        "uk": "Роботи з деревами",
+        "en": "Tree work"
+      },
       "order": 14
     },
     {
       "slug": "vydalennia-omely",
-      "title": { "uk": "Видалення омели" },
-      "summary": { "uk": "Зняття омели з дерев." },
-      "group": { "uk": "Роботи з деревами" },
+      "title": {
+        "uk": "Видалення омели",
+        "en": "Mistletoe removal"
+      },
+      "summary": {
+        "uk": "Зняття омели з дерев.",
+        "en": "Removing mistletoe from trees."
+      },
+      "group": {
+        "uk": "Роботи з деревами",
+        "en": "Tree work"
+      },
       "order": 15
     },
     {
       "slug": "korchuvannia-pniv",
-      "title": { "uk": "Корчування пнів" },
-      "summary": { "uk": "Видалення пнів після зрізаних дерев." },
-      "group": { "uk": "Роботи з деревами" },
+      "title": {
+        "uk": "Корчування пнів",
+        "en": "Stump removal"
+      },
+      "summary": {
+        "uk": "Видалення пнів після зрізаних дерев.",
+        "en": "Removing the stumps of felled trees."
+      },
+      "group": {
+        "uk": "Роботи з деревами",
+        "en": "Tree work"
+      },
       "order": 16
     },
     {
       "slug": "podribnennia-hillia",
-      "title": { "uk": "Подрібнення гілля на щепу" },
-      "summary": { "uk": "Переробка зрізаного гілля на щепу." },
-      "group": { "uk": "Роботи з деревами" },
+      "title": {
+        "uk": "Подрібнення гілля на щепу",
+        "en": "Chipping branches"
+      },
+      "summary": {
+        "uk": "Переробка зрізаного гілля на щепу.",
+        "en": "Turning cut branches into wood chips."
+      },
+      "group": {
+        "uk": "Роботи з деревами",
+        "en": "Tree work"
+      },
       "order": 17
     },
     {
       "slug": "vyvezennia-derevyny",
-      "title": { "uk": "Вивезення зрізаної деревини" },
-      "summary": { "uk": "Вивезення стовбурів і гілля після робіт з деревами." },
-      "group": { "uk": "Роботи з деревами" },
+      "title": {
+        "uk": "Вивезення зрізаної деревини",
+        "en": "Removal of cut timber"
+      },
+      "summary": {
+        "uk": "Вивезення стовбурів і гілля після робіт з деревами.",
+        "en": "Taking away trunks and branches after tree work."
+      },
+      "group": {
+        "uk": "Роботи з деревами",
+        "en": "Tree work"
+      },
       "order": 18
     },
     {
       "slug": "avtovyshka",
-      "title": { "uk": "Послуги автовишки" },
-      "summary": { "uk": "Автовишка для робіт на висоті." },
-      "group": { "uk": "Техніка та транспорт" },
+      "title": {
+        "uk": "Послуги автовишки",
+        "en": "Cherry picker services"
+      },
+      "summary": {
+        "uk": "Автовишка для робіт на висоті.",
+        "en": "A cherry picker for work at height."
+      },
+      "group": {
+        "uk": "Техніка та транспорт",
+        "en": "Machinery and transport"
+      },
       "order": 19
     },
     {
       "slug": "avtotransport-tekhnika",
-      "title": { "uk": "Послуги автотранспорту та спеціальної техніки" },
-      "summary": {
-        "uk": "Автопідіймачі, трактори, екскаватори, вантажні автомобілі, поливо-мийні машини та інша спеціальна техніка."
+      "title": {
+        "uk": "Послуги автотранспорту та спеціальної техніки",
+        "en": "Vehicles and special machinery"
       },
-      "group": { "uk": "Техніка та транспорт" },
+      "summary": {
+        "uk": "Автопідіймачі, трактори, екскаватори, вантажні автомобілі, поливо-мийні машини та інша спеціальна техніка.",
+        "en": "Aerial lifts, tractors, excavators, lorries, watering and street-washing vehicles and other special machinery."
+      },
+      "group": {
+        "uk": "Техніка та транспорт",
+        "en": "Machinery and transport"
+      },
       "order": 20
     },
     {
       "slug": "gruntovi-roboty",
-      "title": { "uk": "Ґрунтові роботи" },
-      "summary": { "uk": "Роботи з ґрунтом на ділянці." },
-      "group": { "uk": "Техніка та транспорт" },
+      "title": {
+        "uk": "Ґрунтові роботи",
+        "en": "Groundworks"
+      },
+      "summary": {
+        "uk": "Роботи з ґрунтом на ділянці.",
+        "en": "Soil work on a site."
+      },
+      "group": {
+        "uk": "Техніка та транспорт",
+        "en": "Machinery and transport"
+      },
       "order": 21
     },
     {
       "slug": "landshaftnyi-dyzain",
-      "title": { "uk": "Послуги ландшафтного дизайну та проектування" },
-      "summary": {
-        "uk": "Робочий проєкт, генеральний план, дендрологічний план з асортиментом рослин і рекомендаціями щодо догляду за ними."
+      "title": {
+        "uk": "Послуги ландшафтного дизайну та проектування",
+        "en": "Landscape design and planning"
       },
-      "group": { "uk": "Проектування та ремонт насаджень" },
+      "summary": {
+        "uk": "Робочий проєкт, генеральний план, дендрологічний план з асортиментом рослин і рекомендаціями щодо догляду за ними.",
+        "en": "Detailed design, master plan and planting plan with a plant list and care recommendations."
+      },
+      "group": {
+        "uk": "Проектування та ремонт насаджень",
+        "en": "Design and restoration of green spaces"
+      },
       "order": 22
     },
     {
       "slug": "remont-nasadzhen",
-      "title": { "uk": "Поточний і капітальний ремонт зелених насаджень" },
-      "summary": { "uk": "Відновлення зелених насаджень — поточне або капітальне." },
-      "group": { "uk": "Проектування та ремонт насаджень" },
+      "title": {
+        "uk": "Поточний і капітальний ремонт зелених насаджень",
+        "en": "Routine and major restoration of green spaces"
+      },
+      "summary": {
+        "uk": "Відновлення зелених насаджень — поточне або капітальне.",
+        "en": "Restoring green spaces, either as routine or as major work."
+      },
+      "group": {
+        "uk": "Проектування та ремонт насаджень",
+        "en": "Design and restoration of green spaces"
+      },
       "order": 23
     },
     {
       "slug": "obiekty-blahoustroiu",
-      "title": { "uk": "Виготовлення об'єктів благоустрою" },
-      "summary": { "uk": "Лави, урни, альтанки та огорожі." },
-      "group": { "uk": "Благоустрій і прибирання" },
+      "title": {
+        "uk": "Виготовлення об'єктів благоустрою",
+        "en": "Making street furniture"
+      },
+      "summary": {
+        "uk": "Лави, урни, альтанки та огорожі.",
+        "en": "Benches, litter bins, gazebos and fences."
+      },
+      "group": {
+        "uk": "Благоустрій і прибирання",
+        "en": "Street furniture and cleaning"
+      },
       "order": 24
     },
     {
       "slug": "klininh-terytorii",
-      "title": { "uk": "Клінінг прилеглої території" },
-      "summary": { "uk": "Прибирання території, прилеглої до об'єкта." },
-      "group": { "uk": "Благоустрій і прибирання" },
+      "title": {
+        "uk": "Клінінг прилеглої території",
+        "en": "Cleaning of adjacent grounds"
+      },
+      "summary": {
+        "uk": "Прибирання території, прилеглої до об'єкта.",
+        "en": "Cleaning the grounds around a building or site."
+      },
+      "group": {
+        "uk": "Благоустрій і прибирання",
+        "en": "Street furniture and cleaning"
+      },
       "order": 25
     }
   ]
