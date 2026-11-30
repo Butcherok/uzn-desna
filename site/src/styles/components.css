@@ -429,7 +429,7 @@ button.pill__item { cursor: pointer; }
    текст с `aria-current` на подложке, цвет `--c-bg`; другой — ссылка `--c-mid`.
    Подложка — отдельный элемент: при переходе на другой язык браузер везёт её
    со старого места на новое (`@view-transition` ниже). */
-.lang-switch { display: none; }
+.lang-switch, .header-toggles { display: none; }
 .lang-switch__list { display: flex; list-style: none; margin: 0; padding: 0; }
 .lang-switch__list li { display: flex; }
 .lang-switch__thumb { view-transition-name: lang-thumb; }
@@ -584,6 +584,27 @@ button.pill__item { cursor: pointer; }
   .lang-coin, :root[data-js] .theme-row { display: none; }
   .lang-switch { display: inline-flex; }
   :root[data-js] .theme-switch--bar { display: inline-flex; }
+  /* Решение 062: язык и тема — в одной обёртке. С сенсорным экраном (iPad
+     поперёк и т. п.) — прежний ряд «таблеток» с зонами 44×44 (ТЗ 11.1, п. 4). */
+  .header-toggles { display: flex; flex: none; gap: var(--s-3); }
+  /* С мышью — стопка низких «таблеток» 64×20, скругление `--r-xs`, подложка
+     30×16 со скруглением `--r-2xs`. Ячейка — зона 32×24 (исключение из ТЗ 11.1,
+     п. 4 для точного указателя; WCAG 2.5.8 — 24×24), две строки — 48 px в
+     полосе 72 px. Шрифт `--fs-micro`, значки 12 px: пропорции к высоте 20 px. */
+  @media (pointer: fine) {
+    .header-toggles { flex-direction: column; gap: 0; }
+    .header-toggles .pill::before { inset: 2px 0; border-radius: var(--r-xs); }
+    .header-toggles .pill__thumb { top: 4px; left: 2px; width: 30px; height: 16px; border-radius: var(--r-2xs); }
+    .header-toggles .pill__item { width: 32px; height: 24px; font-size: var(--fs-micro); }
+    .header-toggles .pill__item--a { padding: 4px 0 4px 2px; }
+    .header-toggles .pill__item--b { padding: 4px 2px 4px 0; }
+    .header-toggles .pill__item::after { border-radius: var(--r-2xs); }
+    .header-toggles .pill__item--a::after { inset: 4px 0 4px 2px; }
+    .header-toggles .pill__item--b::after { inset: 4px 2px 4px 0; }
+    .header-toggles .pill__item svg { width: 12px; height: 12px; }
+    .header-toggles .lang-switch[data-current="en"] .lang-switch__thumb { left: 32px; }
+    .header-toggles .theme-switch__thumb { translate: calc(var(--theme-at) * 30px) 0; }
+  }
   .nav__list[popover] {
     display: flex; gap: var(--s-5);
     position: static; inset: auto; width: auto;

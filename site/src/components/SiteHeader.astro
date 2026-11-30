@@ -136,7 +136,10 @@ const href = (path: string): string => withBase(localizedPath(path, lang));
       </ul>
     </nav>
 
-    <LangSwitch path={currentPath} lang={lang} variant="pill" />
-    <ThemeSwitch lang={lang} variant="bar" />
+    {/* От 1024 px — стопка из двух низких «таблеток» (решение 062) */}
+    <div class="header-toggles">
+      <LangSwitch path={currentPath} lang={lang} variant="pill" />
+      <ThemeSwitch lang={lang} variant="bar" />
+    </div>
   </div>
 </header>
