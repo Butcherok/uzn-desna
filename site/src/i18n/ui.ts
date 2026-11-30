@@ -19,6 +19,8 @@ export interface UiStrings {
   /** Окончание подписи ссылки-логотипа: «…, головна» */
   brandHome: string;
   skip: string;
+  /** Плавающая кнопка «Нагору» на всех страницах (решение 061) */
+  toTop: string;
   navLabel: string;
   menuButton: string;
   crumbsLabel: string;
@@ -64,6 +66,7 @@ export const UI: Record<Lang, UiStrings> = {
     nameShort: 'КП УЗН Деснянського району',
     brandHome: 'головна',
     skip: 'Перейти до вмісту',
+    toTop: 'Нагору',
     navLabel: 'Розділи сайту',
     menuButton: 'Меню розділів',
     crumbsLabel: 'Ви тут',
@@ -101,6 +104,7 @@ export const UI: Record<Lang, UiStrings> = {
     nameShort: 'Desnianskyi Green Spaces',
     brandHome: 'home',
     skip: 'Skip to content',
+    toTop: 'Back to top',
     navLabel: 'Site sections',
     menuButton: 'Sections menu',
     crumbsLabel: 'You are here',

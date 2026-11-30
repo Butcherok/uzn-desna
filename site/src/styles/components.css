@@ -792,6 +792,12 @@ button.pill__item { cursor: pointer; }
   .lang-switch__item[aria-current], .theme-switch__item[aria-pressed="true"] { forced-color-adjust: none; color: HighlightText; }
   .theme-switch__item[aria-pressed="false"] { color: ButtonText; }
   .pill__item:focus-visible::after, .lang-coin__link:focus-visible::before { outline-color: Highlight; }
+  /* «Нагору», стрелки и точки карусели, полоса «Повернутися» (решение 061) */
+  .to-top { border: var(--bw) solid CanvasText; }
+  .to-top__fill { stroke: Highlight; }
+  .gallery__dot::before { background: CanvasText; }
+  .gallery__dot[aria-current="true"]::before { background: Highlight; }
+  .back-bar.is-stuck { border-bottom-color: CanvasText; }
 }
 
 /* ---------- Навигационная цепочка (ТЗ 3.1; решение 054) ----------
@@ -819,7 +825,8 @@ kbd {
   /* Переходы снимаются целиком: смена носителя меняет цвета, и браузер успевает
      поймать их на полпути — граница телефона уходила на бумагу выцветшей. */
   *, *::before, *::after { transition: none !important; }
-  .site-header, .nav, .btn, .skip { display: none !important; }
+  .site-header, .nav, .btn, .skip, .to-top, .gallery__arrows, .gallery__pager { display: none !important; }
+  .back-bar { position: static; }
   body { background: var(--c-print-bg); color: var(--c-print-ink); font-size: var(--fs-print); }
   .tel { border: var(--bw) solid var(--c-print-ink); }
   a[href^="tel:"]::after { content: ""; }
@@ -889,7 +896,6 @@ a.pager__link:hover { background: var(--c-pale); color: var(--c-ink); }
 .card--zone .card__meta { padding-top: var(--s-1); }
 .card__media--zone { aspect-ratio: 4 / 3; }
 
-.zone__back { margin: 0 0 var(--s-2); }
 .zone__title { text-align: center; }
 .zone__meta {
   display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-1) var(--s-4);
@@ -905,18 +911,126 @@ a.pager__link:hover { background: var(--c-pale); color: var(--c-ink); }
 .gallery__track:focus-visible { outline: var(--focus-w) solid var(--c-focus); outline-offset: var(--focus-offset); }
 .gallery__list { display: flex; }
 .gallery__list li + li { margin-top: 0; }
-.gallery__slide { flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 4 / 3; }
-.gallery__slide img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.gallery__slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: center; }
+.gallery__frame { aspect-ratio: 4 / 3; overflow: hidden; }
+.gallery__frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .gallery--empty .card__media { border-radius: var(--r-md); overflow: hidden; }
-.gallery__nav {
-  display: flex; align-items: center; justify-content: center; gap: var(--s-4);
-  margin-top: var(--s-3);
+
+/* «Соседи выглядывают» (решение 061): от двух фото лента шире текста, кадр —
+   74 % ленты (84 % на телефоне), соседние видны по краям в боковых полях. Масштаб и приглушение соседей задаёт
+   скрипт; без него кадры просто стоят рядом. */
+.gallery:not(.gallery--single) { max-width: 1000px; position: relative; }
+.gallery:not(.gallery--single) .gallery__track {
+  background: none; border-radius: 0; scrollbar-width: none;
+  padding-block: var(--s-2) var(--s-5); padding-inline: 8%; scroll-padding-inline: 8%;
 }
-.gallery__nav[hidden] { display: none; }
-.gallery__btn { min-width: var(--tap); font-size: 1.5rem; line-height: 1; }
-.gallery__btn:disabled { opacity: .45; cursor: default; }
-.gallery__count { min-width: 4.5em; text-align: center; font-variant-numeric: tabular-nums; }
+@media (min-width: 600px) {
+  .gallery:not(.gallery--single) .gallery__track { padding-inline: 13%; scroll-padding-inline: 13%; }
+}
+.gallery:not(.gallery--single) .gallery__track::-webkit-scrollbar { display: none; }
+.gallery:not(.gallery--single) .gallery__slide { flex-basis: 100%; padding-inline: var(--s-1); }
+.gallery:not(.gallery--single) .gallery__frame {
+  border-radius: var(--r-lg); background: var(--c-pale);
+  box-shadow: var(--shadow-float);
+  transform-origin: center; will-change: transform;
+}
+.gallery:not(.gallery--single) .gallery__frame img { object-fit: cover; }
+.gallery.is-enhanced .gallery__slide { cursor: pointer; }
+.gallery__stage { position: relative; }
+.gallery__arrows { position: absolute; inset: 0; pointer-events: none; }
+.gallery__arrows[hidden], .gallery__pager[hidden] { display: none; }
+.gallery__btn {
+  position: absolute; top: 50%; pointer-events: auto;
+  display: grid; place-items: center;
+  width: var(--tap); height: var(--tap); padding: 0;
+  border: var(--bw) solid var(--c-border); border-radius: 50%;
+  background: var(--c-surface); color: var(--c-ink); box-shadow: var(--shadow-float);
+  cursor: pointer; transform: translateY(-50%);
+  transition: background-color var(--motion-fast) var(--motion-ease), opacity var(--motion-switch) var(--motion-ease);
+}
+.gallery__btn--prev { left: var(--s-1); }
+.gallery__btn--next { right: var(--s-1); }
+.gallery__btn:hover { background: var(--c-mint); }
+.gallery__btn:disabled { opacity: 0; pointer-events: none; }
+.gallery__btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.gallery__dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 0; margin-top: var(--s-2); }
+/* Точка 10 px, тач-цель — кнопка целиком, 44 × 28 (ТЗ 11.1, п. 4: соседние
+   цели вплотную, по высоте не меньше 24 px) */
+.gallery__dot {
+  display: grid; place-items: center; width: 28px; height: var(--tap); padding: 0;
+  border: 0; background: none; cursor: pointer;
+}
+.gallery__dot::before {
+  content: ""; width: 10px; height: 10px; border-radius: var(--r-pill);
+  background: var(--c-olive); opacity: .5;
+  transition: width var(--motion-switch) var(--motion-ease), opacity var(--motion-switch) var(--motion-ease);
+}
+.gallery__dot[aria-current="true"] { width: 44px; }
+.gallery__dot[aria-current="true"]::before { width: 32px; opacity: 1; background: var(--c-mid); }
+.gallery__dot:focus-visible { outline: var(--focus-w) solid var(--c-focus); outline-offset: -2px; border-radius: var(--r-sm); }
+.gallery__count { display: block; text-align: center; font-size: var(--fs-caption); color: var(--c-deep); font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: no-preference) { .gallery__track { scroll-behavior: smooth; } }
+
+/* ---------- «Повернутися» (решение 061) ---------- */
+/* Липкая полоса под шапкой: не уезжает при прокрутке. Когда заголовок ушёл
+   под неё, подпись ссылки сжимается до стрелки и появляется название. */
+.back-bar {
+  position: sticky; top: calc(var(--h-header) + var(--bw)); z-index: 9;
+  background: var(--c-bg); border-bottom: var(--bw) solid transparent;
+  transition: border-color var(--motion-switch) var(--motion-ease);
+}
+.back-bar__inner {
+  display: flex; align-items: center; gap: var(--s-2); min-height: var(--tap);
+  padding-inline: calc(var(--gutter) - var(--s-2));
+}
+/* Полоса стоит над `main`: его верхний отступ сокращается, чтобы расстояние
+   до заголовка осталось прежним. */
+.back-bar + main.section { padding-top: var(--s-2); }
+.back-bar.is-stuck { border-bottom-color: var(--c-line); }
+.back-bar__link {
+  display: inline-flex; align-items: center; gap: var(--s-1); flex: none;
+  min-height: var(--tap); min-width: var(--tap); padding-inline: var(--s-2);
+  border-radius: var(--r-sm); font-weight: 600; text-decoration: none;
+}
+.back-bar__link:hover { background: var(--c-pale); }
+.back-bar__icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.back-bar__title {
+  flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: var(--f-head); font-weight: 700;
+  opacity: 0; transform: translateY(6px); visibility: hidden;
+  transition: opacity var(--motion-switch) var(--motion-ease), transform var(--motion-switch) var(--motion-ease), visibility 0s linear var(--motion-switch);
+}
+.back-bar.is-stuck .back-bar__title { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+/* На телефоне в полосе места на одно: стрелка и название */
+@media (max-width: 599px) {
+  .back-bar.is-stuck .back-bar__link span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* ---------- «Нагору» (решение 061) ---------- */
+/* На всех страницах, правый нижний угол. Слой выше шапки (10), ниже ссылки
+   «Перейти до вмісту» (20); меню-popover — в верхнем слое браузера. */
+.to-top {
+  position: fixed; right: var(--s-4); bottom: var(--s-4); z-index: 15;
+  right: max(var(--s-4), env(safe-area-inset-right)); bottom: max(var(--s-4), env(safe-area-inset-bottom));
+  display: grid; place-items: center; width: 48px; height: 48px; padding: 0;
+  border: 0; border-radius: 14px; background: var(--c-surface); color: var(--c-ink);
+  box-shadow: var(--shadow-float); cursor: pointer;
+  opacity: 0; visibility: hidden; transform: translateY(16px) scale(.9);
+  transition: opacity var(--motion-switch) var(--motion-ease), transform var(--motion-switch) var(--motion-ease),
+    visibility 0s linear var(--motion-switch), background-color var(--motion-fast) var(--motion-ease);
+}
+.to-top[hidden] { display: none; }
+.to-top.is-shown { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.to-top:hover { background: var(--c-pale); }
+.to-top:active { transform: scale(.94); }
+.to-top:focus-visible { outline: var(--focus-w) solid var(--c-focus); outline-offset: var(--focus-offset); }
+.to-top__ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+.to-top__ring rect { fill: none; stroke-width: 3.5; }
+.to-top__track { stroke: var(--c-line); }
+.to-top__fill { stroke: var(--c-mid); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.to-top__arrow { position: relative; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+/* Повышенный контраст: тени сняты (токены), кнопку отделяет рамка */
+@media (prefers-contrast: more) { .to-top { border: var(--bw) solid var(--c-border); } }
 
 .zone__text { max-width: 72ch; margin-inline: auto; }
 .zone__more { margin-top: var(--s-3); }
@@ -928,13 +1042,9 @@ a.pager__link:hover { background: var(--c-pale); color: var(--c-ink); }
 .zone__more[open] { display: flex; flex-direction: column; }
 .zone__more[open] > summary { margin-top: var(--s-3); }
 
-.to-top { margin-top: var(--s-8); text-align: center; }
-.to-top a { display: inline-flex; align-items: center; min-height: var(--tap); }
 /* Отдельные ссылки, не слово в предложении: цель 44 px (ТЗ 11.1, п. 4) */
-.zone__back a, .zone__meta a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.zone__meta a { display: inline-flex; align-items: center; min-height: var(--tap); }
 .zone__meta { align-items: center; }
-.gallery__btn { width: auto; flex: none; }
-.to-top { max-width: none; }
 /* Переключатель «Усі · Парки · Сквери» — в одну строку от 360 px, на 320 — в две */
 .zone-filter .btn {
   width: auto; min-height: var(--tap); gap: 0;

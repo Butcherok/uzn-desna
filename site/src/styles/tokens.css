@@ -171,6 +171,8 @@
      раздел 7; решение 058). В повышенном контрасте и в системных цветах
      Windows снимается: там отделяет рамка. */
   --shadow-thumb: 0 1px 2px rgb(0 0 0 / 0.28), 0 1px 1px rgb(0 0 0 / 0.12);
+  /* Плавающие элементы над страницей: «Нагору», кадр и стрелки карусели (решение 061) */
+  --shadow-float: 0 6px 18px rgb(29 67 50 / 0.28), 0 2px 4px rgb(29 67 50 / 0.18);
 
   /* ---------- Движение (дизайн-система, раздел 10) ---------- */
   /* Меняется только цвет: ни одно правило не двигает разметку. Исключение —
@@ -257,6 +259,7 @@
     --c-alert:    #E8836C;  /* на сайте не используется (решение 052); 6,67:1 */
     --theme-at: 1;
     --hero-pic-shadow: 0 6px 20px rgb(0 0 0 / 0.5);
+    --shadow-float: 0 6px 18px rgb(0 0 0 / 0.55), 0 2px 4px rgb(0 0 0 / 0.4);
     --hero-aside-filter: brightness(0.65) saturate(0.85) drop-shadow(0 4px 6px rgb(0 0 0 / 0.4));
   }
 }
@@ -275,6 +278,7 @@
     --c-alert:    #E8836C;
     --theme-at: 1;
     --hero-pic-shadow: 0 6px 20px rgb(0 0 0 / 0.5);
+    --shadow-float: 0 6px 18px rgb(0 0 0 / 0.55), 0 2px 4px rgb(0 0 0 / 0.4);
     --hero-aside-filter: brightness(0.65) saturate(0.85) drop-shadow(0 4px 6px rgb(0 0 0 / 0.4));
   }
   /* Выбрали светлую при тёмной системе: полосы прокрутки и поля браузера
@@ -305,7 +309,7 @@
     --c-surface:  #FFFFFF;
     --c-alert:    #8A2A17;
   }
-  :root, .site-footer { --focus-w: 4px; --shadow-thumb: none; }
+  :root, .site-footer { --focus-w: 4px; --shadow-thumb: none; --shadow-float: none; }
   /* В подвале `--c-sand` — подпись на тёмной заливке, а не линия на белом */
   .site-footer { --c-sand: #E4DFC9; }  /* 9,39:1 на --c-deep */
 }
