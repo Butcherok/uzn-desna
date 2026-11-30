@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import type { TranslationSeed } from '@uzn/shared';
 import { MemoryStore } from './gateway/memory-store.js';
-import { EN_CONTENT, INITIAL_DATA } from './gateway/initial-data.js';
+import {
+  EN_CONTENT,
+  EN_PAGES_BACKFILL_ID,
+  EN_PAGES_CONTENT,
+  INITIAL_DATA,
+} from './gateway/initial-data.js';
 import { seedContent } from './domain/content-seed.js';
 import { TRANSLATION_BACKFILL_ID, backfillTranslations } from './domain/translation-backfill.js';
 
@@ -23,6 +28,26 @@ async function record(
 }
 
 describe('backfillTranslations', () => {
+  it('fills the 33 approved page texts (решение 063) under its own mark, static blocks by blockKey', async () => {
+    const store = await seededStore();
+    await backfillTranslations(store, EN_CONTENT, now);
+    const out = await backfillTranslations(store, EN_PAGES_CONTENT, now, EN_PAGES_BACKFILL_ID);
+    expect(out).toEqual({
+      filled: { 'public-docs': 24, vacancies: 7, 'static-blocks': 2 },
+      skipped: [],
+    });
+    const note = (await store.listContent('static-blocks')).find(
+      (r) => r.key === 'news.feed.note',
+    )!;
+    expect((note.data.text as { en?: string }).en).toMatch(/^News from the enterprise/);
+    expect(await store.listBackfills()).toEqual(
+      expect.arrayContaining([TRANSLATION_BACKFILL_ID, EN_PAGES_BACKFILL_ID]),
+    );
+    expect(
+      await backfillTranslations(store, EN_PAGES_CONTENT, now, EN_PAGES_BACKFILL_ID),
+    ).toBeUndefined();
+  });
+
   it('fills all 115 approved English fields once, logs each record, leaves unpublished changes', async () => {
     const store = await seededStore();
     const out = await backfillTranslations(store, EN_CONTENT, now);

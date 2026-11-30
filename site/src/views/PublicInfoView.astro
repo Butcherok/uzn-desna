@@ -1,0 +1,111 @@
+---
+/**
+ * Страница-указатель «Публічна інформація» (ТЗ 4.3).
+ * Данные — `data/public-docs.json` и `data/static-blocks.json`; в коде
+ * страницы ни одной ссылки и ни одного текста данных нет (ТЗ 4.3, «Риск»).
+ * Английская версия (решение 063): названия и основания документов —
+ * переводом из данных, сами документы на других сайтах — украинские,
+ * полная подпись места публикации говорит «(in Ukrainian)».
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DocLink from '../components/DocLink.astro';
+import { DocCard } from '../components/cards/DocCard';
+import { renderStatic } from '../components/cards/render-static';
+import { RichText } from '../components/cards/RichText';
+import { publicDocs, staticBlockText } from '../gateway/data';
+import { docTarget } from '../gateway/media';
+import { featuredDocs, normList, procurementDocs } from '../domain/public-docs';
+import { withBase } from '../config/site';
+import { localizedPath, type Lang } from '../i18n/lang';
+import { UI } from '../i18n/ui';
+import { pick } from '../i18n/text';
+import { PUBLIC_INFO_COPY, type PublicInfoCopy } from '../i18n/copy/public-info';
+import { copyFor } from '../i18n/copy/types';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ui = UI[lang];
+const copy = copyFor(PUBLIC_INFO_COPY, lang) as PublicInfoCopy;
+const section = ui.sections['/about/public-info/'];
+const note = pick(staticBlockText('public-info.note'), lang);
+const featured = featuredDocs(publicDocs);
+const procurement = procurementDocs(publicDocs);
+const norms = normList(publicDocs);
+---
+
+<BaseLayout section={section} path="/about/public-info/" lang={lang} description={copy.description}>
+  <h1>{section}</h1>
+
+  {note && <Fragment set:html={renderStatic(RichText, { text: note })} />}
+
+  {featured.length > 0 && (
+    <section class="section">
+      <h2>{copy.featured}</h2>
+      <ul class="grid grid--2 list-bare">
+        {featured.map((doc) => (
+          <Fragment
+            set:html={renderStatic(DocCard, {
+              title: pick(doc.title, lang),
+              target: docTarget(doc),
+              place: copy.placeTags[doc.publishedWhere],
+              updatedLabel: copy.updated,
+              lang,
+            })}
+          />
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {procurement.length > 0 && (
+    <section class="section">
+      <h2>{copy.procurement}</h2>
+      <ul class="grid grid--2 list-bare">
+        {procurement.map((doc) => (
+          <Fragment
+            set:html={renderStatic(DocCard, {
+              title: pick(doc.title, lang),
+              target: docTarget(doc),
+              place: copy.placeTags[doc.publishedWhere],
+              updatedLabel: copy.updated,
+              lang,
+            })}
+          />
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {norms.length > 0 && (
+    <section class="section">
+      <h2>{copy.norms}</h2>
+      <table class="specs">
+        <tbody>
+          {norms.map((doc) => (
+            <tr>
+              <th scope="row">{pick(doc.normRef, lang)}</th>
+              <td>
+                {doc.externalUrl || doc.filePath ? (
+                  <DocLink
+                    doc={doc}
+                    label={copy.placeLabels[doc.publishedWhere]}
+                    updatedLabel={copy.updated}
+                    lang={lang}
+                  />
+                ) : (
+                  <>
+                    {copy.placeLabels[doc.publishedWhere]}:{' '}
+                    <a href={withBase(localizedPath('/contacts/', lang))}>{copy.requestLink}</a>
+                  </>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  )}
+</BaseLayout>

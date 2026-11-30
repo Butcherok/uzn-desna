@@ -18,7 +18,7 @@
  * обеих ширинах, и обход с клавиатуры идёт слева направо.
  */
 import { NAV, withBase, type NavItem } from '../config/site';
-import { EN_PAGES } from '../i18n/availability';
+import { englishNav } from '../i18n/availability';
 import { localizedPath, type Lang } from '../i18n/lang';
 import { UI } from '../i18n/ui';
 import { greenZones } from '../gateway/data';
@@ -37,16 +37,13 @@ const ui = UI[lang];
 const isCurrent = (path: string): boolean => path === currentPath;
 
 /**
- * Английское меню (решение 056): только собранные английские страницы, без
- * подпунктов — подразделы не переводятся (ТЗ 4.13). Главная — ссылка-логотип.
+ * Меню (решения 056, 063). Английское — то же дерево, что украинское, но
+ * только собранные английские страницы и с английскими названиями.
+ * Главная — ссылка-логотип.
  */
-const nav: readonly NavItem[] =
-  lang === 'uk'
-    ? // Пустой перечень «Зелених зон» — пункта нет (ТЗ 4.11).
-      NAV.filter((item) => item.path !== ZONES_PATH || greenZones.length > 0)
-    : [...EN_PAGES]
-        .filter((path) => path !== '/')
-        .map((path) => ({ label: ui.sections[path], path }));
+// Пустой перечень «Зелених зон» — пункта нет (ТЗ 4.11).
+const ukNav = NAV.filter((item) => item.path !== ZONES_PATH || greenZones.length > 0);
+const nav: readonly NavItem[] = lang === 'uk' ? ukNav : englishNav(ukNav, ui.sections);
 const href = (path: string): string => withBase(localizedPath(path, lang));
 ---
 

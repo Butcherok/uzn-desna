@@ -2,14 +2,23 @@ import { z } from 'zod';
 
 /**
  * Утверждённый Заказчиком файл переводов (ТЗ 4.13; решение 059):
- * `data/seed/en-content.json`. Сервер при запуске вписывает `en` из него
+ * `data/seed/en-content.json` (решение 059) и `data/seed/en-pages.json` (решение 063). Сервер при запуске вписывает `en` из него
  * только в пустые английские поля и только там, где украинский текст в БД
  * совпадает с утверждённым `uk`: перевод изменившегося текста не подставляется.
  */
 const CYRILLIC = /[Ѐ-ӿ]/u;
 
 export const translationSeedItemSchema = z.object({
-  kind: z.enum(['contacts', 'enterprise', 'services', 'leaders']),
+  kind: z.enum([
+    'contacts',
+    'enterprise',
+    'services',
+    'leaders',
+    'vacancies',
+    'public-docs',
+    'static-blocks',
+    'green-zones',
+  ]),
   /** Ключ записи: `slug` или `singleton` */
   key: z.string().min(1),
   /** Путь к языковому полю внутри данных записи: `['bio']`, `['areas', 2, 'name']` */

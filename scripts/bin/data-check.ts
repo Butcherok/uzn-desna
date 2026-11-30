@@ -84,17 +84,17 @@ async function checkSyncFiles(problems: string[]): Promise<void> {
 }
 
 /**
- * Утверждённые английские тексты (решение 059): файл обязан пройти схему —
- * его читает сервер при запуске. Расхождение `uk` с текущими данными — не
+ * Утверждённые английские тексты (решения 059, 063): файлы обязаны пройти схему —
+ * их читает сервер при запуске. Расхождение `uk` с текущими данными — не
  * ошибка, а предупреждение: украинский текст поменяли после утверждения, такой
  * перевод сервер не подставит, его вводят в админке.
  */
-const SEED_FILE = join(DATA_DIR, 'seed', 'en-content.json');
+const SEED_FILES = ['en-content.json', 'en-pages.json'] as const;
 
-async function checkTranslationSeed(problems: string[]): Promise<void> {
+async function checkTranslationSeed(name: string, problems: string[]): Promise<void> {
   let raw: string;
   try {
-    raw = await readFile(SEED_FILE, 'utf8');
+    raw = await readFile(join(DATA_DIR, 'seed', name), 'utf8');
   } catch {
     return; // файла нет — нечего проверять
   }
@@ -102,13 +102,13 @@ async function checkTranslationSeed(problems: string[]): Promise<void> {
   try {
     parsed = JSON.parse(raw);
   } catch (error) {
-    problems.push(`seed/en-content.json: не разбирается как JSON (${(error as Error).message})`);
+    problems.push(`seed/${name}: не разбирается как JSON (${(error as Error).message})`);
     return;
   }
   const result = translationSeedSchema.safeParse(parsed);
   if (!result.success) {
     const issue = result.error.issues[0];
-    problems.push(`seed/en-content.json: ${issue?.path.join('.') || 'файл'} — ${issue?.message}`);
+    problems.push(`seed/${name}: ${issue?.path.join('.') || 'файл'} — ${issue?.message}`);
     return;
   }
   const cache = new Map<string, Record<string, unknown>[]>();
@@ -122,18 +122,20 @@ async function checkTranslationSeed(problems: string[]): Promise<void> {
     }
     const items = cache.get(item.kind) ?? [];
     let node: unknown =
-      item.key === 'singleton' ? items[0] : items.find((r) => r['slug'] === item.key);
+      item.key === 'singleton'
+        ? items[0]
+        : items.find((r) => r['slug'] === item.key || r['blockKey'] === item.key);
     for (const step of item.path)
       node = (node as Record<string | number, unknown> | undefined)?.[step];
     if ((node as { uk?: unknown } | undefined)?.uk !== item.uk) {
       drift += 1;
       console.log(
-        `data:check — seed/en-content.json: украинский текст изменился, перевод не подставится: ${item.kind}/${item.key}/${item.path.join('.')}`,
+        `data:check — seed/${name}: украинский текст изменился, перевод не подставится: ${item.kind}/${item.key}/${item.path.join('.')}`,
       );
     }
   }
   console.log(
-    `data:check — seed/en-content.json: ок, ${result.data.items.length} полей, расхождений ${drift}`,
+    `data:check — seed/${name}: ок, ${result.data.items.length} полей, расхождений ${drift}`,
   );
 }
 
@@ -244,7 +246,7 @@ async function main(): Promise<void> {
   }
 
   await checkSyncFiles(problems);
-  await checkTranslationSeed(problems);
+  for (const name of SEED_FILES) await checkTranslationSeed(name, problems);
   await checkGreenZonesSeed(problems);
 
   if (problems.length > 0) {

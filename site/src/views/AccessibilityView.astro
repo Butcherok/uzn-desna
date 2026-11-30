@@ -1,0 +1,298 @@
+---
+/**
+ * «Заява про доступність» (ТЗ 4.14, 11.3; решение 054; решения Заказчика
+ * 26.11.2026). Статус — «частково відповідає»: проверка самостоятельная,
+ * без экспертного аудита и без программ чтения с экрана (выбор Заказчика).
+ * Названия настроек устройств даны словами самих настроек, без путей по
+ * меню: пути меняются от версии к версии системы.
+ *
+ * На двух языках (решение 063; до него — только украинский). Строка о
+ * непереведённых разделах выводится, пока у «Зелених зон» нет английской
+ * версии. Телефон и почта — из данных, как в подвале.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PhoneInline from '../components/PhoneInline.astro';
+import { mailtoLinkHtml } from '@uzn/shared';
+import { contacts, enterprise } from '../gateway/data';
+import { contactBySlug } from '../domain/contacts';
+import { A11Y_REVIEWED_AT, withBase } from '../config/site';
+import { INTL_LOCALE, localizedPath, type Lang } from '../i18n/lang';
+import { UI } from '../i18n/ui';
+import { pick } from '../i18n/text';
+import { hasEnglish } from '../i18n/availability';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ui = UI[lang];
+const section = ui.sections['/accessibility/'];
+const office = contactBySlug(contacts, 'pryimalnia');
+const KYIV = { timeZone: 'Europe/Kyiv' } as const;
+const reviewed = new Date(`${A11Y_REVIEWED_AT}T12:00:00Z`).toLocaleDateString(
+  INTL_LOCALE[lang],
+  KYIV,
+);
+const siteUrl = new URL(withBase(localizedPath('/', lang)), Astro.site).href;
+const zonesInEnglish = hasEnglish('/green-zones/');
+
+const description =
+  lang === 'uk'
+    ? 'Наскільки сайт КП УЗН Деснянського району доступний людям з інвалідністю, що ще не перевірено, як збільшити текст і куди повідомити про проблему.'
+    : 'How accessible the Desnianskyi Green Spaces site is to people with disabilities, what is not yet checked, how to enlarge text and where to report a problem.';
+---
+
+<BaseLayout section={section} path="/accessibility/" lang={lang} description={description}>
+  <h1>{section}</h1>
+
+  {lang === 'uk' ? (
+    <>
+      <p>
+        {ui.nameShort} прагне, щоб сайтом могли користуватися всі, зокрема люди з порушеннями зору,
+        слуху, рухових і когнітивних функцій. Заява стосується сайту <a href={siteUrl}>{siteUrl}</a>
+        .
+      </p>
+
+      <section class="section" aria-labelledby="a11y-status">
+        <h2 id="a11y-status">Стан відповідності</h2>
+        <p>
+          Сайт <strong>частково відповідає</strong> настановам з доступності вебвмісту WCAG 2.2
+          рівня AA. «Частково» — бо перевірку ми провели самі, без незалежного аудиту, і частина
+          вмісту від нас не залежить. Що саме — нижче.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="a11y-done">
+        <h2 id="a11y-done">Що зроблено</h2>
+        <ul>
+          <li>
+            Усім сайтом можна користуватися з клавіатури: фокус видно, перше посилання — «Перейти до
+            вмісту».
+          </li>
+          <li>
+            Контраст тексту — не нижчий за 4,5&nbsp;до&nbsp;1; межі кнопок і полів — не нижчі за
+            3&nbsp;до&nbsp;1.
+          </li>
+          <li>
+            Темна тема й підвищений контраст вмикаються самі — за налаштуваннями вашого пристрою.
+          </li>
+          <li>Текст можна збільшити до 400&nbsp;% без прокрутки сторінки вбік.</li>
+          <li>
+            На сторінках немає самочинного руху й автоматичного прокручування: фото в каруселі
+            гортаються лише вашою дією.
+          </li>
+          <li>
+            Зображення мають текстовий опис, сторінки розмічено заголовками й орієнтирами для
+            програм читання з екрана.
+          </li>
+          <li>
+            На сенсорних екранах кнопки й телефони — не менші за 44&nbsp;на&nbsp;44&nbsp;пікселі;
+            номер можна набрати одним дотиком.
+          </li>
+          <li>Публічні сторінки працюють з вимкненим JavaScript.</li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="a11y-limits">
+        <h2 id="a11y-limits">Що може бути недоступним</h2>
+        <ul>
+          <li>
+            Сайт не перевіряли з програмами читання з екрана (NVDA, JAWS, VoiceOver) і не проходив
+            незалежного аудиту.
+          </li>
+          <li>
+            Документи на інших сайтах, на які ведуть посилання (Prozorro, Є-data, сайти органів
+            влади), ми не контролюємо: їхня доступність залежить від власників.
+          </li>
+          <li>
+            Документи у форматі PDF, розміщені на сайті, можуть не мати структури для програм
+            читання з екрана. Потрібен документ в іншому форматі — напишіть нам.
+          </li>
+          <li>
+            «Новини» — публікації інших видань, частина з них англійською. Переклад — машинний, його
+            якість ми не перевіряємо.
+          </li>
+          {!zonesInEnglish && (
+            <li>Англійська версія охоплює не всі розділи: «Зелені зони» поки лише українською.</li>
+          )}
+        </ul>
+      </section>
+
+      <section class="section a11y-how" aria-labelledby="a11y-how">
+        <h2 id="a11y-how">Як збільшити текст і ввімкнути контраст</h2>
+        <h3>Збільшити сторінку</h3>
+        <p>
+          На комп'ютері — клавіші <kbd>Ctrl</kbd> і <kbd>+</kbd> (на Mac — <kbd>Cmd</kbd> і{' '}
+          <kbd>+</kbd>
+          ), повернути як було — <kbd>Ctrl</kbd> і <kbd>0</kbd>. На телефоні — розведіть два пальці
+          на екрані.
+        </p>
+        <h3>Більший шрифт на всіх сайтах</h3>
+        <p>
+          У налаштуваннях браузера знайдіть «Розмір шрифту» або «Масштабування тексту». У Safari на
+          iPhone — кнопка «аА» в рядку адреси.
+        </p>
+        <h3>Підвищений контраст і темна тема</h3>
+        <p>
+          Сайт підхоплює налаштування пристрою: на iPhone, iPad і Mac — «Збільшити контраст», у
+          Windows — «Контрастні теми». Темна тема сайту вмикається разом із темною темою пристрою.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="a11y-feedback">
+        <h2 id="a11y-feedback">Повідомити про проблему</h2>
+        <p>
+          Якщо щось на сайті вам недоступне або потрібна інформація в іншому форматі, напишіть або
+          зателефонуйте нам. Укажіть сторінку й що саме не вдалося.
+        </p>
+        <ul class="list-bare">
+          {enterprise.email && (
+            <li>
+              Пошта: <Fragment set:html={mailtoLinkHtml(enterprise.email)} />
+            </li>
+          )}
+          {office && (
+            <li>
+              {office.purpose.uk}: <PhoneInline phone={office.phone} />
+            </li>
+          )}
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="a11y-method">
+        <h2 id="a11y-method">Як складено цю заяву</h2>
+        <p>
+          Заяву складено <time datetime={A11Y_REVIEWED_AT}>{reviewed}</time> за результатами власної
+          перевірки: автоматичної (axe-core, правила WCAG 2.0–2.2 рівнів A і AA) на всіх сторінках у
+          світлій, темній і контрастній темах, на ширині екрана від 320 до 1920 пікселів і при
+          збільшенні 200 та 400&nbsp;%, і ручного обходу з клавіатури. Заяву переглядаємо після
+          значних змін сайту.
+        </p>
+      </section>
+    </>
+  ) : (
+    <>
+      <p>
+        {ui.nameShort} wants everyone to be able to use this site, including people with visual,
+        hearing, motor and cognitive impairments. This statement applies to{' '}
+        <a href={siteUrl}>{siteUrl}</a>.
+      </p>
+
+      <section class="section" aria-labelledby="a11y-status">
+        <h2 id="a11y-status">Compliance status</h2>
+        <p>
+          This site <strong>partially conforms</strong> to WCAG 2.2 level AA, the web content
+          accessibility guidelines. “Partially” because we carried out the check ourselves, without
+          an independent audit, and some content is outside our control. Details are below.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="a11y-done">
+        <h2 id="a11y-done">What we have done</h2>
+        <ul>
+          <li>
+            The whole site can be used with a keyboard: focus is visible, and the first link is
+            “Skip to content”.
+          </li>
+          <li>Text contrast is at least 4.5 to 1; button and field borders at least 3 to 1.</li>
+          <li>Dark theme and increased contrast follow your device settings.</li>
+          <li>Text can be enlarged to 400% without horizontal scrolling.</li>
+          <li>
+            Nothing on the pages moves or scrolls by itself: photo carousels move only when you use
+            them.
+          </li>
+          <li>
+            Images have text descriptions; pages are marked up with headings and landmarks for
+            screen readers.
+          </li>
+          <li>
+            On touch screens, buttons and phone numbers are at least 44 by 44 pixels; a number can
+            be dialled with one tap.
+          </li>
+          <li>Public pages work with JavaScript turned off.</li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="a11y-limits">
+        <h2 id="a11y-limits">What may not be accessible</h2>
+        <ul>
+          <li>
+            The site has not been tested with screen readers (NVDA, JAWS, VoiceOver) and has not had
+            an independent audit.
+          </li>
+          <li>
+            We do not control documents on other websites we link to (Prozorro, E-data, government
+            websites): their accessibility depends on their owners.
+          </li>
+          <li>
+            PDF documents on this site may lack the structure screen readers need. If you need a
+            document in another format, write to us.
+          </li>
+          <li>
+            “News” consists of publications by other outlets, mostly in Ukrainian. Translation is by
+            machine; we do not check its quality.
+          </li>
+          {!zonesInEnglish && (
+            <li>
+              The English version does not yet cover every section: “Green spaces” is in Ukrainian
+              only for now.
+            </li>
+          )}
+        </ul>
+      </section>
+
+      <section class="section a11y-how" aria-labelledby="a11y-how">
+        <h2 id="a11y-how">How to enlarge text and turn on contrast</h2>
+        <h3>Zoom the page</h3>
+        <p>
+          On a computer, press <kbd>Ctrl</kbd> and <kbd>+</kbd> (<kbd>Cmd</kbd> and <kbd>+</kbd> on
+          a Mac); press <kbd>Ctrl</kbd> and <kbd>0</kbd> to reset. On a phone, spread two fingers on
+          the screen.
+        </p>
+        <h3>Larger text on all websites</h3>
+        <p>
+          In your browser settings, look for “Font size” or “Text scaling”. In Safari on iPhone, use
+          the “aA” button in the address bar.
+        </p>
+        <h3>Increased contrast and dark theme</h3>
+        <p>
+          The site follows your device settings: “Increase contrast” on iPhone, iPad and Mac,
+          “Contrast themes” in Windows. The site’s dark theme turns on with your device’s dark
+          theme.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="a11y-feedback">
+        <h2 id="a11y-feedback">Report a problem</h2>
+        <p>
+          If something on the site is not accessible to you or you need information in another
+          format, write or call us. Tell us the page and what went wrong.
+        </p>
+        <ul class="list-bare">
+          {enterprise.email && (
+            <li>
+              Email: <Fragment set:html={mailtoLinkHtml(enterprise.email)} />
+            </li>
+          )}
+          {office && (
+            <li>
+              {pick(office.purpose, lang)}: <PhoneInline phone={office.phone} />
+            </li>
+          )}
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="a11y-method">
+        <h2 id="a11y-method">How this statement was prepared</h2>
+        <p>
+          This statement was prepared on <time datetime={A11Y_REVIEWED_AT}>{reviewed}</time> based
+          on our own check: automated testing (axe-core, WCAG 2.0–2.2 level A and AA rules) of every
+          page in light, dark and high-contrast themes, at screen widths from 320 to 1920 pixels and
+          at 200% and 400% zoom, plus manual keyboard testing. We review the statement after
+          significant changes to the site.
+        </p>
+      </section>
+    </>
+  )}
+</BaseLayout>

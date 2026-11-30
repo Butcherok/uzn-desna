@@ -23,14 +23,32 @@ export const OG_LOCALE: Record<Lang, string> = { uk: 'uk_UA', en: 'en_GB' };
 export const INTL_LOCALE: Record<Lang, string> = { uk: 'uk-UA', en: 'en-GB' };
 
 /**
- * Страницы английской версии (ТЗ 4.13): Головна, Про підприємство, Послуги,
- * Контакти. Остальное — «Новини», закупівлі, вакансії, публічна інформація,
- * «Заява про доступність», версия 3 «Зелені зони» и «Техніка» — только
- * украинские (ТЗ 4.13; решение В3).
+ * Разделы английской версии (ТЗ 4.13; решения 056, 063). Страница раздела
+ * собирается, только когда переведены все её тексты (`domain/translation`).
+ * «Зелені зони» добавит `feat/en-green-zones`, «Техніку» — задача 5.
  */
-export const EN_SECTIONS = ['/', '/about/', '/services/', '/contacts/'] as const;
+export const EN_SECTIONS = [
+  '/',
+  '/about/',
+  '/about/public-info/',
+  '/tenders/',
+  '/jobs/',
+  '/services/',
+  '/contacts/',
+  '/news/',
+  '/accessibility/',
+] as const;
 
 export type EnSection = (typeof EN_SECTIONS)[number];
+
+/**
+ * Раздел страницы: `/news/3/` → `/news/`. Страницы «Новин» на обоих языках
+ * одни и те же (та же лента, тот же размер страницы), поэтому перевод
+ * раздела — перевод каждой его страницы.
+ */
+export function sectionOf(path: string): string {
+  return /^\/news\/\d+\/$/u.test(path) ? '/news/' : path;
+}
 
 /** Путь страницы на языке: `/services/` → `/en/services/`. Путь — без базы. */
 export function localizedPath(path: string, lang: Lang): string {

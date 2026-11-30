@@ -8,7 +8,7 @@
  * Английское название утверждено 27.11.2026 (решение 056, п. 10): меняется
  * здесь, одной строкой на язык.
  */
-import type { Lang } from './lang';
+import type { EnSection, Lang } from './lang';
 
 export interface UiStrings {
   /** Название в шапке: крупная строка и подпись под ней */
@@ -45,7 +45,7 @@ export interface UiStrings {
    */
   ogImageAlt: string;
   /** Пункты меню и карточки по пути страницы */
-  sections: Record<'/' | '/about/' | '/services/' | '/contacts/', string>;
+  sections: Record<EnSection, string>;
   footer: {
     networkTitle: string;
     /** Подписи ссылок «Підприємства мережі», в порядке `NETWORK_LINKS` */
@@ -84,8 +84,13 @@ export const UI: Record<Lang, UiStrings> = {
     sections: {
       '/': 'Головна',
       '/about/': 'Про підприємство',
+      '/about/public-info/': 'Публічна інформація',
+      '/tenders/': 'Наші закупівлі',
+      '/jobs/': 'Вакансії',
       '/services/': 'Послуги',
       '/contacts/': 'Контакти',
+      '/news/': 'Новини',
+      '/accessibility/': 'Заява про доступність',
     },
     footer: {
       networkTitle: 'Підприємства мережі',
@@ -122,8 +127,13 @@ export const UI: Record<Lang, UiStrings> = {
     sections: {
       '/': 'Home',
       '/about/': 'About us',
+      '/about/public-info/': 'Public information',
+      '/tenders/': 'Procurement',
+      '/jobs/': 'Jobs',
       '/services/': 'Services',
       '/contacts/': 'Contact us',
+      '/news/': 'News',
+      '/accessibility/': 'Accessibility statement',
     },
     footer: {
       networkTitle: 'Our network',
@@ -135,7 +145,7 @@ export const UI: Record<Lang, UiStrings> = {
       facebookLink: 'Our Facebook page (in Ukrainian)',
       rights: 'All rights reserved.',
       updated: 'Updated',
-      accessibility: 'Accessibility statement (in Ukrainian)',
+      accessibility: 'Accessibility statement',
       developer: 'Website by S#RP',
     },
   },

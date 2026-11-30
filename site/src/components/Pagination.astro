@@ -6,28 +6,32 @@
  */
 import { withBase } from '../config/site';
 import { newsPagePath, pageLinks } from '../domain/news';
+import { localizedPath, type Lang } from '../i18n/lang';
+import { NEWS_COPY } from '../i18n/copy/news';
 
 interface Props {
   page: number;
   total: number;
+  lang?: Lang;
 }
 
-const { page, total } = Astro.props;
+const { page, total, lang = 'uk' } = Astro.props;
+const copy = NEWS_COPY[lang] ?? NEWS_COPY.uk;
 const links = pageLinks(page, total);
-const href = (n: number): string => withBase(newsPagePath(n));
+const href = (n: number): string => withBase(localizedPath(newsPagePath(n), lang));
 ---
 
 {total > 1 && (
-  <nav class="pager" aria-label="Сторінки новин">
+  <nav class="pager" aria-label={copy.pagerLabel}>
     <ul class="pager__list list-bare">
       <li class="pager__step">
         {page > 1 ? (
           <a class="pager__link" href={href(page - 1)} rel="prev">
-            <span aria-hidden="true">←</span> Новіші
+            <span aria-hidden="true">←</span> {copy.newer}
           </a>
         ) : (
           <span class="pager__link pager__link--off" aria-hidden="true">
-            ← Новіші
+            ← {copy.newer}
           </span>
         )}
       </li>
@@ -40,12 +44,12 @@ const href = (n: number): string => withBase(newsPagePath(n));
           <li>
             {l.current ? (
               <span class="pager__link pager__link--current" aria-current="page">
-                <span class="vh">Сторінка </span>
+                <span class="vh">{copy.pageWord} </span>
                 {l.page}
               </span>
             ) : (
               <a class="pager__link" href={href(l.page)}>
-                <span class="vh">Сторінка </span>
+                <span class="vh">{copy.pageWord} </span>
                 {l.page}
               </a>
             )}
@@ -55,11 +59,11 @@ const href = (n: number): string => withBase(newsPagePath(n));
       <li class="pager__step">
         {page < total ? (
           <a class="pager__link" href={href(page + 1)} rel="next">
-            Старіші <span aria-hidden="true">→</span>
+            {copy.older} <span aria-hidden="true">→</span>
           </a>
         ) : (
           <span class="pager__link pager__link--off" aria-hidden="true">
-            Старіші →
+            {copy.older} →
           </span>
         )}
       </li>

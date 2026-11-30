@@ -13,6 +13,7 @@ import services from '../../../data/services.json';
 import staticBlocks from '../../../data/static-blocks.json';
 import vacancies from '../../../data/vacancies.json';
 import enContent from '../../../data/seed/en-content.json';
+import enPages from '../../../data/seed/en-pages.json';
 import greenZonesSeed from '../../../data/seed/green-zones.json';
 import {
   greenZonesSeedSchema,
@@ -39,6 +40,13 @@ export const INITIAL_DATA: InitialData = {
  * неверный файл роняет сборку сервера в тестах, а не подставляет мусор.
  */
 export const EN_CONTENT: TranslationSeed = translationSeedSchema.parse(enContent);
+
+/**
+ * Английские тексты «Новин», закупок, вакансий, публичной информации
+ * (решение 063): тот же порядок, своя отметка однократного внесения.
+ */
+export const EN_PAGES_CONTENT: TranslationSeed = translationSeedSchema.parse(enPages);
+export const EN_PAGES_BACKFILL_ID = '2026-11-en-pages';
 
 /**
  * Утверждённый перечень «Зелених зон» (решение 060): вносится один раз при

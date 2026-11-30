@@ -35,25 +35,61 @@ export const STATUS_LABELS: Readonly<Record<string, string>> = {
  */
 export const STATUS_UNKNOWN = 'Статус — на сторінці закупівлі';
 
-export function statusLabel(status: string): string {
-  return STATUS_LABELS[status] ?? STATUS_UNKNOWN;
+/**
+ * Статусы для английской страницы (решение 063): перевод украинских названий
+ * выше, утверждён Заказчиком построчно 30.11.2026.
+ */
+export const STATUS_LABELS_EN: Readonly<Record<string, string>> = {
+  'active.enquiries': 'Clarification period',
+  'active.tendering': 'Accepting bids',
+  'active.pre-qualification': 'Pre-qualification',
+  'active.pre-qualification.stand-still': 'Standstill before auction',
+  'active.auction': 'Auction',
+  'active.qualification': 'Qualification of the winner',
+  'active.awarded': 'Bids evaluated',
+  active: 'Active tender',
+  unsuccessful: 'Unsuccessful',
+  complete: 'Completed',
+  cancelled: 'Cancelled',
+};
+
+export const STATUS_UNKNOWN_EN = 'Status — see the tender page';
+
+export type TenderLang = 'uk' | 'en';
+
+export function statusLabel(status: string, lang: TenderLang = 'uk'): string {
+  return lang === 'uk'
+    ? (STATUS_LABELS[status] ?? STATUS_UNKNOWN)
+    : (STATUS_LABELS_EN[status] ?? STATUS_UNKNOWN_EN);
 }
+
+/** Дата на языке страницы: `ДД.ММ.РРРР` / `DD/MM/YYYY` (`formatDate`, ТЗ 5.1). */
+const dateFor = (iso: string, lang: TenderLang): string => formatDate(iso, lang);
 
 const NBSP = ' ';
 
 /** Сумма с пробелом между тысячами и «грн» после числа (ТЗ 5.1, п. 6). */
-export function formatAmount(amount: number | null, currency: string | null): string | null {
+export function formatAmount(
+  amount: number | null,
+  currency: string | null,
+  lang: TenderLang = 'uk',
+): string | null {
   if (amount === null) return null;
   const [whole = '0', fraction = '00'] = amount.toFixed(2).split('.');
+  if (lang === 'en') {
+    // Английская запись: запятая между тысячами, точка перед копейками, «UAH».
+    const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/gu, ',');
+    return `${grouped}.${fraction}${NBSP}${currency ?? 'UAH'}`;
+  }
   const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/gu, NBSP);
   const unit = currency === null || currency === 'UAH' ? 'грн' : currency;
   return `${grouped},${fraction}${NBSP}${unit}`;
 }
 
 /** Срок подачи: дата и время по часовому поясу, в котором его отдал Prozorro. */
-export function formatDeadline(iso: string | null): string | null {
+export function formatDeadline(iso: string | null, lang: TenderLang = 'uk'): string | null {
   if (iso === null) return null;
-  return `${formatDate(iso)}, ${iso.slice(11, 16)}`;
+  return `${dateFor(iso, lang)}, ${iso.slice(11, 16)}`;
 }
 
 export interface TenderCard {
@@ -66,14 +102,14 @@ export interface TenderCard {
   url: string;
 }
 
-export function tenderCards(items: readonly Tender[]): TenderCard[] {
+export function tenderCards(items: readonly Tender[], lang: TenderLang = 'uk'): TenderCard[] {
   return items.slice(0, TENDERS_SHOWN).map((tender) => ({
     tenderID: tender.tenderID,
     title: tender.title,
-    status: statusLabel(tender.status),
-    amount: formatAmount(tender.amount, tender.currency),
-    published: formatDate(tender.datePublished),
-    deadline: formatDeadline(tender.tenderEndDate),
+    status: statusLabel(tender.status, lang),
+    amount: formatAmount(tender.amount, tender.currency, lang),
+    published: dateFor(tender.datePublished, lang),
+    deadline: formatDeadline(tender.tenderEndDate, lang),
     url: tender.url,
   }));
 }
@@ -84,10 +120,10 @@ export type TendersView =
   | { kind: 'empty' }
   | { kind: 'unavailable' };
 
-export function tendersView(file: TendersFile): TendersView {
+export function tendersView(file: TendersFile, lang: TenderLang = 'uk'): TendersView {
   if (file.state === 'empty') return { kind: 'empty' };
   if (file.items.length === 0) return { kind: 'unavailable' };
   const stale =
-    file.state === 'unknown' && file.fetchedAt !== null ? formatDate(file.fetchedAt) : null;
-  return { kind: 'cards', cards: tenderCards(file.items), stale };
+    file.state === 'unknown' && file.fetchedAt !== null ? dateFor(file.fetchedAt, lang) : null;
+  return { kind: 'cards', cards: tenderCards(file.items, lang), stale };
 }

@@ -11,9 +11,17 @@ export interface VacancyCardProps {
   unit?: string | undefined;
   requirements: string;
   phone: string;
+  /** Подпись телефона: «Телефон» / «Phone» (решение 063) */
+  phoneLabel?: string | undefined;
 }
 
-export function VacancyCard({ position, unit, requirements, phone }: VacancyCardProps) {
+export function VacancyCard({
+  position,
+  unit,
+  requirements,
+  phone,
+  phoneLabel = 'Телефон',
+}: VacancyCardProps) {
   return (
     <li className="card">
       <h3 className="card__title">{position}</h3>
@@ -24,7 +32,7 @@ export function VacancyCard({ position, unit, requirements, phone }: VacancyCard
       )}
       <RichText text={requirements} className="card__text" />
       <p className="card__text">
-        Телефон: <PhoneInline phone={phone} />
+        {phoneLabel}: <PhoneInline phone={phone} />
       </p>
     </li>
   );

@@ -8,10 +8,20 @@
  * Частичная страница со скрытыми блоками не собирается: она показала бы
  * меньше украинской, но и не то, что утверждено.
  */
-import type { Contact, Enterprise, LangText, Leader, Service } from '@uzn/shared';
+import type {
+  Contact,
+  Enterprise,
+  LangText,
+  Leader,
+  PublicDoc,
+  Service,
+  Vacancy,
+} from '@uzn/shared';
 import type { EnSection } from '../i18n/lang';
 import { footerContacts, publishedContacts, contactBySlug } from './contacts';
 import { publishedLeaders } from './leaders';
+import { featuredDocs, normList, procurementDocs, tenderLinks } from './public-docs';
+import { HR_CONTACT_SLUG } from './vacancies';
 
 /** Текст, у которого есть украинский, но нет английского. */
 export function lacksEnglish(text: LangText | undefined): boolean {
@@ -26,6 +36,11 @@ export interface TranslationInput {
   services: readonly Service[];
   /** Блок «Історія підприємства» */
   history: LangText | undefined;
+  /** Вакансии, видимые на сайте в день сборки (решение 063) */
+  vacancies?: readonly Vacancy[] | undefined;
+  publicDocs?: readonly PublicDoc[] | undefined;
+  /** Тексты-пояснения страниц: `news.feed.note`, `public-info.note`, `tenders.note` */
+  notes?: Partial<Record<'news' | 'publicInfo' | 'tenders', LangText | undefined>> | undefined;
   /** Есть ли английские тексты страницы (`PageCopy.en`) */
   copy: Record<EnSection, boolean>;
 }
@@ -35,7 +50,29 @@ export function textsOf(page: EnSection, input: TranslationInput): (LangText | u
   const footer = footerContacts(input.contacts).flatMap((c) => [c.purpose, c.hours]);
   const office = contactBySlug(input.contacts, 'pryimalnia');
   const { enterprise: e } = input;
+  const docs = input.publicDocs ?? [];
+  const hr = contactBySlug(input.contacts, HR_CONTACT_SLUG);
   switch (page) {
+    case '/news/':
+      return [...footer, input.notes?.news];
+    case '/tenders/':
+      return [...footer, input.notes?.tenders, ...tenderLinks(docs).map((d) => d.title)];
+    case '/jobs/':
+      return [
+        ...footer,
+        hr?.hours,
+        ...(input.vacancies ?? []).flatMap((v) => [v.position, v.unit, v.requirements]),
+      ];
+    case '/about/public-info/':
+      return [
+        ...footer,
+        input.notes?.publicInfo,
+        ...featuredDocs(docs).map((d) => d.title),
+        ...procurementDocs(docs).map((d) => d.title),
+        ...normList(docs).map((d) => d.normRef),
+      ];
+    case '/accessibility/':
+      return [...footer, office?.purpose];
     case '/':
       return [...footer, office?.purpose, office?.hours];
     case '/contacts/':

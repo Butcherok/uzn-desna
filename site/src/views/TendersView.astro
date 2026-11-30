@@ -1,0 +1,138 @@
+---
+/**
+ * «Наші закупівлі» (ТЗ 4.9): пояснение, карточки последних закупок из
+ * синхронизации (версия 2) и прямые ссылки на Prozorro и Є-data.
+ *
+ * Карточки выводятся по правилу трёх состояний (ТЗ 3.3, 6.5): при ошибке
+ * источника — прежние карточки с датой получения, без них — «Дані тимчасово
+ * недоступні»; «пусто» при ошибке не показывается.
+ *
+ * Ссылок и текста в коде страницы нет (правило страницы 4.3): пояснение —
+ * блок `tenders.note` в `data/static-blocks.json`, адреса — в
+ * `data/public-docs.json`, те же записи, что и на «Публічній інформації».
+ * С 19.11.2026 блока в данных нет (решение Заказчика, ТЗ 4.9): страница
+ * открывается сразу карточками; пояснение возвращается одной записью данных.
+ * Второй копии адресов не заводится: сменится адрес портала — правится
+ * одна запись выгрузки, а не две страницы.
+ *
+ * Ссылка на Prozorro остаётся на странице и в версии 2: она не зависит
+ * от синхронизации (ТЗ 4.9, «При отсутствии данных»).
+ *
+ * Английская версия (решение 063): подписи, статусы, даты и суммы
+ * по-английски, названия закупок — как в Prozorro, с `lang="uk"` и
+ * пометкой над списком.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { publicDocs, staticBlockText, tenders } from '../gateway/data';
+import { RichText } from '../components/cards/RichText';
+import { renderStatic } from '../components/cards/render-static';
+import { tenderLinks } from '../domain/public-docs';
+import { tendersView } from '../domain/tenders';
+import { withBase } from '../config/site';
+import { localizedPath, type Lang } from '../i18n/lang';
+import { UI } from '../i18n/ui';
+import { pick } from '../i18n/text';
+import { hasEnglish } from '../i18n/availability';
+import { TENDERS_COPY, type TendersCopy } from '../i18n/copy/tenders';
+import { PUBLIC_INFO_COPY, type PublicInfoCopy } from '../i18n/copy/public-info';
+import { copyFor } from '../i18n/copy/types';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ui = UI[lang];
+const copy = copyFor(TENDERS_COPY, lang) as TendersCopy;
+const places = copyFor(PUBLIC_INFO_COPY, lang) as PublicInfoCopy;
+const section = ui.sections['/tenders/'];
+const note = pick(staticBlockText('tenders.note'), lang);
+const links = tenderLinks(publicDocs);
+const view = tendersView(tenders, lang);
+/** Названия закупок — на языке Prozorro (украинском) */
+const titleLang = lang === 'uk' ? undefined : 'uk';
+const infoPath = '/about/public-info/';
+const infoHref = withBase(hasEnglish(infoPath) ? localizedPath(infoPath, lang) : infoPath);
+---
+
+<BaseLayout section={section} path="/tenders/" lang={lang} description={copy.description}>
+  <h1>{section}</h1>
+  {note && <Fragment set:html={renderStatic(RichText, { text: note, className: 'lead' })} />}
+
+  <section class="section" aria-labelledby="tenders-latest">
+    <h2 id="tenders-latest">{copy.latest}</h2>
+    {copy.sourceNote && view.kind === 'cards' && <p>{copy.sourceNote}</p>}
+    {view.kind === 'unavailable' && <p>{copy.unavailable}</p>}
+    {view.kind === 'empty' && <p>{copy.empty}</p>}
+    {view.kind === 'cards' && (
+      <>
+        {view.stale && (
+          <p class="card__text">
+            {copy.staleBefore} {view.stale}
+            {copy.staleAfter}
+          </p>
+        )}
+        <ul class="grid grid--2 list-bare">
+          {view.cards.map((card) => (
+            <li class="card">
+              <h3 class="card__title" lang={titleLang}>
+                <a class="ext" href={card.url} target="_blank" rel="noopener noreferrer">
+                  {card.title}
+                </a>
+              </h3>
+              <p class="card__text">
+                <span class="tag">{card.status}</span>
+              </p>
+              <p class="card__text">
+                {copy.id}: {card.tenderID}
+                <br />
+                {copy.published}: {card.published}
+                {card.amount && (
+                  <>
+                    <br />
+                    {copy.amount}: {card.amount}
+                  </>
+                )}
+                {card.deadline && (
+                  <>
+                    <br />
+                    {copy.deadline}: {card.deadline}
+                  </>
+                )}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+  </section>
+
+  {links.length > 0 && (
+    <section class="section">
+      <h2>{copy.whereToFind}</h2>
+      <ul class="grid grid--2 list-bare">
+        {links.map((doc) => (
+          <li class="card">
+            <h3 class="card__title">
+              <a class="ext" href={doc.externalUrl} target="_blank" rel="noopener noreferrer">
+                {pick(doc.title, lang)}
+              </a>
+            </h3>
+            <p class="card__text">
+              <span class="tag">{places.placeTags[doc.publishedWhere]}</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="section">
+    <h2>{copy.otherDocs}</h2>
+    <p>
+      {copy.otherDocsBefore}
+      <a href={infoHref}>{ui.sections[infoPath]}</a>
+      {copy.otherDocsAfter}
+    </p>
+  </section>
+</BaseLayout>
