@@ -8,6 +8,7 @@
  */
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import ToTop from '../components/ToTop.astro';
 import { contacts, contentUpdatedAt, enterprise } from '../gateway/data';
 import { footerContacts } from '../domain/contacts';
 import { breadcrumbJsonLd, breadcrumbsFor } from '../domain/breadcrumbs';
@@ -199,6 +200,10 @@ const csp = [
       {ui.skip}
     </a>
     <SiteHeader currentPath={path} lang={lang} />
+    {/* Липкая полоса под шапкой — «Повернутися» на вложенных страницах
+        (решение 061). Вне `main`: иначе у подвала она уезжала бы вместе с
+        концом `main`. */}
+    <slot name="subbar" />
     <main id="main" class="container section">
       {crumbs.length > 0 && (
         <nav class="crumbs" aria-label={ui.crumbsLabel}>
@@ -225,5 +230,6 @@ const csp = [
       updatedAt={contentUpdatedAt}
       lang={lang}
     />
+    <ToTop lang={lang} />
   </body>
 </html>

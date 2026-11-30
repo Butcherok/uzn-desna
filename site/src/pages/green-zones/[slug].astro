@@ -5,9 +5,15 @@
  * целыми абзацами до 1200 знаков, остальное под «Читати повністю».
  *
  * Карусель — горизонтальная лента с привязкой к кадру: листается пальцем,
- * колесом и стрелками без JavaScript. Кнопки «‹ ›» и счётчик «3 / 12»
- * добавляет скрипт страницы (отдельный файл, `script-src 'self'`); без него
- * они скрыты. Грузится первое фото, остальные — по мере листания.
+ * колесом и стрелками без JavaScript. С решения 061 — «соседи выглядывают»:
+ * текущее фото по центру, соседние видны по краям уменьшенными и
+ * приглушёнными. Кнопки «‹ ›», точки и счётчик «3 / 12» добавляет скрипт
+ * страницы (отдельный файл, `script-src 'self'`); без него они скрыты.
+ * Грузится первое фото, остальные — по мере листания.
+ *
+ * «Повернутися» — липкая полоса под шапкой (решение 061): не уезжает при
+ * прокрутке; когда заголовок ушёл из вида, рядом со стрелкой появляется
+ * название объекта.
  */
 import { getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -76,10 +82,20 @@ const pageTitle =
 ---
 
 <BaseLayout section={title} path={zonePath(zone)} description={summary} title={pageTitle}>
-  <p class="zone__back">
-    <a href={withBase(back.path)}>← {back.key === 'all' ? 'Усі зелені зони' : back.label}</a>
-  </p>
-  <h1 id="top" class="zone__title">
+  <nav class="back-bar" aria-label="Повернутися" slot="subbar" data-back-bar>
+    <div class="container back-bar__inner">
+      <a class="back-bar__link" href={withBase(back.path)}>
+        <svg class="back-bar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M15 5l-7 7 7 7"></path>
+        </svg>
+        <span>{back.key === 'all' ? 'Усі зелені зони' : back.label}</span>
+      </a>
+      <span class="back-bar__title" aria-hidden="true">
+        {title}
+      </span>
+    </div>
+  </nav>
+  <h1 class="zone__title" data-zone-title>
     {title}
   </h1>
   <p class="zone__meta">
@@ -93,47 +109,74 @@ const pageTitle =
   </p>
 
   {slides.length > 0 ? (
-    <section class="gallery" aria-label={`Фото: ${title}`} data-gallery>
-      <div
-        class="gallery__track"
-        tabindex="0"
-        role="group"
-        aria-label={
-          slides.length > 1 ? `Фото, ${slides.length} шт. Гортайте стрілками або пальцем` : 'Фото'
-        }
-        data-track
-      >
-        <ul class="gallery__list list-bare">
-          {slides.map((s, i) => (
-            <li class="gallery__slide">
-              <img
-                src={s.src}
-                srcset={s.srcSet}
-                sizes="(min-width: 860px) 800px, 100vw"
-                alt={s.alt}
-                width="800"
-                height="600"
-                loading={i === 0 ? 'eager' : 'lazy'}
-                fetchpriority={i === 0 ? 'high' : undefined}
-                decoding="async"
-              />
-            </li>
-          ))}
-        </ul>
+    <section
+      class:list={['gallery', { 'gallery--single': slides.length === 1 }]}
+      aria-label={`Фото: ${title}`}
+      data-gallery
+    >
+      <div class="gallery__stage">
+        <div
+          class="gallery__track"
+          tabindex="0"
+          role="group"
+          aria-label={
+            slides.length > 1 ? `Фото, ${slides.length} шт. Гортайте стрілками або пальцем` : 'Фото'
+          }
+          data-track
+        >
+          <ul class="gallery__list list-bare">
+            {slides.map((s, i) => (
+              <li class="gallery__slide" data-slide>
+                <div class="gallery__frame" data-frame>
+                  <img
+                    src={s.src}
+                    srcset={s.srcSet}
+                    sizes={
+                      slides.length > 1
+                        ? '(min-width: 1080px) 740px, (min-width: 600px) 74vw, 84vw'
+                        : '(min-width: 860px) 800px, 100vw'
+                    }
+                    alt={s.alt}
+                    width="800"
+                    height="600"
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                    fetchpriority={i === 0 ? 'high' : undefined}
+                    decoding="async"
+                  />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+        {slides.length > 1 && (
+          <div class="gallery__arrows" hidden data-nav>
+            <button type="button" class="gallery__btn gallery__btn--prev" data-prev>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M15 5l-7 7 7 7"></path>
+              </svg>
+              <span class="vh">Попереднє фото</span>
+            </button>
+            <button type="button" class="gallery__btn gallery__btn--next" data-next>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M9 5l7 7-7 7"></path>
+              </svg>
+              <span class="vh">Наступне фото</span>
+            </button>
+          </div>
+        )}
       </div>
       {slides.length > 1 && (
-        <div class="gallery__nav" hidden data-nav>
-          <button type="button" class="btn btn--ghost gallery__btn" data-prev>
-            <span aria-hidden="true">‹</span>
-            <span class="vh">Попереднє фото</span>
-          </button>
+        <div class="gallery__pager" hidden data-pager>
+          <div class="gallery__dots" role="group" aria-label="Перейти до фото">
+            {slides.map((_, i) => (
+              <button type="button" class="gallery__dot" data-dot={i}>
+                <span class="vh">Фото {i + 1}</span>
+              </button>
+            ))}
+          </div>
           <span class="gallery__count" aria-live="polite" data-count>
             1 / {slides.length}
           </span>
-          <button type="button" class="btn btn--ghost gallery__btn" data-next>
-            <span aria-hidden="true">›</span>
-            <span class="vh">Наступне фото</span>
-          </button>
         </div>
       )}
     </section>
@@ -157,43 +200,97 @@ const pageTitle =
       )}
     </div>
   )}
-
-  <p class="to-top">
-    <a href="#top">↑ Нагору</a>
-  </p>
 </BaseLayout>
 
 <script>
-  // Кнопки и счётчик карусели (решение 060). Без скрипта лента листается
-  // сама: пальцем, колесом, стрелками после фокуса на ней.
+  // Карусель «соседи выглядывают» и полоса «Повернутися» (решения 060, 061).
+  // Без скрипта лента листается сама: пальцем, колесом, стрелками после
+  // фокуса на ней. Стили — через CSSOM: `style-src 'self'` его не ограничивает.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (v: number, lo: number, hi: number): number => Math.min(Math.max(v, lo), hi);
+
   for (const root of document.querySelectorAll<HTMLElement>('[data-gallery]')) {
     const track = root.querySelector<HTMLElement>('[data-track]');
     const nav = root.querySelector<HTMLElement>('[data-nav]');
+    const pager = root.querySelector<HTMLElement>('[data-pager]');
     const count = root.querySelector<HTMLElement>('[data-count]');
     const prev = root.querySelector<HTMLButtonElement>('[data-prev]');
     const next = root.querySelector<HTMLButtonElement>('[data-next]');
-    if (!track || !nav || !count || !prev || !next) continue;
-    const slides = [...track.querySelectorAll<HTMLElement>('li')];
-    const index = (): number => Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
+    if (!track || !nav || !pager || !count || !prev || !next) continue;
+    const slides = [...track.querySelectorAll<HTMLElement>('[data-slide]')];
+    const frames = slides.map((s) => s.querySelector<HTMLElement>('[data-frame]'));
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    const center = (s: HTMLElement): number => s.offsetLeft + s.offsetWidth / 2;
+    const current = (): number => {
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      let best = 0;
+      slides.forEach((s, i) => {
+        if (Math.abs(center(s) - mid) < Math.abs(center(slides[best]!) - mid)) best = i;
+      });
+      return best;
+    };
+    const go = (i: number): void => {
+      const s = slides[clamp(i, 0, slides.length - 1)]!;
+      track.scrollTo({
+        left: center(s) - track.clientWidth / 2,
+        behavior: reduce.matches ? 'auto' : 'smooth',
+      });
+    };
     const update = (): void => {
-      const i = Math.min(Math.max(index(), 0), slides.length - 1);
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      slides.forEach((s, i) => {
+        const frame = frames[i];
+        if (!frame) return;
+        if (reduce.matches) {
+          frame.style.transform = '';
+          frame.style.filter = '';
+          return;
+        }
+        const d = clamp(Math.abs(center(s) - mid) / Math.max(s.offsetWidth, 1), 0, 1);
+        frame.style.transform = `scale(${(1 - 0.12 * d).toFixed(3)})`;
+        frame.style.filter = `brightness(${(1 - 0.25 * d).toFixed(3)}) saturate(${(1 - 0.4 * d).toFixed(3)})`;
+      });
+      const i = current();
       count.textContent = `${i + 1} / ${slides.length}`;
+      dots.forEach((d, j) => d.setAttribute('aria-current', String(j === i)));
       prev.disabled = i === 0;
       next.disabled = i === slides.length - 1;
     };
-    const go = (step: number): void => {
-      const i = Math.min(Math.max(index() + step, 0), slides.length - 1);
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
-    };
-    prev.addEventListener('click', () => go(-1));
-    next.addEventListener('click', () => go(1));
+    prev.addEventListener('click', () => go(current() - 1));
+    next.addEventListener('click', () => go(current() + 1));
+    dots.forEach((d, j) => d.addEventListener('click', () => go(j)));
+    // Касание соседнего фото подводит его к центру.
+    slides.forEach((s, j) => s.addEventListener('click', () => j !== current() && go(j)));
     let frame = 0;
-    track.addEventListener('scroll', () => {
+    const schedule = (): void => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(update);
-    });
+    };
+    track.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
     nav.hidden = false;
+    pager.hidden = false;
+    root.classList.add('is-enhanced');
     update();
+  }
+
+  // «Повернутися»: название объекта — когда заголовок скрылся под полосой.
+  const bar = document.querySelector<HTMLElement>('[data-back-bar]');
+  const heading = document.querySelector<HTMLElement>('[data-zone-title]');
+  if (bar && heading) {
+    let tick = 0;
+    const stick = (): void => {
+      const passed = heading.getBoundingClientRect().bottom < bar.getBoundingClientRect().bottom;
+      bar.classList.toggle('is-stuck', passed);
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        cancelAnimationFrame(tick);
+        tick = requestAnimationFrame(stick);
+      },
+      { passive: true },
+    );
+    stick();
   }
 </script>

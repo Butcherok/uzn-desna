@@ -1,0 +1,71 @@
+---
+/**
+ * Кнопка «Нагору» (решение 061): на всех страницах, правый нижний угол,
+ * квадрат 48×48 со скруглением. Появляется после прокрутки примерно на экран;
+ * рамка по контуру заполняется по мере прочтения страницы.
+ *
+ * Без скрипта кнопка не показывается (`hidden`): прокрутка наверх остаётся
+ * за браузером. Слой — над страницей и шапкой, под ссылкой «Перейти до
+ * вмісту» (20); меню-popover в верхнем слое браузера и всегда выше.
+ */
+import { UI } from '../i18n/ui';
+import type { Lang } from '../i18n/lang';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<button type="button" class="to-top" hidden data-to-top>
+  <svg class="to-top__ring" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+    <rect class="to-top__track" x="1.75" y="1.75" width="44.5" height="44.5" rx="12.25"></rect>
+    <rect
+      class="to-top__fill"
+      x="1.75"
+      y="1.75"
+      width="44.5"
+      height="44.5"
+      rx="12.25"
+      pathLength="100"
+      data-to-top-fill
+    ></rect>
+  </svg>
+  <svg class="to-top__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M12 19V5M5 12l7-7 7 7"></path>
+  </svg>
+  <span class="vh">{UI[lang].toTop}</span>
+</button>
+
+<script>
+  // Показ после ~0,8 экрана прокрутки и заполнение рамки (решение 061).
+  // Стили — через CSSOM: политика `style-src 'self'` его не ограничивает.
+  const button = document.querySelector<HTMLButtonElement>('[data-to-top]');
+  const fill = document.querySelector<SVGRectElement>('[data-to-top-fill]');
+  if (button && fill) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+    const update = (): void => {
+      const root = document.documentElement;
+      const y = window.scrollY;
+      const max = Math.max(root.scrollHeight - window.innerHeight, 1);
+      button.classList.toggle('is-shown', y > window.innerHeight * 0.8);
+      fill.style.strokeDashoffset = String(100 - Math.min(y / max, 1) * 100);
+    };
+    const schedule = (): void => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    button.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
+      // Фокус — на логотип в шапке: кнопка наверху скрыта, и Tab должен идти
+      // с начала страницы. Рамка фокуса видна только при работе с клавиатуры.
+      document.querySelector<HTMLElement>('.brand')?.focus({ preventScroll: true });
+    });
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    button.hidden = false;
+    update();
+  }
+</script>
