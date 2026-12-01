@@ -12,7 +12,7 @@ export interface ServicesCopy {
 export const SERVICES_COPY: PageCopy<ServicesCopy> = {
   uk: {
     description:
-      'Роботи КП УЗН Деснянського району: озеленення, газони, квітники, догляд за насадженнями, обрізка та знесення дерев, корчування пнів, автовишка.',
+      'Роботи КП УЗН Деснянського району: озеленення, газони, квітники, догляд за насадженнями, обрізка та знесення дерев, корчування пнів.',
     lead: 'Роботи, які виконує підприємство.',
     orderNote: 'Замовлення і уточнення — приймальня підприємства.',
     emergencyBefore:
@@ -20,7 +20,7 @@ export const SERVICES_COPY: PageCopy<ServicesCopy> = {
   },
   en: {
     description:
-      'Work carried out by Desnianskyi Green Spaces: planting, lawns, flower beds, care of plantings, tree pruning and felling, stump removal, cherry picker.',
+      'Work carried out by Desnianskyi Green Spaces: planting, lawns, flower beds, care of plantings, tree pruning and felling, stump removal.',
     lead: 'Work carried out by the enterprise.',
     orderNote: 'To order a service or ask about one, contact our front office.',
     emergencyBefore:
