@@ -8,10 +8,11 @@ name: Backup
 # раннер и удаляется в конце прогона. Артефакт — только зашифрованный файл.
 on:
   workflow_dispatch:
-  # 1-е число, 00:43 UTC — 02:43 по Киеву зимой, 03:43 летом; не на круглую
-  # минуту и раньше публикации по расписанию (06:37).
+  # 1–7 число, 00:43 UTC — 02:43 по Киеву зимой, 03:43 летом; не на круглую
+  # минуту и раньше публикации по расписанию (06:37). Работает первый успешный
+  # за месяц (задача `due`, решение 065); запасной запуск — из `Deploy`.
   schedule:
-    - cron: '43 0 1 * *'
+    - cron: '43 0 1-7 * *'
 
 permissions:
   contents: read
@@ -21,7 +22,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Решение 065: расписание GitHub опаздывает на часы и теряет запуски,
+  # поэтому попыток семь (1–7 число), а делает работу только первая за месяц:
+  # если в этом месяце уже есть успешный прогон (любой — по расписанию,
+  # кнопкой, запасной из `Deploy`), задача пропускается. Ошибка запроса к
+  # журналу — считаем, что прогона не было (лишний прогон лучше пропущенного).
+  due:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          since=$(date -u +%Y-%m-01T00:00:00Z)
+          if ! done=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow backup.yml \
+            --status success --created ">=$since" --json databaseId --jq 'length'); then
+            done=0
+          fi
+          echo "Успешных прогонов backup.yml с $since: $done"
+          if [ "$done" -eq 0 ]; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+
   backup:
+    needs: due
+    if: ${{ !cancelled() && (github.event_name != 'schedule' || needs.due.outputs.run == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     services:

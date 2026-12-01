@@ -2,17 +2,18 @@ name: Publish content
 
 # Публикация правок из админки (ТЗ 8.5, 7.1; решение 041). Запускается
 # кнопкой «Опублікувати зміни» (бэкенд вызывает `workflow_dispatch`) и
-# первого числа месяца по расписанию. Забирает `GET /export`, пишет
+# в начале месяца по расписанию (решение 065). Забирает `GET /export`, пишет
 # редактируемые файлы `data/` и загруженные файлы `media/` (решение 042) в
 # незащищённую ветку `content-data` и запускает
 # `Deploy`, дожидаясь его итога: итог этого прогона — итог публикации,
 # его читает `/publish/status`.
 on:
   workflow_dispatch:
-  # 1-е число, 06:37 UTC — не на круглую минуту; запуски по расписанию
-  # GitHub может задерживать.
+  # 1–7 число, 06:37 UTC — не на круглую минуту. Расписание GitHub опаздывает
+  # и теряет запуски (решение 065): работает первый за месяц, остальные —
+  # пропуск (задача `due`); запасной запуск — из `Deploy` по расписанию.
   schedule:
-    - cron: '37 6 1 * *'
+    - cron: '37 6 1-7 * *'
 
 permissions:
   contents: write
@@ -23,7 +24,35 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Решение 065: расписание GitHub опаздывает на часы и теряет запуски,
+  # поэтому попыток семь (1–7 число), а делает работу только первая за месяц:
+  # если в этом месяце уже есть успешный прогон (любой — по расписанию,
+  # кнопкой, запасной из `Deploy`), задача пропускается. Ошибка запроса к
+  # журналу — считаем, что прогона не было (лишний прогон лучше пропущенного).
+  due:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          since=$(date -u +%Y-%m-01T00:00:00Z)
+          if ! done=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow publish-content.yml \
+            --status success --created ">=$since" --json databaseId --jq 'length'); then
+            done=0
+          fi
+          echo "Успешных прогонов publish-content.yml с $since: $done"
+          if [ "$done" -eq 0 ]; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+
   publish:
+    needs: due
+    # Кнопка админки (`workflow_dispatch`) публикует всегда; расписание — если `due` разрешил.
+    if: ${{ !cancelled() && (github.event_name != 'schedule' || needs.due.outputs.run == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
