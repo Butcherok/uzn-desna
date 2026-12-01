@@ -6,6 +6,7 @@
 import {
   contacts,
   enterprise,
+  greenZones,
   leaders,
   publicDocs,
   services,
@@ -24,6 +25,7 @@ import { NEWS_COPY } from './copy/news';
 import { TENDERS_COPY } from './copy/tenders';
 import { JOBS_COPY } from './copy/jobs';
 import { PUBLIC_INFO_COPY } from './copy/public-info';
+import { GREEN_ZONES_COPY } from './copy/green-zones';
 
 export const EN_PAGES: ReadonlySet<EnSection> = englishPages(EN_SECTIONS, {
   contacts,
@@ -34,6 +36,7 @@ export const EN_PAGES: ReadonlySet<EnSection> = englishPages(EN_SECTIONS, {
   // День сборки — как у страницы «Вакансії» (решение 026)
   vacancies: vacancies.filter((v) => isVisible(v, kyivDate(new Date()))),
   publicDocs,
+  greenZones,
   notes: {
     news: staticBlockText('news.feed.note'),
     publicInfo: staticBlockText('public-info.note'),
@@ -48,6 +51,8 @@ export const EN_PAGES: ReadonlySet<EnSection> = englishPages(EN_SECTIONS, {
     '/services/': SERVICES_COPY.en !== undefined,
     '/contacts/': CONTACTS_COPY.en !== undefined,
     '/news/': NEWS_COPY.en !== undefined,
+    // Пустой перечень — пункта нет и на украинском (ТЗ 4.11)
+    '/green-zones/': GREEN_ZONES_COPY.en !== undefined && greenZones.length > 0,
     // Тексты заявы — в разметке `views/AccessibilityView` на обоих языках
     '/accessibility/': true,
   },

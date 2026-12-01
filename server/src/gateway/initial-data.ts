@@ -14,11 +14,15 @@ import staticBlocks from '../../../data/static-blocks.json';
 import vacancies from '../../../data/vacancies.json';
 import enContent from '../../../data/seed/en-content.json';
 import enPages from '../../../data/seed/en-pages.json';
+import enGreenZones from '../../../data/seed/en-green-zones.json';
+import ukFixesGreenZones from '../../../data/seed/uk-fixes-green-zones.json';
 import greenZonesSeed from '../../../data/seed/green-zones.json';
 import {
   greenZonesSeedSchema,
+  textFixSeedSchema,
   translationSeedSchema,
   type GreenZonesSeed,
+  type TextFixSeed,
   type TranslationSeed,
 } from '@uzn/shared';
 import type { InitialData } from '../domain/content-seed.js';
@@ -47,6 +51,15 @@ export const EN_CONTENT: TranslationSeed = translationSeedSchema.parse(enContent
  */
 export const EN_PAGES_CONTENT: TranslationSeed = translationSeedSchema.parse(enPages);
 export const EN_PAGES_BACKFILL_ID = '2026-11-en-pages';
+
+/**
+ * «Зелені зони» (решения 063, 064): сначала правки украинских описаний,
+ * затем английские тексты — их `uk` уже исправленный.
+ */
+export const UK_FIXES_GREEN_ZONES: TextFixSeed = textFixSeedSchema.parse(ukFixesGreenZones);
+export const UK_FIXES_GREEN_ZONES_ID = '2026-12-uk-fixes-green-zones';
+export const EN_GREEN_ZONES_CONTENT: TranslationSeed = translationSeedSchema.parse(enGreenZones);
+export const EN_GREEN_ZONES_BACKFILL_ID = '2026-12-en-green-zones';
 
 /**
  * Утверждённый перечень «Зелених зон» (решение 060): вносится один раз при

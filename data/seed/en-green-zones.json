@@ -1,0 +1,553 @@
+{
+  "schemaVersion": 1,
+  "approvedAt": "2026-12-01",
+  "approvedBy": "Замовник (Шкляр Р.П.), «перепроверь и можно использовать» 01.12.2026 (feat/en-green-zones)",
+  "items": [
+    {
+      "kind": "green-zones",
+      "key": "park-z-vodnymy-obiektamy-vzdovzh-prosp-romana-shukhevycha",
+      "path": ["title"],
+      "uk": "Парк з водними об’єктами вздовж просп. Романа Шухевича",
+      "en": "Park with Water Features along Romana Shukhevycha Ave"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-z-vodnymy-obiektamy-vzdovzh-prosp-romana-shukhevycha",
+      "path": ["address"],
+      "uk": "між просп. Червоної Калини і вул. Оноре де Бальзака",
+      "en": "Between Chervonoi Kalyny Ave and Onore de Balzaka St"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-z-vodnymy-obiektamy-vzdovzh-prosp-romana-shukhevycha",
+      "path": ["description"],
+      "uk": "**Інфраструктура:** парк розташовано на перетині просп. Червоної Калини, просп. Р. Шухевича та вул. Оноре де Бальзака. Поряд знаходяться зупинки громадського транспорту, заклади відпочинку, продовольчі магазини, торгові центри, АЗС та інше.\nІсторія парку : будівництво парку почалося у 2018 році біля водойми з боку проспекту Червоної Калини. Тоді було прокладено пішохідні доріжки, встановлено лави для відпочинку, дитячий та спортивний майданчики, а також альтанку, з якої відкривається панорама парку. Вхід до парку прикрашає стела з надписом «Я люблю мій парк», яку часто відвідувачі використовують як фото зону. Особливістю цієї частини парку є кам’яний ландшафтний басейн з різних видів рослин.\nДругу чергу парку було збудовано у 2020 році. Під час будівництва цієї частини парку, зелена зона розширилася і доповнилася композиціями зі злакових трав, дерев модрини, катальпи, туї, ялини та інших рослин.\nДля організації дозвілля в парку встановлено шаховий павільон, обладнано спортивний майданчик для TRX-тренувань, футбольне поле, майданчик для вигулу собак та оглядовий майданчик. Для любителів порибалити на березі озера облаштовано спеціальні вимостки.\nУ серпні 2021 року відкрито ІІІ чергу парку з водними об’єктами. Особливістю цієї частини парку стала альтанка в Кримсько-татарському стилі, прикрашена мозаїчною підлогою, ажурним декором карнизів і стрілоподібними арками в стилістиці кримськотатарської архітектури.\nПокриття сферичного купола виконано з оригінальної сучасної бітумної черепиці, яка нагадує стару черепицю. Купол увінчує шпиль. Орнаменти для підлоги та декору розробляв заслужений майстер народної творчості України, кримськотатарський художник-кераміст Рустем Скибін.\nДовкола альтанки висаджено троянди та гортензії, що відтворюють унікальний кримський ландшафт.\n**Цікаво:** на території ІІІ черги парку висаджено лавандове поле площею 450 м2. Це єдине поле з кущами лаванди, яким можна помилуватися не виїжджаючи за територію міста Києва.",
+      "en": "**Infrastructure:** the park lies where Chervonoi Kalyny Ave, Romana Shukhevycha Ave and Onore de Balzaka St meet. Nearby are public transport stops, cafés, food shops, shopping centres, a petrol station and more.\nHistory of the park: construction began in 2018 by the pond on the Chervonoi Kalyny Ave side. Footpaths were laid, benches, a children’s playground, a sports ground and a gazebo with a view over the park were installed. The entrance is marked by a stela reading “I love my park”, which visitors often use as a photo spot. A special feature of this part is a stone landscape pool planted with various species.\nThe second stage was built in 2020. The green area was extended with compositions of ornamental grasses, larch, catalpa, thuja, spruce and other plants.\nFor leisure, the park has a chess pavilion, a TRX training ground, a football pitch, a dog-walking area and a viewing platform. Anglers have special platforms on the lake shore.\nIn August 2021 the third stage of the park with water features opened. Its highlight is a gazebo in the Crimean Tatar style, with a mosaic floor, openwork cornice decoration and pointed arches typical of Crimean Tatar architecture.\nThe dome is covered with modern bitumen shingles that resemble old roof tiles and is crowned with a spire. The floor and decorative ornaments were designed by Rustem Skybin, Honoured Master of Folk Art of Ukraine and Crimean Tatar ceramic artist.\nRoses and hydrangeas planted around the gazebo recreate the unique Crimean landscape.\n**Of interest:** a 450 m² lavender field has been planted in the third stage. It is the only field of lavender bushes you can admire without leaving Kyiv."
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-kioto",
+      "path": ["title"],
+      "uk": "Парк Кіото",
+      "en": "Kyoto Park"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-kioto",
+      "path": ["address"],
+      "uk": "Простягається паралельно вулиці Кіото між станціями метрополітену Чернігівська та Лісова",
+      "en": "Runs parallel to Kyoto St between Chernihivska and Lisova metro stations"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-kioto",
+      "path": ["description"],
+      "uk": "**Відкритий:** 1972 році\n**Історія:** Парк був заснований у 1972 році на знак дружніх відносин, відразу після підписання договору про співпрацю та розвиток міст — столиці України Києва та культурної столиці Японії — Кіото. На честь відкриття, у подарунок з Кіото парк отримав гранітну пагоду, культову споруду, у яку зазвичай закладають реліквії, та яка сприятливо впливає на навколишню місцевість. Всі деталі та символіка були запозичені із паркової культури Японії. В центрі парку розташований сад каменів. Тут можна побачити камінь почесного сидіння, камінь печерного виду, камінь-охоронець, камінь місячної тіні.\n**Інфраструктура:** в парку є дитячий та спортивний майданчики. Штучна водойма з традиційним островом, пройти на який можна по декоративному містку, і з якого можна подивитися на червоних рибок, невеликий водоспад. Своєрідний колорит цьому ландшафтному куточку надають ліхтарі у штучного озера і пагорб, який відтворює знамениту гору Фудзі.\n**Цікаво:** з рослин можна побачити вікові сосни, японський клен. 3 вересня 2011 року спільно з членами японської делегації була висаджена алея сакур. Дерева висаджені в два ряди вздовж пішохідних доріжок з внутрішньої сторони. У травні 2013 року алея сакур, довжина якої складає 978,45 метрів, була занесена до книги рекордів України. Українське ханамі\n04.06.2017 року\nМер Києва Віталій Кличко разом з мером Кіото Дайсаку Кадокава відкрив першу чергу реконструйованого парку Кіото у Деснянському районі столиці. Зокрема і японський сад каміння, який створили у парку. Оновлений парк стане справжньою японською оазою в європейській столиці. Мери міст-побратимів також заклали капсулу часу у новому Саду каміння та висадили сакури у парку. Проект реконструкції парку “Кіото” у Києві розроблений за участі одного з провідних дизайнерів традиційних японських парків – Широ Накане. Сад каміння його авторства – з сухим озером, кам’яними містками, декоративною підсвіткою і рідкісними декоративними рослинами, адаптованими до клімату Києва.\n30.04.2024 року\nМер м. Києва Віталій Кличко разом з Високоповажним послом Японії в Україні Мацудою Кунінорі на території парку Кіото відкрив оновлений Сад каменів.",
+      "en": "**Opened:** 1972\n**History:** the park was founded in 1972 as a sign of friendship, right after the twinning agreement between Kyiv, the capital of Ukraine, and Kyoto, the cultural capital of Japan. To mark the opening, Kyoto gave the park a granite pagoda — a sacred structure that traditionally holds relics and is believed to bless its surroundings. All details and symbols were borrowed from Japanese park culture. At the centre of the park is a rock garden with a seat-of-honour stone, a cave stone, a guardian stone and a moon-shadow stone.\n**Infrastructure:** the park has a children’s playground and a sports ground. There is an artificial pond with a traditional island reached by a decorative bridge, from which you can watch red fish, and a small waterfall. Lanterns by the pond and a hill recreating the famous Mount Fuji give this corner its special character.\n**Of interest:** the plants include old pines and Japanese maple. On 3 September 2011, together with a Japanese delegation, an avenue of sakura was planted: two rows of trees along the inner side of the footpaths. In May 2013 the sakura avenue, 978.45 metres long, was entered in the Book of Records of Ukraine. Ukrainian hanami\n04.06.2017\nKyiv Mayor Vitali Klitschko and Kyoto Mayor Daisaku Kadokawa opened the first stage of the renovated Kyoto Park in Desnianskyi District, including the Japanese rock garden created in the park. The renewed park becomes a true Japanese oasis in a European capital. The mayors of the twin cities also laid a time capsule in the new rock garden and planted sakura in the park. The renovation project was developed with Shiro Nakane, one of the leading designers of traditional Japanese gardens. His rock garden has a dry lake, stone bridges, decorative lighting and rare ornamental plants adapted to Kyiv’s climate.\n30.04.2024\nKyiv Mayor Vitali Klitschko and His Excellency Matsuda Kuninori, Ambassador of Japan to Ukraine, opened the renewed rock garden in Kyoto Park."
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-desnianskyi",
+      "path": ["title"],
+      "uk": "Парк Деснянський",
+      "en": "Desnianskyi Park"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-desnianskyi",
+      "path": ["address"],
+      "uk": "розташований на території житлового масиву Вигурівщина-Троєщина, між проспектом Червоної Калини, вулицею Рональда Рейгана та вулицею Архітектора Ніколаєва",
+      "en": "In the Vyhurivshchyna-Troieshchyna residential area, between Chervonoi Kalyny Ave, Ronalda Reihana St and Arkhitektora Nikolaieva St"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-desnianskyi",
+      "path": ["description"],
+      "uk": "**Відкритий:** 1994 році\n**Історія:** район розвивався поступово, тому біля будівлі райвиконкому був передбачений пустир під майбутній розвиток адміністративного центру. Але так, як довгий час там нічого не будувалося, місцеві жителі почали висаджувати на цьому місці дерева і з часом, так і зародився парк Деснянський. Як зелена зона на новому масиві Вигурівщина-Троєщина сформувався у 2-й половині 1990-х років, однак ще до середини 2000-х років була розпланована та засаджена деревами лише північна частина парку. Південна частина була розпланована та засаджена впродовж 2008-2009 років.\n**Інфраструктура:** в парку розташовано два дитячі майданчики, спортивний майданчик. На території функціонують дитячі атракціони та дитячий потяг для прогулянок парком. Поряд знаходиться, кінотеатр “Флоренція”, велика кількість магазинів і інших соціальних закладів.\n**Цікаво:** парк засаджено листяними породами дерев (липа, клен та ін.), доріжки обсаджено кущами. У 2010 році з нагоди 60-річчя закінчення німецько-радянської війни встановлено Обеліск Пам’яті та алею Пам’яті, з нагоди чого здійснено реконструкцію парку.",
+      "en": "**Opened:** 1994\n**History:** the district grew gradually, so a vacant lot next to the district executive committee building was set aside for a future administrative centre. As nothing was built there for a long time, local residents began planting trees, and over time Desnianskyi Park took shape. It formed as a green area of the new Vyhurivshchyna-Troieshchyna residential area in the second half of the 1990s, but until the mid-2000s only the northern part was laid out and planted. The southern part was laid out and planted in 2008–2009.\n**Infrastructure:** the park has two children’s playgrounds and a sports ground, children’s rides and a children’s train for rides around the park. Nearby are the Florentsiia cinema, many shops and other public facilities.\n**Of interest:** the park is planted with deciduous trees (lime, maple and others), and the paths are lined with shrubs. In 2010, for the 60th anniversary of the end of the German-Soviet war, a Memorial Obelisk and a Memorial Avenue were installed, and the park was renovated."
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-imeni-romana-shukhevycha",
+      "path": ["title"],
+      "uk": "Парк імені Романа Шухевича",
+      "en": "Romana Shukhevycha Park"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-imeni-romana-shukhevycha",
+      "path": ["address"],
+      "uk": "між просп. Р. Шухевича і вул. М. Закревського",
+      "en": "Between Romana Shukhevycha Ave and Mykoly Zakrevskoho St"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-imeni-romana-shukhevycha",
+      "path": ["description"],
+      "uk": "Колишня назва – парк ім. Генерала Ватутіна.\n**Інфраструктура:** зелена зона розташована між просп. Р. Шухевича та вул. М. Закревського від просп. Червоної Калини та вул. Рональда Рейгана.\nПоряд з парком знаходяться два бювети артезіанської води, зупинки громадського транспорту, магазини та ресторани.\nІсторія парку: парк закладений у 1987 році вздовж водойми по вул. Закревського. На території об’єкту зеленого господарства розташована технічна, декоративна водойма площею 4,0 га, а також зелені насадження.\n**Цікаво:** панораму парку доповнює мурал всесвітньовідомого австралійського вуличного художника Fintan Magee «Дівчина з квітами», що знаходиться навпроти парку. На стіні 17- поверхового будинку зображена дівчина, з очей якої проростають яскраві квіти. Це найвища розмальована будівля у творчості митця, до цього він розмалював 15-поверхівку в м. Берлін.",
+      "en": "Former name: General Vatutin Park.\n**Infrastructure:** the green area lies between Romana Shukhevycha Ave and Mykoly Zakrevskoho St, from Chervonoi Kalyny Ave and Ronalda Reihana St.\nNext to the park are two artesian water points, public transport stops, shops and restaurants.\nHistory of the park: the park was laid out in 1987 along the pond on Zakrevskoho St. It contains a 4.0 ha technical and ornamental pond and green plantings.\n**Of interest:** the view of the park is completed by the mural “Girl with Flowers” by world-famous Australian street artist Fintan Magee, opposite the park. The wall of a 17-storey building shows a girl with bright flowers growing from her eyes. It is the tallest building the artist has painted; before that he painted a 15-storey building in Berlin."
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-molodizhnyi",
+      "path": ["title"],
+      "uk": "Парк Молодіжний",
+      "en": "Molodizhnyi Park"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-molodizhnyi",
+      "path": ["address"],
+      "uk": "між проспектом Червоної Калини та вулицями Олександри Екстер і Костянтина Данькевича",
+      "en": "Between Chervonoi Kalyny Ave, Oleksandry Ekster St and Kostiantyna Dankevycha St"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-molodizhnyi",
+      "path": ["description"],
+      "uk": "Відкритий – 1997 році\nІсторія – парк сформувався як зелена зона на новому житловому масиві Вигурівщина-Троєщина у середині 1990-х років, однак був розпланований до сучасного вигляду лише після 2004 року. Сьогодні парк має правильно розплановані алеї. В 2012–2013 рр. здійснено реконструкцію парку.\nІнфраструктура – поряд з парком є бювет артезіанської води, магазини, консультативно-діагностичний центр Деснянського району, санітарно-епідеміологічна станція Деснянського району. На території парку є амфітеатр зі сценою, майданчик для тихих ігор (шахи, шашки, настільний теніс), дитячий і спортивний майданчики та різноманітні дитячі атракціони. Також на території парку функціонує громадська вбиральня.\nЦікаво – в 2010 році в парку встановлено сонячний годинник. На території парку встановлений пам’ятник на честь 20-ї річниці виведення військ з Афганістану. Літній амфітеатр служить не лише місцем для концертів за участю творчих колективів Деснянського району, а й місцем для дружніх зустрічей та вечірніх побачень, на прогулянку до “Молодіжного” виходять і молоді мами з дітьми. На території парку розташована Дитяча школа мистецтв № 7 та Коледж хореографічного мистецтва «Київська муніципальна академія танцю імені Сержа Лифаря».",
+      "en": "Opened – 1997\nHistory – the park formed as a green area of the new Vyhurivshchyna-Troieshchyna residential area in the mid-1990s, but was laid out in its present form only after 2004. Today the park has well-planned avenues. It was renovated in 2012–2013.\nInfrastructure – near the park are an artesian water point, shops, the Desnianskyi District consultative and diagnostic centre and the district sanitary and epidemiological station. The park has an amphitheatre with a stage, an area for quiet games (chess, draughts, table tennis), a children’s playground, a sports ground and various children’s rides. There is also a public toilet.\nOf interest – a sundial was installed in the park in 2010. There is a monument marking the 20th anniversary of the withdrawal of troops from Afghanistan. The summer amphitheatre hosts concerts by Desnianskyi District’s performing groups and is also a place for friendly meetings and evening dates; young mothers with children come to Molodizhnyi for walks too. The park is home to Children’s Art School No. 7 and the Serge Lifar Kyiv Municipal Academy of Dance (college of choreographic art)."
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-im-arkhitektora-nikolaieva",
+      "path": ["title"],
+      "uk": "Парк ім. Архітектора Ніколаєва",
+      "en": "Arkhitektora Nikolaieva Park"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-im-arkhitektora-nikolaieva",
+      "path": ["address"],
+      "uk": "розташований вздовж просп. Червоної Калини від вул. Архітектора Ніколаєва до вул. Каштанова",
+      "en": "Along Chervonoi Kalyny Ave from Arkhitektora Nikolaieva St to Kashtanova St"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-im-arkhitektora-nikolaieva",
+      "path": ["description"],
+      "uk": "**Відкритий:** 1992 року.\n**Історія:** парк сформувався як зелена зона на новому житловому масиві в на початку 1990-х років. Названий на честь відомого та видатного українського архітектора, педагога, громадського діяча, члена Київського товариства старожитностей і мистецтв Ніколаєва Володимира Миколайовича.\n**Інфраструктура:** біля парку розташовані такі важливі об’єкти соціальної інфраструктури як школи і дитячі садки. Поряд із парком є велика кількість магазинів, торгово-розважальних центрів та інше. На території парку є дитячий майданчик.\n**Цікаво:** парк розміщений вздовж житлових будинків по проспекту Червоної Калини тому і став одним із улюбленіших місць відпочинку мешканців мікрорайону.",
+      "en": "**Opened:** 1992.\n**History:** the park formed as a green area of a new residential area in the early 1990s. It is named after Volodymyr Mykolaiovych Nikolaiev, a renowned Ukrainian architect, teacher, public figure and member of the Kyiv Society of Antiquities and Arts.\n**Infrastructure:** near the park are important public facilities such as schools and kindergartens, as well as many shops, shopping and entertainment centres and more. The park has a children’s playground.\n**Of interest:** the park runs along the residential buildings on Chervonoi Kalyny Ave and has become one of the favourite places to relax for local residents."
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-dshk",
+      "path": ["title"],
+      "uk": "Парк ДШК",
+      "en": "DShK Park"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-dshk",
+      "path": ["address"],
+      "uk": "розташований між просп. Леоніда Каденюка, вул. Якова Гніздовського та вул. Вінстона Черчилля",
+      "en": "Between Leonida Kadeniuka Ave, Yakova Hnizdovskoho St and Vinstona Cherchyllia St"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-dshk",
+      "path": ["description"],
+      "uk": "Відкритий – 1969 році\nІсторія – парк було закладено силами працівників Дарницького шовкового комбінату у 1956 року.\nІнфраструктура – парк розташований на території масиву Соцмісто, поряд з парком розташований торгово-розважальний центр, інші об’єкти соціальної інфраструктури .",
+      "en": "Opened – 1969\nHistory – the park was laid out by workers of the Darnytsia Silk Mill (DShK) in 1956.\nInfrastructure – the park is in the Sotsmisto residential area; next to it are a shopping and entertainment centre and other public facilities."
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-muromets",
+      "path": ["title"],
+      "uk": "Парк Муромець",
+      "en": "Muromets Park"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-muromets",
+      "path": ["address"],
+      "uk": "розташований між двома спальними районами міста Оболонню і Троєщиною на Трухановому острові та на острові Муромець. Урочище Чорторий, просп. Р. Шухевича з правої сторони перед Північним мостом",
+      "en": "Between Obolon and Troieshchyna, on Trukhaniv Island and Muromets Island. Chortoryi tract, on the right side of Romana Shukhevycha Ave before the Pivnichnyi Bridge"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-muromets",
+      "path": ["description"],
+      "uk": "Колишня назва – парк «Дружби народів».\n**Відкритий:** 1972 році.\n**Історія:** парк закладений в 1972 році в урочищі Чорторий і він став продовженням Дніпровського парку. Архітектори В. Г. Отрощенко, В. К. Юхно, В. П. Нагорний і Т. П. Шахун, дендролог В. В. Титов. У 1987 році острів Муромець, що відноситься до Оболонського району, разом з парком «Муромець» «переведений» у Деснянський район.\nУ 2018 році Рішенням Київської міської ради парк «Дружби народів» було перейменовано на парк «Муромець» на честь богатиря часів Київської Русі Іллі Муромця, який часто згадується в українському фольклорі й за переказами народився під Черніговом та служив князю Володимиру. Святі мощі Іллі Муромця нині зберігаються в Дальніх печерах Києво-Печерської лаври.\nТого ж року було здійснено реконструкцію парку: облаштовано пішохідну зону вздовж центральної алеї, висаджено дерева листяних порід, встановлено лави та урни, облаштовано автоматичний полив та освітлення. На вході до паркової зони встановлено пам’ятник богатирю Іллі Муромцю заввишки 11 метрів.\nВ парку проходить «Маршрут здоров’я» з ґрунтовими велодоріжками для активного відпочинку. На території парку «Муромець» розташований загальнозоологічний заказник місцевого значення «Бобровня» площею 32,0 га.\n**Інфраструктура:** поряд з парком розташовані клуб водних видів спорту з воднолижною канатно-буксировочною дорогою (довжина кільця канатної дороги — 560 метрів), майданчик для гри в пейнтбол, вело клуб.\n**Цікаво:** Прототипом Іллі Муромця став сучасний богатир, володар титулу “Найсильніша людина світу”, неодноразовий чемпіон світу в силовому багатоборстві та заслужений майстер спорту України В. Вірастюк.",
+      "en": "Former name: Druzhby Narodiv Park.\n**Opened:** 1972.\n**History:** the park was laid out in 1972 in the Chortoryi tract as a continuation of Dniprovskyi Park. Architects V. H. Otroshchenko, V. K. Yukhno, V. P. Nahornyi and T. P. Shakhun, dendrologist V. V. Tytov. In 1987 Muromets Island, which belonged to Obolonskyi District, was “transferred” to Desnianskyi District together with Muromets Park.\nIn 2018 a decision of the Kyiv City Council renamed Druzhby Narodiv Park as Muromets Park in honour of Illia Muromets, a hero of Kyivan Rus who often appears in Ukrainian folklore; legend has it he was born near Chernihiv and served Prince Volodymyr. His holy relics are kept in the Far Caves of the Kyiv-Pechersk Lavra.\nThe same year the park was renovated: a pedestrian zone was laid along the central avenue, deciduous trees were planted, benches and bins installed, automatic watering and lighting fitted. An 11-metre monument to the hero Illia Muromets stands at the entrance to the park area.\nThe park has a “Health Route” with unpaved cycle paths for active leisure. Muromets Park also contains the Bobrovnia local general zoological reserve, 32.0 ha.\n**Infrastructure:** next to the park are a water sports club with a cable water-ski run (the cable loop is 560 metres long), a paintball ground and a cycling club.\n**Of interest:** the prototype for Illia Muromets was a modern strongman — V. Virastiuk, holder of the title “World’s Strongest Man”, multiple world strongman champion and Honoured Master of Sport of Ukraine."
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-festyvalnyi",
+      "path": ["title"],
+      "uk": "Парк Фестивальний",
+      "en": "Festyvalnyi Park"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-festyvalnyi",
+      "path": ["address"],
+      "uk": "розташований вздовж просп. Червоної Калини від вул. Сержа Лифаря до вул. Рональда Рейгана",
+      "en": "Along Chervonoi Kalyny Ave from Serzha Lyfaria St to Ronalda Reihana St"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-festyvalnyi",
+      "path": ["description"],
+      "uk": "**Відкритий:** 1986 році\n**Історія:** парк сформувався як зелена зона на новому житловому масиві в кінці 1980-х років біля торгово-розважального центру “Фестивальний”, звідси і з’явилася одноіменна назва парку.\nУ 2019 році частину парку від вул. Сержа Лифаря до вул. Вікентія Беретті було реконструйовано. Під час реконструкції було облаштовано дитячий ігровий майданчик, прокладено поливо-зрошувальну систему, встановлено лави, урни, прокладено доріжки з ФЕМ покриття та облаштовано вхідну групу парку – фото зону “Я люблю Фестивальний”.\n**Інфраструктура:** біля парку розташовані такі важливі об’єкти соціальної інфраструктури як загальноосвітні та музична школи, дитячі садки. Поряд із парком є бювет артезіанської води, велика кількість магазинів, торгово-розважальних центрів та інше.\n**Цікаво:** на території парку з боку просп. Червоної Калини розміщено парклет – зону відпочинку, прикрашену вазами-габіонами.",
+      "en": "**Opened:** 1986\n**History:** the park formed as a green area of a new residential area in the late 1980s next to the Festyvalnyi shopping and entertainment centre, which gave the park its name.\nIn 2019 the part of the park from Serzha Lyfaria St to Vikentiia Beretti St was renovated: a children’s playground was built, a watering system laid, benches and bins installed, paving-stone paths laid and the park entrance decorated with an “I love Festyvalnyi” photo spot.\n**Infrastructure:** near the park are important public facilities such as general and music schools and kindergartens. Next to the park are an artesian water point, many shops, shopping and entertainment centres and more.\n**Of interest:** on the Chervonoi Kalyny Ave side there is a parklet — a seating area decorated with gabion planters."
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-im-serzha-lyfaria",
+      "path": ["title"],
+      "uk": "Парк ім. Сержа Лифаря",
+      "en": "Serzha Lyfaria Park"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-im-serzha-lyfaria",
+      "path": ["address"],
+      "uk": "розташований вздовж вул. Сержа Лифаря від будинку № 12 до будинку № 26 (від просп. Червоної Калини до вул Оноре де Бальзака)",
+      "en": "Along Serzha Lyfaria St from No. 12 to No. 26 (from Chervonoi Kalyny Ave to Onore de Balzaka St)"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-im-serzha-lyfaria",
+      "path": ["description"],
+      "uk": "**Відкритий:** 1989 році.\n**Історія:** названий в честь одноіменної вулиці, вздовж якої і розміщається парк. Вулиця названа в честь відомого французького артиста балету, балетмейстера українського походження Сержа Лифаря. На території парку висаджені кущі Спіреї, каштани звичайні та рожевий каштан Briotii.\n**Інфраструктура:** біля парку розташовані такі важливі об’єкти соціальної інфраструктури як школи і дитячі садки. Поряд із парком є велика кількість магазинів та інше.\n**Цікаво:** парк ім. Сержа Лифаря є найменшим за площею, але дуже затишним парком у Деснянському районі м. Києва.",
+      "en": "**Opened:** 1989.\n**History:** the park is named after the street it runs along. The street is named after Serge Lifar, the famous French ballet dancer and choreographer of Ukrainian origin. Spiraea bushes, horse chestnuts and the pink Briotii chestnut grow in the park.\n**Infrastructure:** near the park are important public facilities such as schools and kindergartens, as well as many shops and more.\n**Of interest:** Serzha Lyfaria Park is the smallest park in Desnianskyi District of Kyiv, but a very cosy one."
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-po-prosp-chervonoi-kalyny",
+      "path": ["title"],
+      "uk": "Парк по просп. Червоної Калини",
+      "en": "Chervonoi Kalyny Avenue Park"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-po-prosp-chervonoi-kalyny",
+      "path": ["address"],
+      "uk": "розташований вздовж просп. Червоної Калини від вул. Сержа Лифаря до вул. Костянтина Данькевича",
+      "en": "Along Chervonoi Kalyny Ave from Serzha Lyfaria St to Kostiantyna Dankevycha St"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-po-prosp-chervonoi-kalyny",
+      "path": ["description"],
+      "uk": "**Історія:** спочатку парк був названий на честь відомого поета, публіциста, В. Маяковського. У 2022 році проспект, на якому розташовувався однойменний парк, було перейменовано на честь «Червоної калини», пісні січових стрільців та одного з символів української незалежності. Так з’явилася нова назва парку.\n**Інфраструктура:** біля парку розташовані такі важливі об’єкти соціальної інфраструктури як школи і дитячі садки. Поряд із парком є велика кількість магазинів, торгово-розважальних центрів та інше.\n**Цікаво:** парк простягається вздовж житлових будинків по проспекту Червоної Калини і є улюбленим місцем відпочинку жителів довколишніх осель.",
+      "en": "**History:** the park was first named after the poet and writer V. Mayakovsky. In 2022 the avenue it stands on was renamed after “Chervona Kalyna”, a song of the Ukrainian Sich Riflemen and one of the symbols of Ukrainian independence. This gave the park its new name.\n**Infrastructure:** near the park are important public facilities such as schools and kindergartens, as well as many shops, shopping and entertainment centres and more.\n**Of interest:** the park stretches along the residential buildings on Chervonoi Kalyny Ave and is a favourite place to relax for people living nearby."
+    },
+    {
+      "kind": "green-zones",
+      "key": "parkova-zona-pamiati-zhertv-chornobylia",
+      "path": ["title"],
+      "uk": "Паркова зона «Пам’яті жертв Чорнобиля»",
+      "en": "Chornobyl Victims Memorial Park Area"
+    },
+    {
+      "kind": "green-zones",
+      "key": "parkova-zona-pamiati-zhertv-chornobylia",
+      "path": ["address"],
+      "uk": "розташована на розі вул. Архітектора Ніколаєва та вул. Оноре де Бальзака",
+      "en": "At the corner of Arkhitektora Nikolaieva St and Onore de Balzaka St"
+    },
+    {
+      "kind": "green-zones",
+      "key": "parkova-zona-pamiati-zhertv-chornobylia",
+      "path": ["description"],
+      "uk": "**Відкритий:** 2011 році.\n**Історія:** місце розташування паркової зони – 4 мікрорайон масиву Троєщина – було обрано зовсім невипадково. Саме у цьому мікрорайоні проживає найбільша кількість чорнобильців, яких евакуювали сюди з міст Прип’ять та Чорнобиль. На прохання мешканців мікрорайону та громадських організацій чорнобильців було вирішено побудувати на цьому місці Меморіальний комплекс «Героям Чорнобиля», І-чергу якого було присвячено 25-річчю трагедії, яка сколихнула весь світ.\n**Інфраструктура:** біля паркової зони розташовані такі важливі об’єкти соціальної інфраструктури як школи і дитячі садки. Поряд із парком є велика кількість магазинів, торгово-розважальних центрів та інше.\n**Цікаво:** в парковій зоні розміщено пам’ятний знак «Прометей», скульптурний елемент «Скала», Ротонда «Пресвятої Богородиці», підпірна стіна «Пам’яті» та карильйон «Дзвони Чорнобиля». Діаметр ротонди становить 14 м. По периметру кола знаходяться 15 колон, що символізують країни-колишні республіки Радянського Союзу, які брали участь у ліквідації Чорнобильської аварії. В центрі композиції на куполі знаходиться скульптура захисниці нашого народу Покрови Божої матері, як символ пам’яті загиблих ліквідаторів. Скульптура висотою 2,5 м розташована на кріпленнях, які зв’язані з 15 колонами монолітним поясом. Висота ротонди – 8 м. Колони мають гранітне облицювання, верхів’я колон прикрашають національні герби, символи та орнаменти країн-республік. В центрі Меморіального комплексу “Героям Чорнобиля” знаходиться композиція “Земля”, виконана з броньованого скла. У скляній сфері розташовані прожектори, які освітлюють композицію та фігуру “Прометея”, відтворюючи образ реактору.",
+      "en": "**Opened:** 2011.\n**History:** the location — the 4th microdistrict of Troieshchyna — was chosen for a reason. This microdistrict is home to the largest number of Chornobyl evacuees, moved here from Prypiat and Chornobyl. At the request of local residents and Chornobyl associations, it was decided to build the “To the Heroes of Chornobyl” memorial complex here; its first stage was dedicated to the 25th anniversary of the tragedy that shook the world.\n**Infrastructure:** near the park area are important public facilities such as schools and kindergartens, as well as many shops, shopping and entertainment centres and more.\n**Of interest:** the park area has the “Prometheus” memorial sign, the “Rock” sculptural element, the Rotunda of the Holy Mother of God, the “Memory” retaining wall and the “Bells of Chornobyl” carillon. The rotunda is 14 m in diameter. Around it stand 15 columns representing the former Soviet republics that took part in the Chornobyl clean-up. At the centre, on the dome, is a sculpture of the Protecting Veil of the Mother of God, our people’s protector, in memory of the liquidators who died. The 2.5 m sculpture rests on mounts joined to the 15 columns by a monolithic ring. The rotunda is 8 m high. The columns are faced with granite and topped with the national emblems, symbols and ornaments of the republics. At the centre of the memorial complex is the “Earth” composition made of armoured glass. Inside the glass sphere, floodlights illuminate the composition and the figure of Prometheus, recreating the image of the reactor."
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-vul-miliutenka-28",
+      "path": ["title"],
+      "uk": "Сквер по вул. Мілютенка, 28",
+      "en": "Square at 28 Miliutenka St"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-vul-miliutenka-28",
+      "path": ["address"],
+      "uk": "вул. Мілютенка, 28",
+      "en": "28 Miliutenka St"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-vul-miliutenka-28",
+      "path": ["description"],
+      "uk": "**Відкритий:** 2025 рік.\nСквер по Мілютенка, 28 загальна площа – 1600 кв. м, газон – 681 кв. м, площа під кущами – 121 кв. м, площа під багаторічниками й злаками – 309,5 кв. м, доріжки – 405,4 кв. м. Встановлено 5 лав та 5 урн, 3 ліхтарі. Висаджено 100 пог.м. живої огорожі з кизильника блискучого -502 шт., висаджено 354 шт спіреї японської , 845 шт багаторічних квітів (геленіум, каріоптеріс, перовскія, рудбекія,гаура, вербена бонарська) та 782шт злакових трав (пенісетум лисохвостий, війник, луговик , міскантус).\nНову зелену зону площею 1600 кв. м створено із дотриманням сучасних стандартів комфорту та доступності. На території облаштовано пішохідні доріжки, встановлено тактильну плитку, лави, урни та ліхтарі, які забезпечують безпечне пересування у вечірній час.\nПри озелененні перевагу віддавали стійким до міських умов рослинам. Живу огорожу з кизильника блискучого доповнюють кущі спіреї японської та багаторічні квіти – геленіум, каріоптерис, перовскія, рудбекія, гаура, вербена бонарська.\nОкремої уваги заслуговують декоративні злакові трави – пенісетум лисохвостий, війник, луговик і міскантус, що додають простору легкості, природності та об’єму.\nМінісквер на вулиці Мілютенка, 28 доводить, що навіть невеликі зелені зони змінюють міський простір, роблячи його привабливішим, комфортнішим та зручнішим для мешканців.\nМінісквери — це невеликі, затишні території зі зручними лавами, пішохідними доріжками та декоративним озелененням. У деяких із мініскверів передбачені дитячі або спортивні майданчики, а також спеціальні зони для вигулу домашніх улюбленців.",
+      "en": "**Opened:** 2025.\nThe square at 28 Miliutenka St covers 1,600 m² in total: lawn 681 m², shrubs 121 m², perennials and grasses 309.5 m², paths 405.4 m². There are 5 benches, 5 bins and 3 lamps. 100 linear metres of hedge were planted with 502 shining cotoneaster plants, along with 354 Japanese spiraea, 845 perennial flowers (helenium, caryopteris, perovskia, rudbeckia, gaura, Brazilian verbena) and 782 ornamental grasses (fountain grass, feather reed grass, tufted hairgrass, miscanthus).\nThe new 1,600 m² green area meets modern standards of comfort and accessibility. It has footpaths, tactile paving, benches, bins and lamps for safe walking in the evening.\nPlants that tolerate urban conditions were preferred. The shining cotoneaster hedge is complemented by Japanese spiraea and perennials — helenium, caryopteris, perovskia, rudbeckia, gaura and Brazilian verbena.\nOrnamental grasses deserve special mention — fountain grass, feather reed grass, tufted hairgrass and miscanthus add lightness, a natural look and volume to the space.\nThe mini square at 28 Miliutenka St proves that even small green areas change the city, making it more attractive, comfortable and convenient for residents.\nMini squares are small, cosy spaces with comfortable benches, footpaths and ornamental planting. Some have children’s playgrounds or sports grounds and special areas for walking pets."
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-vul-ronalda-reihana-36",
+      "path": ["title"],
+      "uk": "Сквер по вул. Рональда Рейгана, 36",
+      "en": "Square at 36 Ronalda Reihana St"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-vul-ronalda-reihana-36",
+      "path": ["address"],
+      "uk": "вул. Рональда Рейгана, 36",
+      "en": "36 Ronalda Reihana St"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-vul-ronalda-reihana-36",
+      "path": ["description"],
+      "uk": "**Відкритий:** 2025 рік.",
+      "en": "**Opened:** 2025."
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-prosp-chervonoi-kalyny-10",
+      "path": ["title"],
+      "uk": "Сквер по просп. Червоної Калини, 10",
+      "en": "Square at 10 Chervonoi Kalyny Ave"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-prosp-chervonoi-kalyny-10",
+      "path": ["address"],
+      "uk": "просп. Червоної Калини, 10",
+      "en": "10 Chervonoi Kalyny Ave"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-prosp-chervonoi-kalyny-10",
+      "path": ["description"],
+      "uk": "**Відкритий:** 2024 рік.\nМінісквери — це невеликі, затишні території зі зручними лавами, пішохідними доріжками та декоративним озелененням. У деяких із мініскверів передбачені дитячі або спортивні майданчики, а також спеціальні зони для вигулу домашніх улюбленців.",
+      "en": "**Opened:** 2024.\nMini squares are small, cosy spaces with comfortable benches, footpaths and ornamental planting. Some have children’s playgrounds or sports grounds and special areas for walking pets."
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-vul-serzha-lyfaria-16-v",
+      "path": ["title"],
+      "uk": "Сквер по вул. Сержа Лифаря, 16-В",
+      "en": "Square at 16-V Serzha Lyfaria St"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-vul-serzha-lyfaria-16-v",
+      "path": ["address"],
+      "uk": "вул. Сержа Лифаря, 16-В",
+      "en": "16-V Serzha Lyfaria St"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-vul-serzha-lyfaria-16-v",
+      "path": ["description"],
+      "uk": "**Відкритий:** 2018 року.\n**Інфраструктура:** розташований серед житлових будинків, поряд знаходяться заклади освіти.\n**Історія:** сквер збудовано на прохання місцевих жителів, як зону рекреації та відпочинку. На його території облаштовано квітники, прокладено доріжки з ФЕМ покриття, висаджено зелені насадження хвойних та листяних порід.\n**Цікаво:** на початку весни сквер приваблює відвідувачів цвітом кущів форзиції.",
+      "en": "**Opened:** 2018.\n**Infrastructure:** surrounded by residential buildings, with schools nearby.\n**History:** the square was built at the request of local residents as a place to relax. It has flower beds, paving-stone paths and coniferous and deciduous plantings.\n**Of interest:** in early spring the square attracts visitors with blooming forsythia."
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-vzdovzh-vul-serzha-lyfaria",
+      "path": ["title"],
+      "uk": "Сквер вздовж вул. Сержа Лифаря",
+      "en": "Serzha Lyfaria Street Square"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-vzdovzh-vul-serzha-lyfaria",
+      "path": ["address"],
+      "uk": "вул. Сержа Лифаря, 2-8",
+      "en": "2–8 Serzha Lyfaria St"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-vzdovzh-vul-serzha-lyfaria",
+      "path": ["description"],
+      "uk": "**Відкритий:** 1989 року.\n**Інфраструктура:** розташований вздовж житлових будинків по вул. Сержа Лифаря. Поруч знаходяться супермаркети, заклади освіти, зупинки громадського транспорту.\n**Історія:** сквер простягається вздовж вул. Сержа Лифаря і почав формуватися як зелена зона ще наприкінці 80-х років минулого століття. Згодом цю територію почали облаштовувати для відпочинку місцевих жителів, тут було встановлено лави, урни, облаштовано квітники, висаджено дерева та кущі.\n**Цікаво:** на території скверу висаджено багаторічні квіти, кущі спіреї та форзиції.",
+      "en": "**Opened:** 1989.\n**Infrastructure:** runs along the residential buildings on Serzha Lyfaria St. Nearby are supermarkets, schools and public transport stops.\n**History:** the square stretches along Serzha Lyfaria St and began to take shape as a green area in the late 1980s. Later the area was fitted out for local residents to relax: benches and bins were installed, flower beds made, trees and shrubs planted.\n**Of interest:** the square is planted with perennial flowers, spiraea and forsythia."
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-prosp-chervonoi-kalyny-20-22",
+      "path": ["title"],
+      "uk": "Сквер по просп. Червоної Калини, 20-22",
+      "en": "Square at 20–22 Chervonoi Kalyny Ave"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-prosp-chervonoi-kalyny-20-22",
+      "path": ["address"],
+      "uk": "просп. Червоної Калини, 20-22",
+      "en": "20–22 Chervonoi Kalyny Ave"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-prosp-chervonoi-kalyny-20-22",
+      "path": ["description"],
+      "uk": "**Відкритий:** 2019 рік.\n**Інфраструктура:** розташований серед житлових будинків, поряд зі сквером знаходиться торговий комплекс, супермаркети, продовольчий ринок, зупинки громадського транспорту.\n**Історія:** сквер створено як зону відпочинку серед житлових будинків по просп. Червоної Калини на прохання мешканців. На території скверу встановлено дитячий майданчик, лави та урни, прокладено пішохідні доріжки з ФЕМ покриття, висаджено дерева різних листяних порід.\n**Цікаво:** на території зеленої зони височіє державний прапор України на флагштоці.",
+      "en": "**Opened:** 2019.\n**Infrastructure:** surrounded by residential buildings; next to the square are a shopping complex, supermarkets, a food market and public transport stops.\n**History:** the square was created as a place to relax among the residential buildings on Chervonoi Kalyny Ave at the request of residents. It has a children’s playground, benches and bins, paving-stone footpaths and various deciduous trees.\n**Of interest:** the national flag of Ukraine flies on a flagpole in the square."
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-prosp-chervonoi-kalyny-2-b",
+      "path": ["title"],
+      "uk": "Сквер по просп. Червоної Калини, 2-б",
+      "en": "Square at 2-B Chervonoi Kalyny Ave"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-prosp-chervonoi-kalyny-2-b",
+      "path": ["address"],
+      "uk": "просп. Червоної Калини, 2-б",
+      "en": "2-B Chervonoi Kalyny Ave"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-prosp-chervonoi-kalyny-2-b",
+      "path": ["description"],
+      "uk": "**Відкритий:** 2018 року.\n**Інфраструктура:** простягається вздовж житлових будинків по проспекту Червоної Калини. Поряд знаходяться зупинки громадського транспорту, супермаркети, кафе, ресторани, парки, заклади освіти.\n**Історія:** сквер створено на честь захисників, які стали на захист кордонів та територіальної цілісності держави ще від початку проведення антитерористичної операції на сході України. На території скверу встановлено пам’ятник воїну – добровольцю, державний прапор на флагштоці, стенди зі світлинами полеглих захисників України, які загинули у боях за визволення нашої держави від загарбників.\n**Цікаво:** Сквер славиться різноманіттям троянд та цвітом кущів форзиції, які відкривають сезон цвітіння у Деснянському районі.",
+      "en": "**Opened:** 2018.\n**Infrastructure:** stretches along the residential buildings on Chervonoi Kalyny Ave. Nearby are public transport stops, supermarkets, cafés, restaurants, parks and schools.\n**History:** the square was created in honour of the defenders who stood up for Ukraine’s borders and territorial integrity from the start of the anti-terrorist operation in the east of Ukraine. It has a monument to a volunteer soldier, the national flag on a flagpole and stands with photographs of the fallen defenders of Ukraine who died fighting to free our country from the invaders.\n**Of interest:** the square is famous for its variety of roses and blooming forsythia, which opens the flowering season in Desnianskyi District."
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-vul-liskivska",
+      "path": ["title"],
+      "uk": "Сквер по вул. Лісківська",
+      "en": "Liskivska Street Square"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-vul-liskivska",
+      "path": ["address"],
+      "uk": "по вул. Лісківській напроти будинку № 28",
+      "en": "On Liskivska St opposite No. 28"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-vul-liskivska",
+      "path": ["description"],
+      "uk": "Відкритий – 2015 році\nІсторія – рішенням Київської міської ради 2013 року № 149/9206 земельній ділянці по вул. Лісківській напроти будинку № 28 надано статус скверу та згідно Програми економічного та соціального розвитку міста Києва на 2015 рік проведено капітальний ремонт скверу, а саме влаштували доріжки з твердого покриття ФЕМ, влаштували дитячий майданчик, встановили лави та урни для сміття, влаштували газон.\nІнфраструктура – на території скверу є дитячий майданчик. Поряд є ресторан і різноманітні магазини .\nЦікаво – розміщений вздовж житлових будинків по вул. Лісківській тому і став одним із улюбленіших місць відпочинку мешканців мікрорайону",
+      "en": "Opened – 2015\nHistory – by decision of the Kyiv City Council of 2013 No. 149/9206, the plot on Liskivska St opposite No. 28 was given the status of a square, and under the Kyiv economic and social development programme for 2015 it was overhauled: paving-stone paths, a children’s playground, benches, bins and a lawn were added.\nInfrastructure – the square has a children’s playground. Nearby are a restaurant and various shops.\nOf interest – it runs along the residential buildings on Liskivska St and has become one of the favourite places to relax for local residents"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-vysotskoho-bykova",
+      "path": ["title"],
+      "uk": "Сквер Висоцького-Бикова",
+      "en": "Vysotskoho-Bykova Square"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-vysotskoho-bykova",
+      "path": ["address"],
+      "uk": "між просп. Червоної Калини та бульварами Леоніда Бикова і Володимира Висоцького",
+      "en": "Between Chervonoi Kalyny Ave and Leonida Bykova and Volodymyra Vysotskoho Blvds"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-vysotskoho-bykova",
+      "path": ["description"],
+      "uk": "Відкритий – 2013 році\nІсторія – рішенням Київської міської ради від 01.02.2012 р. № 8588 земельній ділянці між просп. Червоної Калини та бульварами Леоніда Бикова і Володимира Висоцького надано статус скверу, а у 2013 році проведено капітальний ремонт скверу, а саме влаштували доріжки з твердого покриття ФЕМ, встановили фонтан, влаштували дитячий майданчик, встановили лави та урни для сміття, влаштували газон.\nІнфраструктура – на території скверу є дитячий майданчик та фонтан. Поряд є різноманітні магазини та торгово-розважальні та спортивні центри, стадіон для гри у міні футбол.\nЦікаво – розміщений біля житлових будинків по просп. Червоної Калини, бульварах Леоніда Бикова і Володимира Висоцького тому і став одним із улюбленіших місць відпочинку мешканців мікрорайону.",
+      "en": "Opened – 2013\nHistory – by decision of the Kyiv City Council of 01.02.2012 No. 8588, the plot between Chervonoi Kalyny Ave and Leonida Bykova and Volodymyra Vysotskoho Blvds was given the status of a square, and in 2013 it was overhauled: paving-stone paths, a fountain, a children’s playground, benches, bins and a lawn were added.\nInfrastructure – the square has a children’s playground and a fountain. Nearby are various shops, shopping, entertainment and sports centres and a mini-football pitch.\nOf interest – it lies next to the residential buildings on Chervonoi Kalyny Ave and Leonida Bykova and Volodymyra Vysotskoho Blvds and has become one of the favourite places to relax for local residents."
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-prosp-chervonoi-kalyny-4",
+      "path": ["title"],
+      "uk": "Сквер по просп. Червоної Калини, 4",
+      "en": "Square at 4 Chervonoi Kalyny Ave"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-prosp-chervonoi-kalyny-4",
+      "path": ["address"],
+      "uk": "просп. Червоної Калини, 4",
+      "en": "4 Chervonoi Kalyny Ave"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-prosp-chervonoi-kalyny-4",
+      "path": ["description"],
+      "uk": "**Відкритий:** 2016 році.\n**Історія:** рішенням Київської міської ради від 16.07.2015 № 746/1610 земельній ділянці на просп. Червоної Калини, 4 (колишня назва просп. Володимира Маяковського) надано статус скверу та згідно Програми економічного та соціального розвитку міста Києва на 2016 рік, проведено капітальний ремонт скверу, а саме влаштували доріжки з твердого покриття ФЕМ, влаштували дитячий майданчик, встановили лави та урни для сміття, влаштували газон.\n**Інфраструктура:** на території скверу є дитячий майданчик. Поряд є різноманітні магазини та торгово-розважальні центри, будівля РАЦС (ЗАГС).\n**Цікаво:** розміщений біля житлових будинків по просп. Червоної Калини тому і став одним із улюбленіших місць відпочинку мешканців мікрорайону.",
+      "en": "**Opened:** 2016.\n**History:** by decision of the Kyiv City Council of 16.07.2015 No. 746/1610, the plot at 4 Chervonoi Kalyny Ave (formerly Volodymyra Maiakovskoho Ave) was given the status of a square, and under the Kyiv economic and social development programme for 2016 it was overhauled: paving-stone paths, a children’s playground, benches, bins and a lawn were added.\n**Infrastructure:** the square has a children’s playground. Nearby are various shops, shopping and entertainment centres and the civil registry office.\n**Of interest:** it lies next to the residential buildings on Chervonoi Kalyny Ave and has become one of the favourite places to relax for local residents."
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-na-rozi-vul-ronalda-reihana-30-32",
+      "path": ["title"],
+      "uk": "Сквер на розі вул. Рональда Рейгана, 30-32",
+      "en": "Corner Square at 30–32 Ronalda Reihana St"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-na-rozi-vul-ronalda-reihana-30-32",
+      "path": ["address"],
+      "uk": "на розі вул. Рональда Рейгана, 30-32",
+      "en": "At the corner of 30–32 Ronalda Reihana St"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-na-rozi-vul-ronalda-reihana-30-32",
+      "path": ["description"],
+      "uk": "Відкритий – 1986 році\nІсторія – сквер сформувався як зелена зона на новому житловому масиві в кінці 1990-х років та згідно Програми економічного та соціального розвитку міста Києва на 2016 рік проведено капітальний ремонт скверу, а саме влаштували доріжки з твердого покриття ФЕМ, влаштували дитячий та спортивний майданчики, встановили лави та урни для сміття, влаштували газон.\nІнфраструктура – на території скверу є дитячий та спортивний майданчики, бювет артезіанської води. Поряд є різноманітні магазини та торгово-розважальні центри .\nЦікаво – розміщений біля житлових будинків по вул. Рональда Рейгана тому і став одним із улюбленіших місць відпочинку мешканців мікрорайону.",
+      "en": "Opened – 1986\nHistory – the square formed as a green area of a new residential area in the late 1990s, and under the Kyiv economic and social development programme for 2016 it was overhauled: paving-stone paths, a children’s playground, a sports ground, benches, bins and a lawn were added.\nInfrastructure – the square has a children’s playground, a sports ground and an artesian water point. Nearby are various shops and shopping and entertainment centres.\nOf interest – it lies next to the residential buildings on Ronalda Reihana St and has become one of the favourite places to relax for local residents."
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-prosp-chervonoi-kalyny-3",
+      "path": ["title"],
+      "uk": "Сквер по просп. Червоної Калини, 3",
+      "en": "Square at 3 Chervonoi Kalyny Ave"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-prosp-chervonoi-kalyny-3",
+      "path": ["address"],
+      "uk": "по просп. Червоної Калини, 3",
+      "en": "3 Chervonoi Kalyny Ave"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-prosp-chervonoi-kalyny-3",
+      "path": ["description"],
+      "uk": "**Відкритий:** 2015 році\n**Історія:** рішенням Київської міської ради від 13.11.2014 № 376/376 земельній ділянці на просп. Червоної Калини, 3 надано статус скверу та згідно Програми економічного та соціального розвитку міста Києва на 2015 рік проведено капітальний ремонт скверу, а саме влаштували доріжки з твердого покриття ФЕМ, влаштували дитячий майданчик, встановили лави та урни для сміття, влаштували газон.\n**Інфраструктура:** на території скверу є дитячий майданчик. Поряд є ресторан і різноманітні магазини .\n**Цікаво:** розміщений у спальному районі, серед житлових будинків.",
+      "en": "**Opened:** 2015\n**History:** by decision of the Kyiv City Council of 13.11.2014 No. 376/376, the plot at 3 Chervonoi Kalyny Ave was given the status of a square, and under the Kyiv economic and social development programme for 2015 it was overhauled: paving-stone paths, a children’s playground, benches, bins and a lawn were added.\n**Infrastructure:** the square has a children’s playground. Nearby are a restaurant and various shops.\n**Of interest:** it lies in a residential area, among blocks of flats."
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-na-vul-ronalda-reihana-34",
+      "path": ["title"],
+      "uk": "Сквер на вул. Рональда Рейгана, 34",
+      "en": "Square at 34 Ronalda Reihana St"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-na-vul-ronalda-reihana-34",
+      "path": ["address"],
+      "uk": "по вул. Рональда Рейгана, 34",
+      "en": "34 Ronalda Reihana St"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-na-vul-ronalda-reihana-34",
+      "path": ["description"],
+      "uk": "Відкритий – 2016 році\nІсторія – рішенням Київської міської ради від 11.06.2015 № 629/1493 земельній ділянці на вул. Рональда Рейгана, 34 (колишня назва вул. Теодора Драйзера) надано статус скверу та згідно Програми економічного та соціального розвитку міста Києва на 2016 рік проведено капітальний ремонт скверу, а саме влаштували доріжки з твердого покриття ФЕМ, влаштували дитячий та спортивний майданчики, встановили лави та урни для сміття, влаштували газон.\nІнфраструктура – на території скверу є дитячий та спортивний майданчики. Поряд є різноманітні магазини .\nЦікаво – розміщений біля житлових будинків по вул. Рональда Рейгана та вул. Оноре де Бальзака тому і став одним із улюбленіших місць відпочинку мешканців мікрорайону",
+      "en": "Opened – 2016\nHistory – by decision of the Kyiv City Council of 11.06.2015 No. 629/1493, the plot at 34 Ronalda Reihana St (formerly Teodora Draizera St) was given the status of a square, and under the Kyiv economic and social development programme for 2016 it was overhauled: paving-stone paths, a children’s playground, a sports ground, benches, bins and a lawn were added.\nInfrastructure – the square has a children’s playground and a sports ground. Nearby are various shops.\nOf interest – it lies next to the residential buildings on Ronalda Reihana St and Onore de Balzaka St and has become one of the favourite places to relax for local residents"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-vul-mykoly-lavrukhina-11",
+      "path": ["title"],
+      "uk": "Сквер по вул. Миколи Лаврухіна, 11",
+      "en": "Square at 11 Mykoly Lavrukhina St"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-vul-mykoly-lavrukhina-11",
+      "path": ["address"],
+      "uk": "по вул. Миколи Лаврухіна, 11",
+      "en": "11 Mykoly Lavrukhina St"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-vul-mykoly-lavrukhina-11",
+      "path": ["description"],
+      "uk": "Відкритий – 2015 році\nІсторія – рішенням Київської міської ради від 17.04.2013 № 148/9205 земельній ділянці по вул. Миколи Лаврухіна, 11 надано статус скверу та згідно Програми економічного та соціального розвитку міста Києва на 2015 рік проведено капітальний ремонт скверу, а саме влаштували доріжки з твердого покриття ФЕМ, встановили лави та урни для сміття, влаштували газон.\nІнфраструктура – на території скверу є дитячий майданчик. Поряд є ресторан і різноманітні магазини.\nЦікаво – розміщений вздовж житлового будинку по вул. Миколи Лаврухіна, 11 тому і став одним із улюбленіших місць відпочинку для мешканців цього будинку та для мешканців будинків, які розташовані поряд.",
+      "en": "Opened – 2015\nHistory – by decision of the Kyiv City Council of 17.04.2013 No. 148/9205, the plot at 11 Mykoly Lavrukhina St was given the status of a square, and under the Kyiv economic and social development programme for 2015 it was overhauled: paving-stone paths, benches, bins and a lawn were added.\nInfrastructure – the square has a children’s playground. Nearby are a restaurant and various shops.\nOf interest – it runs along the residential building at 11 Mykoly Lavrukhina St and has become one of the favourite places to relax for the residents of this and neighbouring buildings."
+    }
+  ]
+}

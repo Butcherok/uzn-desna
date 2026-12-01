@@ -1,0 +1,297 @@
+---
+/**
+ * Страница объекта «Зелених зон» (ТЗ 4.11; решение 060): название по центру,
+ * под ним строка «адреса · площа · На мапі», карусель до 12 фото, описание —
+ * целыми абзацами до 1200 знаков, остальное под «Читати повністю».
+ *
+ * Карусель — горизонтальная лента с привязкой к кадру: листается пальцем,
+ * колесом и стрелками без JavaScript. С решения 061 — «соседи выглядывают»:
+ * текущее фото по центру, соседние видны по краям уменьшенными и
+ * приглушёнными. Кнопки «‹ ›», точки и счётчик «3 / 12» добавляет скрипт
+ * страницы (отдельный файл, `script-src 'self'`); без него они скрыты.
+ * Грузится первое фото, остальные — по мере листания.
+ *
+ * «Повернутися» — липкая полоса под шапкой (решение 061): не уезжает при
+ * прокрутке; когда заголовок ушёл из вида, рядом со стрелкой появляется
+ * название объекта.
+ *
+ * На двух языках (решение 063): тексты — из данных, подписи — `i18n/copy/green-zones`.
+ */
+import { getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { RichText } from '../components/cards/RichText';
+import { ZonePlaceholder } from '../components/cards/GreenZoneCard';
+import { renderStatic } from '../components/cards/render-static';
+import { withBase } from '../config/site';
+import { localizedPath, type Lang } from '../i18n/lang';
+import { UI } from '../i18n/ui';
+import { pick } from '../i18n/text';
+import { GREEN_ZONES_COPY, type GreenZonesCopy } from '../i18n/copy/green-zones';
+import { copyFor } from '../i18n/copy/types';
+import { greenZonePhoto } from '../gateway/media';
+import {
+  ZONE_FILTERS,
+  areaLabel,
+  photoAlt,
+  splitDescription,
+  zonePath,
+} from '../domain/green-zones';
+import { richPlainText, type GreenZone } from '@uzn/shared';
+
+interface Props {
+  zone: GreenZone;
+  lang: Lang;
+}
+
+const { zone, lang } = Astro.props;
+const ui = UI[lang];
+const copy = copyFor(GREEN_ZONES_COPY, lang) as GreenZonesCopy;
+const section = ui.sections['/green-zones/'];
+const title = pick(zone.title, lang);
+const address = pick(zone.address, lang);
+const area = areaLabel(zone, lang);
+const gallery = zone.gallery ?? [];
+const slides = await Promise.all(
+  gallery.map(async (p, i) => {
+    const image = await getImage({
+      src: greenZonePhoto(p.photoPath),
+      // `width` задаёт и `src`: без него сборка отдаёт исходник целиком.
+      // Первый кадр — до 640 px: он в первом экране, а бюджет первого экрана —
+      // 150 КБ на изображение (ТЗ 11.2); пёстрый снимок в 800 px его превышал.
+      width: i === 0 ? 640 : 800,
+      widths: i === 0 ? [480, 640] : [480, 800],
+      format: 'webp',
+      quality: 60,
+    });
+    return {
+      src: image.src,
+      srcSet: image.srcSet.attribute,
+      alt: photoAlt(title, pick(p.photoAlt, lang), i, gallery.length, lang),
+    };
+  }),
+);
+const { lead, rest } = splitDescription(pick(zone.description, lang) ?? '');
+const back = ZONE_FILTERS.find((f) => f.key === zone.kind) ?? ZONE_FILTERS[0]!;
+const summary = lead ? richPlainText(lead).slice(0, 150) : `${title}: ${address}.`;
+// Заголовок вкладки и выдачи — до 60 знаков (seo:check, решение 039).
+const pageTitle =
+  [`${title} — ${ui.nameShort}`, `${title} — ${section}`].find((t) => t.length <= 60) ?? title;
+---
+
+<BaseLayout
+  section={title}
+  path={zonePath(zone)}
+  lang={lang}
+  description={summary}
+  title={pageTitle}
+>
+  <nav class="back-bar" aria-label={copy.back} slot="subbar" data-back-bar>
+    <div class="container back-bar__inner">
+      <a class="back-bar__link" href={withBase(localizedPath(back.path, lang))}>
+        <svg class="back-bar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M15 5l-7 7 7 7"></path>
+        </svg>
+        <span>{back.key === 'all' ? copy.allZones : copy.filters[back.key]}</span>
+      </a>
+      <span class="back-bar__title" aria-hidden="true">
+        {title}
+      </span>
+    </div>
+  </nav>
+  <h1 class="zone__title" data-zone-title>
+    {title}
+  </h1>
+  <p class="zone__meta">
+    <span>{address}</span>
+    {area && <span>{area}</span>}
+    {zone.mapUrl && (
+      <a class="ext" href={zone.mapUrl} target="_blank" rel="noopener noreferrer">
+        {copy.onMap}
+      </a>
+    )}
+  </p>
+
+  {slides.length > 0 ? (
+    <section
+      class:list={['gallery', { 'gallery--single': slides.length === 1 }]}
+      aria-label={copy.photosOf(title)}
+      data-gallery
+    >
+      <div class="gallery__stage">
+        <div
+          class="gallery__track"
+          tabindex="0"
+          role="group"
+          aria-label={slides.length > 1 ? copy.trackLabel(slides.length) : copy.photo}
+          data-track
+        >
+          <ul class="gallery__list list-bare">
+            {slides.map((s, i) => (
+              <li class="gallery__slide" data-slide>
+                <div class="gallery__frame" data-frame>
+                  <img
+                    src={s.src}
+                    srcset={s.srcSet}
+                    sizes={
+                      slides.length > 1
+                        ? '(min-width: 1080px) 740px, (min-width: 600px) 74vw, 84vw'
+                        : '(min-width: 860px) 800px, 100vw'
+                    }
+                    alt={s.alt}
+                    width="800"
+                    height="600"
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                    fetchpriority={i === 0 ? 'high' : undefined}
+                    decoding="async"
+                  />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+        {slides.length > 1 && (
+          <div class="gallery__arrows" hidden data-nav>
+            <button type="button" class="gallery__btn gallery__btn--prev" data-prev>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M15 5l-7 7 7 7"></path>
+              </svg>
+              <span class="vh">{copy.prev}</span>
+            </button>
+            <button type="button" class="gallery__btn gallery__btn--next" data-next>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M9 5l7 7-7 7"></path>
+              </svg>
+              <span class="vh">{copy.next}</span>
+            </button>
+          </div>
+        )}
+      </div>
+      {slides.length > 1 && (
+        <div class="gallery__pager" hidden data-pager>
+          <div class="gallery__dots" role="group" aria-label={copy.dotsLabel}>
+            {slides.map((_, i) => (
+              <button type="button" class="gallery__dot" data-dot={i}>
+                <span class="vh">{copy.dot(i + 1)}</span>
+              </button>
+            ))}
+          </div>
+          <span class="gallery__count" aria-live="polite" data-count>
+            1 / {slides.length}
+          </span>
+        </div>
+      )}
+    </section>
+  ) : (
+    <div class="gallery gallery--empty">
+      <Fragment set:html={renderStatic(ZonePlaceholder, {})} />
+    </div>
+  )}
+
+  {lead && (
+    <div class="zone__text">
+      <Fragment set:html={renderStatic(RichText, { text: lead })} />
+      {rest && (
+        <details class="zone__more">
+          <summary class="btn btn--ghost">
+            <span class="zone__more-open">{copy.readMore}</span>
+            <span class="zone__more-close">{copy.showLess}</span>
+          </summary>
+          <Fragment set:html={renderStatic(RichText, { text: rest })} />
+        </details>
+      )}
+    </div>
+  )}
+</BaseLayout>
+
+<script>
+  // Карусель «соседи выглядывают» и полоса «Повернутися» (решения 060, 061).
+  // Без скрипта лента листается сама: пальцем, колесом, стрелками после
+  // фокуса на ней. Стили — через CSSOM: `style-src 'self'` его не ограничивает.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (v: number, lo: number, hi: number): number => Math.min(Math.max(v, lo), hi);
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-gallery]')) {
+    const track = root.querySelector<HTMLElement>('[data-track]');
+    const nav = root.querySelector<HTMLElement>('[data-nav]');
+    const pager = root.querySelector<HTMLElement>('[data-pager]');
+    const count = root.querySelector<HTMLElement>('[data-count]');
+    const prev = root.querySelector<HTMLButtonElement>('[data-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-next]');
+    if (!track || !nav || !pager || !count || !prev || !next) continue;
+    const slides = [...track.querySelectorAll<HTMLElement>('[data-slide]')];
+    const frames = slides.map((s) => s.querySelector<HTMLElement>('[data-frame]'));
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    const center = (s: HTMLElement): number => s.offsetLeft + s.offsetWidth / 2;
+    const current = (): number => {
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      let best = 0;
+      slides.forEach((s, i) => {
+        if (Math.abs(center(s) - mid) < Math.abs(center(slides[best]!) - mid)) best = i;
+      });
+      return best;
+    };
+    const go = (i: number): void => {
+      const s = slides[clamp(i, 0, slides.length - 1)]!;
+      track.scrollTo({
+        left: center(s) - track.clientWidth / 2,
+        behavior: reduce.matches ? 'auto' : 'smooth',
+      });
+    };
+    const update = (): void => {
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      slides.forEach((s, i) => {
+        const frame = frames[i];
+        if (!frame) return;
+        if (reduce.matches) {
+          frame.style.transform = '';
+          frame.style.filter = '';
+          return;
+        }
+        const d = clamp(Math.abs(center(s) - mid) / Math.max(s.offsetWidth, 1), 0, 1);
+        frame.style.transform = `scale(${(1 - 0.12 * d).toFixed(3)})`;
+        frame.style.filter = `brightness(${(1 - 0.25 * d).toFixed(3)}) saturate(${(1 - 0.4 * d).toFixed(3)})`;
+      });
+      const i = current();
+      count.textContent = `${i + 1} / ${slides.length}`;
+      dots.forEach((d, j) => d.setAttribute('aria-current', String(j === i)));
+      prev.disabled = i === 0;
+      next.disabled = i === slides.length - 1;
+    };
+    prev.addEventListener('click', () => go(current() - 1));
+    next.addEventListener('click', () => go(current() + 1));
+    dots.forEach((d, j) => d.addEventListener('click', () => go(j)));
+    // Касание соседнего фото подводит его к центру.
+    slides.forEach((s, j) => s.addEventListener('click', () => j !== current() && go(j)));
+    let frame = 0;
+    const schedule = (): void => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    track.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    nav.hidden = false;
+    pager.hidden = false;
+    root.classList.add('is-enhanced');
+    update();
+  }
+
+  // «Повернутися»: название объекта — когда заголовок скрылся под полосой.
+  const bar = document.querySelector<HTMLElement>('[data-back-bar]');
+  const heading = document.querySelector<HTMLElement>('[data-zone-title]');
+  if (bar && heading) {
+    let tick = 0;
+    const stick = (): void => {
+      const passed = heading.getBoundingClientRect().bottom < bar.getBoundingClientRect().bottom;
+      bar.classList.toggle('is-stuck', passed);
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        cancelAnimationFrame(tick);
+        tick = requestAnimationFrame(stick);
+      },
+      { passive: true },
+    );
+    stick();
+  }
+</script>

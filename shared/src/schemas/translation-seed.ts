@@ -41,3 +41,26 @@ export const translationSeedSchema = z.object({
 
 export type TranslationSeedItem = z.infer<typeof translationSeedItemSchema>;
 export type TranslationSeed = z.infer<typeof translationSeedSchema>;
+
+/**
+ * Утверждённые правки украинских текстов (решение 064): сервер меняет текст,
+ * только если в БД он совпадает с `old` — правка из админки не затирается.
+ */
+export const textFixSeedSchema = z.object({
+  schemaVersion: z.literal(1),
+  approvedAt: z.iso.date(),
+  approvedBy: z.string().min(1),
+  items: z
+    .array(
+      z.object({
+        kind: translationSeedItemSchema.shape.kind,
+        key: z.string().min(1),
+        path: translationSeedItemSchema.shape.path,
+        old: z.string().min(1),
+        new: z.string().min(1),
+      }),
+    )
+    .min(1),
+});
+
+export type TextFixSeed = z.infer<typeof textFixSeedSchema>;

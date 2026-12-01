@@ -9,10 +9,15 @@ import { ConfigError, loadConfig } from './config/env.js';
 import { BOOTSTRAP_MESSAGES, bootstrapOwner } from './domain/bootstrap.js';
 import { backfillContent } from './domain/content-backfill.js';
 import { backfillTranslations } from './domain/translation-backfill.js';
+import { applyTextFixes } from './domain/text-fixes.js';
 import { purgeRetiredContent } from './domain/content-retired.js';
 import { mediaPathsIn, seedContent, seedKindOnce } from './domain/content-seed.js';
 import {
   EN_CONTENT,
+  EN_GREEN_ZONES_BACKFILL_ID,
+  EN_GREEN_ZONES_CONTENT,
+  UK_FIXES_GREEN_ZONES,
+  UK_FIXES_GREEN_ZONES_ID,
   EN_PAGES_BACKFILL_ID,
   EN_PAGES_CONTENT,
   GREEN_ZONES_SEED,
@@ -110,6 +115,20 @@ async function main(): Promise<void> {
         new Date(),
       );
       if (zones !== null) app.log.info({ greenZones: zones }, 'green zones seeded');
+      const fixed = await applyTextFixes(
+        store,
+        UK_FIXES_GREEN_ZONES,
+        new Date(),
+        UK_FIXES_GREEN_ZONES_ID,
+      );
+      if (fixed) app.log.info({ fixed }, 'ukrainian text fixes applied');
+      const zonesEn = await backfillTranslations(
+        store,
+        EN_GREEN_ZONES_CONTENT,
+        new Date(),
+        EN_GREEN_ZONES_BACKFILL_ID,
+      );
+      if (zonesEn) app.log.info({ translated: zonesEn }, 'green zones english texts backfilled');
     } catch (err) {
       const delay = RETRY_DELAYS_MS[Math.min(attempt, RETRY_DELAYS_MS.length - 1)] ?? 60_000;
       app.log.warn({ err, retryInMs: delay }, 'database preparation failed, will retry');

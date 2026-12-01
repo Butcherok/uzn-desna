@@ -90,6 +90,7 @@ export const UI: Record<Lang, UiStrings> = {
       '/services/': 'Послуги',
       '/contacts/': 'Контакти',
       '/news/': 'Новини',
+      '/green-zones/': 'Зелені зони',
       '/accessibility/': 'Заява про доступність',
     },
     footer: {
@@ -133,6 +134,7 @@ export const UI: Record<Lang, UiStrings> = {
       '/services/': 'Services',
       '/contacts/': 'Contact us',
       '/news/': 'News',
+      '/green-zones/': 'Green spaces',
       '/accessibility/': 'Accessibility statement',
     },
     footer: {
