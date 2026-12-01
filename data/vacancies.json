@@ -1,13 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-19T21:30:00.000Z",
+  "generatedAt": "2026-12-01T11:38:17.474Z",
   "source": "admin-export",
   "items": [
     {
       "slug": "ozeleniuvach",
-      "position": { "uk": "Озеленювач" },
+      "position": {
+        "uk": "Озеленювач",
+        "en": "Gardener (green spaces)"
+      },
       "requirements": {
-        "uk": "Догляд за парками, скверами та вуличними зеленими насадженнями. Офіційне працевлаштування, графік Пн–Пт 08:00–17:00."
+        "uk": "Догляд за парками, скверами та вуличними зеленими насадженнями. Офіційне працевлаштування, графік Пн–Пт 08:00–17:00.",
+        "en": "Maintaining parks, public gardens and street planting. Formal employment, Mon–Fri 08:00–17:00."
       },
       "contactId": "viddil-kadriv",
       "status": "published",
@@ -16,10 +20,17 @@
     },
     {
       "slug": "operator-kotelni",
-      "position": { "uk": "Оператор котельні" },
-      "unit": { "uk": "Котельня, вул. Героїв Енергетиків, 26" },
+      "position": {
+        "uk": "Оператор котельні",
+        "en": "Boiler house operator"
+      },
+      "unit": {
+        "uk": "Котельня, вул. Героїв Енергетиків, 26",
+        "en": "Boiler house, 26 Heroiv Enerhetykiv St"
+      },
       "requirements": {
-        "uk": "Обслуговування обладнання котельні, контроль параметрів систем опалення, дотримання правил техніки безпеки. Досвід необов'язковий. Графік доба через три, на опалювальний сезон."
+        "uk": "Обслуговування обладнання котельні, контроль параметрів систем опалення, дотримання правил техніки безпеки. Досвід необов'язковий. Графік доба через три, на опалювальний сезон.",
+        "en": "Operating boiler house equipment, monitoring heating system parameters and following safety rules. No experience required. 24 hours on, 72 hours off, for the heating season."
       },
       "contactId": "viddil-kadriv",
       "status": "published",
@@ -27,9 +38,13 @@
     },
     {
       "slug": "robitnyk-kompleksnoho-obsluhovuvannia",
-      "position": { "uk": "Робітник з комплексного обслуговування й ремонту будинків" },
+      "position": {
+        "uk": "Робітник з комплексного обслуговування й ремонту будинків",
+        "en": "Building maintenance and repair worker"
+      },
       "requirements": {
-        "uk": "Виготовлення, ремонт і монтаж лав, урн та інших елементів благоустрою в парках і скверах, ремонт будівель і споруд. Базова загальна середня освіта; знання столярних робіт — перевага."
+        "uk": "Виготовлення, ремонт і монтаж лав, урн та інших елементів благоустрою в парках і скверах, ремонт будівель і споруд. Базова загальна середня освіта; знання столярних робіт — перевага.",
+        "en": "Making, repairing and installing benches, bins and other park furniture in parks and public gardens; repairing buildings and structures. Basic secondary education; carpentry skills an advantage."
       },
       "contactId": "viddil-kadriv",
       "status": "published",

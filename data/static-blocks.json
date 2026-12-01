@@ -1,18 +1,20 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-27T07:03:19.762Z",
+  "generatedAt": "2026-12-01T11:38:17.474Z",
   "source": "admin-export",
   "items": [
     {
       "blockKey": "news.feed.note",
       "text": {
-        "uk": "Новини підприємства, мережі «Київзеленбуд» та публікації інших джерел про парки, сквери, озеленення й міські зелені зони — з Києва, України та світу. Заголовки подано мовою оригіналу. Машинний переклад іншомовних публікацій робить Google Перекладач на своєму сайті. «Детальніше» відкриває публікацію на сайті джерела."
+        "uk": "Новини підприємства, мережі «Київзеленбуд» та публікації інших джерел про парки, сквери, озеленення й міські зелені зони — з Києва, України та світу. Заголовки подано мовою оригіналу. Машинний переклад іншомовних публікацій робить Google Перекладач на своєму сайті. «Детальніше» відкриває публікацію на сайті джерела.",
+        "en": "News from the enterprise, the Kyivzelenbud network and other sources about parks, public gardens, greening and urban green spaces — from Kyiv, Ukraine and the world. Headlines are shown in the original language, mostly Ukrainian. “Read more” opens the publication on the source’s website."
       }
     },
     {
       "blockKey": "public-info.note",
       "text": {
-        "uk": "Документи підприємства оприлюднені на чинній сторінці підприємства та на державних порталах, тому тут ми даємо прямі посилання, а не копії файлів: так ви бачите чинну редакцію документа, а не стару копію. Нижче — повний перелік відомостей, які підприємство зобов'язане оприлюднювати за частиною 8 статті 60-2 Закону «Про місцеве самоврядування в Україні», і місце публікації кожної з них. Якщо документ ніде не оприлюднено, його можна отримати за запитом на інформацію."
+        "uk": "Документи підприємства оприлюднені на чинній сторінці підприємства та на державних порталах, тому тут ми даємо прямі посилання, а не копії файлів: так ви бачите чинну редакцію документа, а не стару копію. Нижче — повний перелік відомостей, які підприємство зобов'язане оприлюднювати за частиною 8 статті 60-2 Закону «Про місцеве самоврядування в Україні», і місце публікації кожної з них. Якщо документ ніде не оприлюднено, його можна отримати за запитом на інформацію.",
+        "en": "The enterprise’s documents are published on its current page and on government portals, so we link to them directly rather than keep copies: that way you always see the current version. The documents themselves are in Ukrainian. Below is the full list of information the enterprise must publish under Article 60-2(8) of the Law of Ukraine “On Local Self-Government in Ukraine”, and where each item is published. Anything not published can be obtained through a request for information."
       }
     }
   ]

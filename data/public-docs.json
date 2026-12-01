@@ -1,15 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-22T11:04:23.336Z",
+  "generatedAt": "2026-12-01T11:38:17.474Z",
   "source": "admin-export",
   "items": [
     {
       "slug": "info-reference",
       "title": {
-        "uk": "Інформаційна довідка про підприємство"
+        "uk": "Інформаційна довідка про підприємство",
+        "en": "Information note on the enterprise"
       },
       "normRef": {
-        "uk": "Цілі діяльності підприємства"
+        "uk": "Цілі діяльності підприємства",
+        "en": "Purpose of the enterprise"
       },
       "publishedWhere": "parent",
       "externalUrl": "https://desna.kyivzelenbud.com/about/info/",
@@ -19,10 +21,12 @@
     {
       "slug": "financial-statements",
       "title": {
-        "uk": "Фінансова звітність, фінансові плани, аудиторські звіти"
+        "uk": "Фінансова звітність, фінансові плани, аудиторські звіти",
+        "en": "Financial statements, financial plans, audit reports"
       },
       "normRef": {
-        "uk": "Квартальна та річна фінансова звітність підприємства за останні три роки"
+        "uk": "Квартальна та річна фінансова звітність підприємства за останні три роки",
+        "en": "Quarterly and annual financial statements for the last three years"
       },
       "publishedWhere": "balans",
       "externalUrl": "https://balans.gukv.gov.ua/card/04589645",
@@ -32,10 +36,12 @@
     {
       "slug": "audit-reports",
       "title": {
-        "uk": "Аудиторські звіти"
+        "uk": "Аудиторські звіти",
+        "en": "Audit reports"
       },
       "normRef": {
-        "uk": "Аудиторські висновки щодо річної фінансової звітності за останні три роки, якщо аудит проводився"
+        "uk": "Аудиторські висновки щодо річної фінансової звітності за останні три роки, якщо аудит проводився",
+        "en": "Auditor’s opinions on the annual financial statements for the last three years, where an audit was carried out"
       },
       "publishedWhere": "balans",
       "externalUrl": "https://balans.gukv.gov.ua/card/04589645",
@@ -45,10 +51,12 @@
     {
       "slug": "statute",
       "title": {
-        "uk": "Статут підприємства"
+        "uk": "Статут підприємства",
+        "en": "Statute"
       },
       "normRef": {
-        "uk": "Статут підприємства у чинній редакції та попередні редакції"
+        "uk": "Статут підприємства у чинній редакції та попередні редакції",
+        "en": "Current and previous versions of the statute"
       },
       "publishedWhere": "request",
       "featured": false,
@@ -57,10 +65,12 @@
     {
       "slug": "director-biography",
       "title": {
-        "uk": "Біографічна довідка керівника"
+        "uk": "Біографічна довідка керівника",
+        "en": "Director’s biography"
       },
       "normRef": {
-        "uk": "Біографічна довідка керівника підприємства з урахуванням вимог законодавства про захист персональних даних"
+        "uk": "Біографічна довідка керівника підприємства з урахуванням вимог законодавства про захист персональних даних",
+        "en": "Biography of the director, subject to personal data protection law"
       },
       "publishedWhere": "parent",
       "externalUrl": "https://desna.kyivzelenbud.com/about/people/",
@@ -70,10 +80,12 @@
     {
       "slug": "director-annual-reports",
       "title": {
-        "uk": "Річні звіти керівника"
+        "uk": "Річні звіти керівника",
+        "en": "Director’s annual reports"
       },
       "normRef": {
-        "uk": "Річні звіти керівника підприємства"
+        "uk": "Річні звіти керівника підприємства",
+        "en": "Annual reports of the director"
       },
       "publishedWhere": "request",
       "featured": false,
@@ -82,10 +94,12 @@
     {
       "slug": "director-remuneration",
       "title": {
-        "uk": "Інформація про оплату праці"
+        "uk": "Інформація про оплату праці",
+        "en": "Pay information"
       },
       "normRef": {
-        "uk": "Структура, принципи формування та розмір винагороди керівника підприємства"
+        "uk": "Структура, принципи формування та розмір винагороди керівника підприємства",
+        "en": "Structure, principles and amount of the director’s remuneration"
       },
       "publishedWhere": "parent",
       "externalUrl": "https://desna.kyivzelenbud.com/about/publichna-informatsiya/informatsiya-pro-oplatu-pratsi/",
@@ -95,10 +109,12 @@
     {
       "slug": "governing-body-decisions",
       "title": {
-        "uk": "Рішення органу управління щодо підприємства"
+        "uk": "Рішення органу управління щодо підприємства",
+        "en": "Decisions of the governing body concerning the enterprise"
       },
       "normRef": {
-        "uk": "Рішення органу управління щодо підприємства"
+        "uk": "Рішення органу управління щодо підприємства",
+        "en": "Decisions of the governing body concerning the enterprise"
       },
       "publishedWhere": "request",
       "featured": false,
@@ -107,10 +123,12 @@
     {
       "slug": "risk-description",
       "title": {
-        "uk": "Опис істотних факторів ризику"
+        "uk": "Опис істотних факторів ризику",
+        "en": "Material risk factors"
       },
       "normRef": {
-        "uk": "Опис істотних передбачуваних факторів ризику та заходів щодо управління ними"
+        "uk": "Опис істотних передбачуваних факторів ризику та заходів щодо управління ними",
+        "en": "Material foreseeable risk factors and how they are managed"
       },
       "publishedWhere": "request",
       "featured": false,
@@ -119,10 +137,12 @@
     {
       "slug": "edata-agreements",
       "title": {
-        "uk": "Реєстр договорів на порталі Є-data"
+        "uk": "Реєстр договорів на порталі Є-data",
+        "en": "Contract register on the E-data portal"
       },
       "normRef": {
-        "uk": "Відомості про договори, інформація про які підлягає оприлюдненню за Законом № 183-VIII"
+        "uk": "Відомості про договори, інформація про які підлягає оприлюдненню за Законом № 183-VIII",
+        "en": "Contracts subject to publication under Law No. 183-VIII"
       },
       "publishedWhere": "edata",
       "externalUrl": "https://spending.gov.ua/new/disposers/04589645/agreements",
@@ -132,10 +152,12 @@
     {
       "slug": "edata-transactions",
       "title": {
-        "uk": "Трансакції підприємства на порталі Є-data"
+        "uk": "Трансакції підприємства на порталі Є-data",
+        "en": "Enterprise transactions on the E-data portal"
       },
       "normRef": {
-        "uk": "Операції та зобов'язання підприємства з бюджетом, з державними та комунальними підприємствами, установами, організаціями"
+        "uk": "Операції та зобов'язання підприємства з бюджетом, з державними та комунальними підприємствами, установами, організаціями",
+        "en": "Transactions and obligations with the budget and with state and municipal enterprises, institutions and organisations"
       },
       "publishedWhere": "edata",
       "externalUrl": "https://spending.gov.ua/new/disposers/04589645/transactions",
@@ -145,7 +167,8 @@
     {
       "slug": "strategic-plan",
       "title": {
-        "uk": "Стратегічний план розвитку на 2026–2028 роки"
+        "uk": "Стратегічний план розвитку на 2026–2028 роки",
+        "en": "Strategic development plan for 2026–2028"
       },
       "publishedWhere": "parent",
       "externalUrl": "https://desna.kyivzelenbud.com/wp-content/uploads/sites/5/2026/03/STRATEGIYA-na-2026-2028.pdf",
@@ -155,7 +178,8 @@
     {
       "slug": "prozorro-tenders",
       "title": {
-        "uk": "Закупівлі підприємства у Prozorro"
+        "uk": "Закупівлі підприємства у Prozorro",
+        "en": "Our procurement in Prozorro"
       },
       "publishedWhere": "prozorro",
       "externalUrl": "https://prozorro.gov.ua/uk/search/tender?buyer=04589645&sort=publication_date,desc",
