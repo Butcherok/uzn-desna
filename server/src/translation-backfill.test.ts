@@ -48,11 +48,11 @@ describe('backfillTranslations', () => {
     ).toBeUndefined();
   });
 
-  it('fills all 115 approved English fields once, logs each record, leaves unpublished changes', async () => {
+  it('fills all 109 approved English fields once, logs each record, leaves unpublished changes', async () => {
     const store = await seededStore();
     const out = await backfillTranslations(store, EN_CONTENT, now);
     expect(out).toEqual({
-      filled: { enterprise: 19, contacts: 1, services: 75, leaders: 20 },
+      filled: { enterprise: 19, contacts: 1, services: 69, leaders: 20 },
       skipped: [],
     });
 
@@ -72,10 +72,10 @@ describe('backfillTranslations', () => {
 
     const log = await store.listLog({ skip: 0, limit: 100 });
     const translate = log.items.filter((e) => e.action === 'content.translate');
-    expect(translate).toHaveLength(1 + 1 + 25 + 5);
+    expect(translate).toHaveLength(1 + 1 + 23 + 5);
     expect(translate.every((e) => e.userId === null && e.result === 'ok')).toBe(true);
     // У записи есть название для «Що саме»; у «Підприємства» (синглтон) — нет.
-    expect(translate.filter((e) => typeof e.details['title'] === 'string')).toHaveLength(31);
+    expect(translate.filter((e) => typeof e.details['title'] === 'string')).toHaveLength(29);
     expect(await store.listBackfills()).toContain(TRANSLATION_BACKFILL_ID);
 
     // Повторный запуск — ничего.

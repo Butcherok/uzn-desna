@@ -142,7 +142,7 @@ describe('access', () => {
     expect(down.json().error.code).toBe('DB_UNAVAILABLE');
   });
 
-  it('serves green-zones; equipment is not served yet (version 3)', async () => {
+  it('serves green-zones; equipment is not served (section dropped, решение 066)', async () => {
     const ctx = await setup();
     expect((await ctx.as('editor')({ method: 'GET', url: '/api/v1/green-zones' })).statusCode).toBe(
       200,

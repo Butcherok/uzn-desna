@@ -523,48 +523,6 @@
     },
     {
       "kind": "services",
-      "key": "avtovyshka",
-      "path": ["title"],
-      "uk": "Послуги автовишки",
-      "en": "Cherry picker services"
-    },
-    {
-      "kind": "services",
-      "key": "avtovyshka",
-      "path": ["summary"],
-      "uk": "Автовишка для робіт на висоті.",
-      "en": "A cherry picker for work at height."
-    },
-    {
-      "kind": "services",
-      "key": "avtovyshka",
-      "path": ["group"],
-      "uk": "Техніка та транспорт",
-      "en": "Machinery and transport"
-    },
-    {
-      "kind": "services",
-      "key": "avtotransport-tekhnika",
-      "path": ["title"],
-      "uk": "Послуги автотранспорту та спеціальної техніки",
-      "en": "Vehicles and special machinery"
-    },
-    {
-      "kind": "services",
-      "key": "avtotransport-tekhnika",
-      "path": ["summary"],
-      "uk": "Автопідіймачі, трактори, екскаватори, вантажні автомобілі, поливо-мийні машини та інша спеціальна техніка.",
-      "en": "Aerial lifts, tractors, excavators, lorries, watering and street-washing vehicles and other special machinery."
-    },
-    {
-      "kind": "services",
-      "key": "avtotransport-tekhnika",
-      "path": ["group"],
-      "uk": "Техніка та транспорт",
-      "en": "Machinery and transport"
-    },
-    {
-      "kind": "services",
       "key": "gruntovi-roboty",
       "path": ["title"],
       "uk": "Ґрунтові роботи",
