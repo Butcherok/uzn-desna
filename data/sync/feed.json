@@ -1,9 +1,39 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-30T16:14:38.498Z",
+  "generatedAt": "2026-12-01T23:13:39.986Z",
   "source": "sync",
   "state": "data",
   "items": [
+    {
+      "urlKey": "hmarochos.kiev.ua/2026/12/01/park-na-rejkah-i-gastronomiya-u-vagonah-yak-varshava-onovyt-istorychnu-vulyczyu-vilensku",
+      "url": "https://hmarochos.kiev.ua/2026/12/01/park-na-rejkah-i-gastronomiya-u-vagonah-yak-varshava-onovyt-istorychnu-vulyczyu-vilensku/",
+      "title": "Парк на рейках і ресторанчики у «вагонах»: як Варшава оновить історичну вулицю Віленську",
+      "sourceId": "hmarochos",
+      "sourceName": "Хмарочос",
+      "sourceDomain": "hmarochos.kiev.ua",
+      "lang": "uk",
+      "publishedAt": "2026-12-01T14:26:14.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/8f4a3b209d8a.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-01T23:13:39.986Z"
+    },
+    {
+      "urlKey": "podol.kyivzelenbud.com/news/u-skveri-imeni-sergiya-vasylchuka-vysadyly-molodi-lypy",
+      "url": "https://podol.kyivzelenbud.com/news/u-skveri-imeni-sergiya-vasylchuka-vysadyly-molodi-lypy/",
+      "title": "У сквері імені Сергія Васильчука висадили молоді липи",
+      "sourceId": "podol",
+      "sourceName": "КП УЗН Подільського району",
+      "sourceDomain": "podol.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-01T13:24:15.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/fbda47aeef1f.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-01T23:13:39.986Z"
+    },
     {
       "urlKey": "theconversation.com/how-a-quarry-saved-an-indiana-city-from-flooding-the-freak-event-is-a-model-for-future-flood-control-296126",
       "url": "https://theconversation.com/how-a-quarry-saved-an-indiana-city-from-flooding-the-freak-event-is-a-model-for-future-flood-control-296126",
@@ -4040,7 +4070,7 @@
       "fetchedAt": "2026-11-20T08:48:40.822Z"
     }
   ],
-  "fetchedAt": "2026-11-30T16:14:38.498Z",
-  "lastSuccessAt": "2026-11-30T16:14:38.498Z",
+  "fetchedAt": "2026-12-01T23:13:39.986Z",
+  "lastSuccessAt": "2026-12-01T23:13:39.986Z",
   "sourceErrors": []
 }
