@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-30T07:18:12.040Z",
+  "generatedAt": "2026-12-01T13:18:34.343Z",
   "source": "admin-export",
   "items": [
     {
@@ -290,38 +290,6 @@
         "en": "Tree work"
       },
       "order": 18
-    },
-    {
-      "slug": "avtovyshka",
-      "title": {
-        "uk": "Послуги автовишки",
-        "en": "Cherry picker services"
-      },
-      "summary": {
-        "uk": "Автовишка для робіт на висоті.",
-        "en": "A cherry picker for work at height."
-      },
-      "group": {
-        "uk": "Техніка та транспорт",
-        "en": "Machinery and transport"
-      },
-      "order": 19
-    },
-    {
-      "slug": "avtotransport-tekhnika",
-      "title": {
-        "uk": "Послуги автотранспорту та спеціальної техніки",
-        "en": "Vehicles and special machinery"
-      },
-      "summary": {
-        "uk": "Автопідіймачі, трактори, екскаватори, вантажні автомобілі, поливо-мийні машини та інша спеціальна техніка.",
-        "en": "Aerial lifts, tractors, excavators, lorries, watering and street-washing vehicles and other special machinery."
-      },
-      "group": {
-        "uk": "Техніка та транспорт",
-        "en": "Machinery and transport"
-      },
-      "order": 20
     },
     {
       "slug": "gruntovi-roboty",
