@@ -111,6 +111,36 @@ jobs:
           echo "Прогонов Sync external по расписанию за 30 ч: $recent; шаги: $steps"
           gh workflow run sync-external.yml --repo "$GITHUB_REPOSITORY" --ref main -f steps="$steps"
 
+  # Запасной запуск месячных процессов (решение 065): расписание GitHub
+  # опаздывает на часы и теряет запуски, а месячный запуск по расписанию —
+  # всего семь попыток. Ежедневный `Deploy` по расписанию проверяет журнал:
+  # нет в этом месяце ни успешного, ни идущего прогона — запускает. Ошибка
+  # запроса к журналу — запуск (лишний прогон лучше пропущенного).
+  kick-monthly:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Start missed monthly workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          since=$(date -u +%Y-%m-01T00:00:00Z)
+          for wf in backup.yml publish-content.yml; do
+            if ! n=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow "$wf" --created ">=$since" \
+              --json status,conclusion \
+              --jq '[.[] | select(.conclusion == "success" or .status != "completed")] | length'); then
+              n=0
+            fi
+            if [ "$n" -gt 0 ]; then
+              echo "$wf: с $since успешных или идущих прогонов — $n, запуск не нужен"
+            else
+              echo "$wf: с $since прогона нет — запускаю"
+              gh workflow run "$wf" --repo "$GITHUB_REPOSITORY" --ref main
+            fi
+          done
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
