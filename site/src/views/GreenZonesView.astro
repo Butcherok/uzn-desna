@@ -2,13 +2,18 @@
 /**
  * Перечень «Зелені зони району» (ТЗ 4.11; решение 060): переключатель
  * «Усі · Парки · Сквери» — ссылками на три адреса, без JavaScript; карточки
- * объектов — ссылки на их страницы. Раздел только на украинском (В3).
+ * объектов — ссылки на их страницы. На двух языках (решение 063).
  */
 import { getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { GreenZoneCard, type GreenZoneCardProps } from '../components/cards/GreenZoneCard';
 import { renderStatic } from '../components/cards/render-static';
-import { SITE_NAME, withBase } from '../config/site';
+import { withBase } from '../config/site';
+import { localizedPath, type Lang } from '../i18n/lang';
+import { UI } from '../i18n/ui';
+import { pick } from '../i18n/text';
+import { GREEN_ZONES_COPY, type GreenZonesCopy } from '../i18n/copy/green-zones';
+import { copyFor } from '../i18n/copy/types';
 import { greenZones } from '../gateway/data';
 import { greenZonePhoto } from '../gateway/media';
 import {
@@ -22,9 +27,14 @@ import {
 
 interface Props {
   filter: ZoneFilter['key'];
+  lang: Lang;
 }
 
-const { filter } = Astro.props;
+const { filter, lang } = Astro.props;
+const ui = UI[lang];
+const copy = copyFor(GREEN_ZONES_COPY, lang) as GreenZonesCopy;
+const section = ui.sections['/green-zones/'];
+const href = (path: string): string => withBase(localizedPath(path, lang));
 const current = ZONE_FILTERS.find((f) => f.key === filter) ?? ZONE_FILTERS[0]!;
 const zones = zonesOf(greenZones, filter);
 
@@ -47,41 +57,44 @@ const cards: GreenZoneCardProps[] = await Promise.all(
       photo = { src: image.src, srcSet: image.srcSet.attribute, alt: '' };
     }
     return {
-      title: zone.title.uk,
-      href: withBase(zonePath(zone)),
-      address: zone.address.uk,
-      kindLabel: zone.kind === 'park' ? 'Парк' : 'Сквер',
-      area: areaLabel(zone),
+      title: pick(zone.title, lang),
+      href: href(zonePath(zone)),
+      address: pick(zone.address, lang),
+      kindLabel: copy.kind[zone.kind],
+      area: areaLabel(zone, lang),
       photo,
     };
   }),
 );
 
-const description =
-  filter === 'park'
-    ? 'Парки Деснянського району, які доглядає КП УЗН: адреси, площі, історія та фото.'
-    : filter === 'square'
-      ? 'Сквери й паркові зони Деснянського району, які доглядає КП УЗН: адреси, площі, історія та фото.'
-      : 'Парки й сквери Деснянського району, які доглядає КП УЗН: адреси, площі, історія та фото.';
+const description = copy.descriptions[filter];
 // У трёх адресов один `h1`; заголовки вкладки и выдачи — разные.
 const title =
-  filter === 'all' ? `Зелені зони — ${SITE_NAME}` : `${current.label} — Зелені зони — ${SITE_NAME}`;
+  filter === 'all'
+    ? `${section} — ${ui.nameShort}`
+    : `${copy.filters[filter]} — ${section} — ${ui.nameShort}`;
 ---
 
-<BaseLayout section="Зелені зони" path={current.path} description={description} title={title}>
-  <h1>Зелені зони</h1>
-  <p class="lead">Парки й сквери Деснянського району, які доглядає підприємство.</p>
+<BaseLayout
+  section={section}
+  path={current.path}
+  lang={lang}
+  description={description}
+  title={title}
+>
+  <h1>{section}</h1>
+  <p class="lead">{copy.lead}</p>
 
-  <nav class="zone-filter" aria-label="Тип об’єкта">
+  <nav class="zone-filter" aria-label={copy.filterLabel}>
     <ul class="zone-filter__list list-bare">
       {ZONE_FILTERS.map((f) => (
         <li>
           <a
             class={f.key === filter ? 'btn' : 'btn btn--ghost'}
-            href={withBase(f.path)}
+            href={href(f.path)}
             aria-current={f.key === filter ? 'page' : undefined}
           >
-            {f.label}
+            {copy.filters[f.key]}
             <span class="zone-filter__count">({zonesOf(greenZones, f.key).length})</span>
           </a>
         </li>
@@ -91,7 +104,7 @@ const title =
 
   {cards.length === 0 ? (
     <p>
-      У цьому переліку поки немає об’єктів. <a href={withBase(ZONES_PATH)}>Усі зелені зони</a>
+      {copy.empty} <a href={href(ZONES_PATH)}>{copy.allZones}</a>
     </p>
   ) : (
     <ul class="grid grid--3 list-bare zone-grid">

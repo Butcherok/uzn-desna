@@ -21,6 +21,7 @@ import {
   staticBlockSchema,
   syncStateFileSchema,
   tendersFileSchema,
+  textFixSeedSchema,
   translationSeedSchema,
   vacancySchema,
   SCHEMA_VERSION,
@@ -83,15 +84,39 @@ async function checkSyncFiles(problems: string[]): Promise<void> {
   }
 }
 
+/** Утверждённые правки украинских текстов (решение 064): файл обязан пройти схему. */
+/** Возвращает новые тексты правок: перевод сверяется уже с ними. */
+async function checkTextFixes(problems: string[]): Promise<Set<string>> {
+  const name = 'uk-fixes-green-zones.json';
+  let raw: string;
+  try {
+    raw = await readFile(join(DATA_DIR, 'seed', name), 'utf8');
+  } catch {
+    return new Set();
+  }
+  const result = textFixSeedSchema.safeParse(JSON.parse(raw));
+  if (!result.success) {
+    const issue = result.error.issues[0];
+    problems.push(`seed/${name}: ${issue?.path.join('.') || 'файл'} — ${issue?.message}`);
+    return new Set();
+  }
+  console.log(`data:check — seed/${name}: ок, ${result.data.items.length} правок`);
+  return new Set(result.data.items.map((item) => item.new));
+}
+
 /**
  * Утверждённые английские тексты (решения 059, 063): файлы обязаны пройти схему —
  * их читает сервер при запуске. Расхождение `uk` с текущими данными — не
  * ошибка, а предупреждение: украинский текст поменяли после утверждения, такой
  * перевод сервер не подставит, его вводят в админке.
  */
-const SEED_FILES = ['en-content.json', 'en-pages.json'] as const;
+const SEED_FILES = ['en-content.json', 'en-pages.json', 'en-green-zones.json'] as const;
 
-async function checkTranslationSeed(name: string, problems: string[]): Promise<void> {
+async function checkTranslationSeed(
+  name: string,
+  problems: string[],
+  fixedTexts: ReadonlySet<string> = new Set(),
+): Promise<void> {
   let raw: string;
   try {
     raw = await readFile(join(DATA_DIR, 'seed', name), 'utf8');
@@ -113,6 +138,7 @@ async function checkTranslationSeed(name: string, problems: string[]): Promise<v
   }
   const cache = new Map<string, Record<string, unknown>[]>();
   let drift = 0;
+  let absent = 0;
   for (const item of result.data.items) {
     if (!cache.has(item.kind)) {
       const file = JSON.parse(await readFile(join(DATA_DIR, `${item.kind}.json`), 'utf8')) as {
@@ -127,7 +153,13 @@ async function checkTranslationSeed(name: string, problems: string[]): Promise<v
         : items.find((r) => r['slug'] === item.key || r['blockKey'] === item.key);
     for (const step of item.path)
       node = (node as Record<string | number, unknown> | undefined)?.[step];
-    if ((node as { uk?: unknown } | undefined)?.uk !== item.uk) {
+    const current = (node as { uk?: unknown } | undefined)?.uk;
+    // Записи нет в данных `main` (объекты внесены только в БД, решение 060) — сверять не с чем.
+    if (current === undefined) {
+      absent += 1;
+      continue;
+    }
+    if (current !== item.uk && !fixedTexts.has(item.uk)) {
       drift += 1;
       console.log(
         `data:check — seed/${name}: украинский текст изменился, перевод не подставится: ${item.kind}/${item.key}/${item.path.join('.')}`,
@@ -135,7 +167,8 @@ async function checkTranslationSeed(name: string, problems: string[]): Promise<v
     }
   }
   console.log(
-    `data:check — seed/${name}: ок, ${result.data.items.length} полей, расхождений ${drift}`,
+    `data:check — seed/${name}: ок, ${result.data.items.length} полей, расхождений ${drift}` +
+      (absent > 0 ? `, нет в данных main — ${absent}` : ''),
   );
 }
 
@@ -246,7 +279,8 @@ async function main(): Promise<void> {
   }
 
   await checkSyncFiles(problems);
-  for (const name of SEED_FILES) await checkTranslationSeed(name, problems);
+  const fixed = await checkTextFixes(problems);
+  for (const name of SEED_FILES) await checkTranslationSeed(name, problems, fixed);
   await checkGreenZonesSeed(problems);
 
   if (problems.length > 0) {

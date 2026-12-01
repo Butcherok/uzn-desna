@@ -20,10 +20,18 @@ import TendersView from '../../views/TendersView.astro';
 import JobsView from '../../views/JobsView.astro';
 import PublicInfoView from '../../views/PublicInfoView.astro';
 import AccessibilityView from '../../views/AccessibilityView.astro';
+import GreenZonesView from '../../views/GreenZonesView.astro';
+import GreenZoneView from '../../views/GreenZoneView.astro';
+import type { GreenZone } from '@uzn/shared';
+import { greenZones } from '../../gateway/data';
+import { ZONE_FILTERS, zonePath, type ZoneFilter } from '../../domain/green-zones';
 
 type Props = {
   page: EnSection;
   feedPage?: FeedPage;
+  /** «Зелені зони»: страница перечня или объекта */
+  filter?: ZoneFilter['key'];
+  zone?: GreenZone;
 };
 
 export const getStaticPaths = (() => {
@@ -38,11 +46,22 @@ export const getStaticPaths = (() => {
             params: { section: param(newsPagePath(feedPage.page)) },
             props: { page, feedPage },
           }))
-        : [{ params: { section: param(page) }, props: { page } }],
+        : page === '/green-zones/'
+          ? [
+              ...ZONE_FILTERS.map((f) => ({
+                params: { section: param(f.path) },
+                props: { page, filter: f.key },
+              })),
+              ...greenZones.map((zone) => ({
+                params: { section: param(zonePath(zone)) },
+                props: { page, zone },
+              })),
+            ]
+          : [{ params: { section: param(page) }, props: { page } }],
   );
 }) satisfies GetStaticPaths;
 
-const { page, feedPage } = Astro.props;
+const { page, feedPage, filter, zone } = Astro.props;
 ---
 
 {page === '/' && <HomeView lang="en" />}
@@ -54,3 +73,5 @@ const { page, feedPage } = Astro.props;
 {page === '/jobs/' && <JobsView lang="en" />}
 {page === '/about/public-info/' && <PublicInfoView lang="en" />}
 {page === '/accessibility/' && <AccessibilityView lang="en" />}
+{page === '/green-zones/' && filter && <GreenZonesView filter={filter} lang="en" />}
+{page === '/green-zones/' && zone && <GreenZoneView zone={zone} lang="en" />}

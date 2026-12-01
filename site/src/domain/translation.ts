@@ -11,6 +11,7 @@
 import type {
   Contact,
   Enterprise,
+  GreenZone,
   LangText,
   Leader,
   PublicDoc,
@@ -38,6 +39,7 @@ export interface TranslationInput {
   history: LangText | undefined;
   /** Вакансии, видимые на сайте в день сборки (решение 063) */
   vacancies?: readonly Vacancy[] | undefined;
+  greenZones?: readonly GreenZone[] | undefined;
   publicDocs?: readonly PublicDoc[] | undefined;
   /** Тексты-пояснения страниц: `news.feed.note`, `public-info.note`, `tenders.note` */
   notes?: Partial<Record<'news' | 'publicInfo' | 'tenders', LangText | undefined>> | undefined;
@@ -70,6 +72,16 @@ export function textsOf(page: EnSection, input: TranslationInput): (LangText | u
         ...featuredDocs(docs).map((d) => d.title),
         ...procurementDocs(docs).map((d) => d.title),
         ...normList(docs).map((d) => d.normRef),
+      ];
+    case '/green-zones/':
+      return [
+        ...footer,
+        ...(input.greenZones ?? []).flatMap((z) => [
+          z.title,
+          z.address,
+          z.description,
+          ...(z.gallery ?? []).map((p) => p.photoAlt),
+        ]),
       ];
     case '/accessibility/':
       return [...footer, office?.purpose];

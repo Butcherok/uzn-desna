@@ -37,18 +37,31 @@ export function zonesOf(zones: readonly GreenZone[], key: ZoneFilter['key']): Gr
 export const zonePath = (zone: Pick<GreenZone, 'slug'>): string => `${ZONES_PATH}${zone.slug}/`;
 
 /** «9,87 га»; площади нет — `undefined`. */
-export function areaLabel(zone: Pick<GreenZone, 'areaHa'>): string | undefined {
-  return zone.areaHa === undefined ? undefined : `${formatHectaresExact(zone.areaHa)} га`;
+export function areaLabel(
+  zone: Pick<GreenZone, 'areaHa'>,
+  lang: 'uk' | 'en' = 'uk',
+): string | undefined {
+  if (zone.areaHa === undefined) return undefined;
+  return `${formatHectaresExact(zone.areaHa, lang)} ${lang === 'uk' ? 'га' : 'ha'}`;
 }
 
 /**
  * Текст для незрячих: свой у снимка или «<Назва> — фото N з M» (решение
  * Заказчика 30.11.2026: подписей у фото нет).
  */
-export function photoAlt(title: string, own: string | undefined, index: number, total: number) {
+export function photoAlt(
+  title: string,
+  own: string | undefined,
+  index: number,
+  total: number,
+  lang: 'uk' | 'en' = 'uk',
+) {
   const text = own?.trim();
   if (text) return text;
-  return total > 1 ? `${title} — фото ${index + 1} з ${total}` : title;
+  if (total <= 1) return title;
+  return lang === 'uk'
+    ? `${title} — фото ${index + 1} з ${total}`
+    : `${title} — photo ${index + 1} of ${total}`;
 }
 
 /**

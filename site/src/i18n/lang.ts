@@ -25,7 +25,7 @@ export const INTL_LOCALE: Record<Lang, string> = { uk: 'uk-UA', en: 'en-GB' };
 /**
  * Разделы английской версии (ТЗ 4.13; решения 056, 063). Страница раздела
  * собирается, только когда переведены все её тексты (`domain/translation`).
- * «Зелені зони» добавит `feat/en-green-zones`, «Техніку» — задача 5.
+ * «Техніку» добавит задача 5.
  */
 export const EN_SECTIONS = [
   '/',
@@ -36,18 +36,22 @@ export const EN_SECTIONS = [
   '/services/',
   '/contacts/',
   '/news/',
+  '/green-zones/',
   '/accessibility/',
 ] as const;
 
 export type EnSection = (typeof EN_SECTIONS)[number];
 
 /**
- * Раздел страницы: `/news/3/` → `/news/`. Страницы «Новин» на обоих языках
- * одни и те же (та же лента, тот же размер страницы), поэтому перевод
- * раздела — перевод каждой его страницы.
+ * Раздел страницы: `/news/3/` → `/news/`, `/green-zones/parky/` и страница
+ * объекта → `/green-zones/`. Страницы раздела на обоих языках одни и те же
+ * (та же лента, тот же перечень), поэтому перевод раздела — перевод каждой
+ * его страницы.
  */
 export function sectionOf(path: string): string {
-  return /^\/news\/\d+\/$/u.test(path) ? '/news/' : path;
+  if (/^\/news\/\d+\/$/u.test(path)) return '/news/';
+  if (path.startsWith('/green-zones/')) return '/green-zones/';
+  return path;
 }
 
 /** Путь страницы на языке: `/services/` → `/en/services/`. Путь — без базы. */

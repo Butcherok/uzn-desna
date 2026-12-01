@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type {
   Contact,
   Enterprise,
+  GreenZone,
   LangText,
   Leader,
   PublicDoc,
@@ -47,6 +48,7 @@ const ALL_COPY = {
   '/services/': true,
   '/contacts/': true,
   '/news/': true,
+  '/green-zones/': true,
   '/accessibility/': true,
 } as const;
 
@@ -97,6 +99,12 @@ describe('englishPages — нет перевода, нет страницы (Т�
     expect(pages.has('/news/')).toBe(false);
     expect(pages.has('/tenders/')).toBe(true);
     expect(pages.has('/accessibility/')).toBe(true);
+    const zone = {
+      title: t('Парк Кіото', 'Kyoto Park'),
+      address: t('вул. Кіото', 'Kyoto St'),
+      description: t('Опис'),
+    } as unknown as GreenZone;
+    expect(missingEnglish('/green-zones/', input({ greenZones: [zone] }))).toBe(1);
   });
 
   it('одна услуга без перевода — нет только «Послуг»', () => {
