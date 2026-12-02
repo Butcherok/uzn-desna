@@ -168,11 +168,9 @@ const pageTitle =
       </div>
       {slides.length > 1 && (
         <div class="gallery__pager" hidden data-pager>
-          <div class="gallery__dots" role="group" aria-label={copy.dotsLabel}>
+          <div class="gallery__dots" aria-hidden="true">
             {slides.map((_, i) => (
-              <button type="button" class="gallery__dot" data-dot={i}>
-                <span class="vh">{copy.dot(i + 1)}</span>
-              </button>
+              <span class="gallery__dot" data-dot={i} />
             ))}
           </div>
           <span class="gallery__count" aria-live="polite" data-count>
@@ -220,7 +218,7 @@ const pageTitle =
     if (!track || !nav || !pager || !count || !prev || !next) continue;
     const slides = [...track.querySelectorAll<HTMLElement>('[data-slide]')];
     const frames = slides.map((s) => s.querySelector<HTMLElement>('[data-frame]'));
-    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    const dots = [...root.querySelectorAll<HTMLElement>('[data-dot]')];
     const center = (s: HTMLElement): number => s.offsetLeft + s.offsetWidth / 2;
     const current = (): number => {
       const mid = track.scrollLeft + track.clientWidth / 2;
@@ -253,13 +251,12 @@ const pageTitle =
       });
       const i = current();
       count.textContent = `${i + 1} / ${slides.length}`;
-      dots.forEach((d, j) => d.setAttribute('aria-current', String(j === i)));
+      dots.forEach((d, j) => d.toggleAttribute('data-current', j === i));
       prev.disabled = i === 0;
       next.disabled = i === slides.length - 1;
     };
     prev.addEventListener('click', () => go(current() - 1));
     next.addEventListener('click', () => go(current() + 1));
-    dots.forEach((d, j) => d.addEventListener('click', () => go(j)));
     // Касание соседнего фото подводит его к центру.
     slides.forEach((s, j) => s.addEventListener('click', () => j !== current() && go(j)));
     let frame = 0;

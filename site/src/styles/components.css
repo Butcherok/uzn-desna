@@ -616,6 +616,8 @@ button.pill__item { cursor: pointer; }
   .nav__list > li > a, .nav__list > li > span[aria-current] {
     border-bottom: var(--bw-mark) solid transparent;
     padding-bottom: var(--s-1);
+    /* Короткий пункт («News») не уже 44 px (ТЗ 11.1, п. 4; чек-лист 12.4, Д2) */
+    min-width: var(--tap);
   }
   /* В ряду метка идёт снизу, а не слева: вертикальная полоска у горизонтального
      пункта читается как разделитель колонок, а не как «вы здесь». Заливка в ряду
@@ -817,7 +819,7 @@ button.pill__item { cursor: pointer; }
   .to-top { border: var(--bw) solid CanvasText; }
   .to-top__fill { stroke: Highlight; }
   .gallery__dot::before { background: CanvasText; }
-  .gallery__dot[aria-current="true"]::before { background: Highlight; }
+  .gallery__dot[data-current]::before { background: Highlight; }
   .back-bar.is-stuck { border-bottom-color: CanvasText; }
 }
 
@@ -829,7 +831,7 @@ button.pill__item { cursor: pointer; }
 .crumbs li { display: flex; align-items: center; }
 .crumbs li + li::before { content: "›"; content: "›" / ""; margin-inline: var(--s-2); color: var(--c-deep); }
 /* Ссылки цепочки — самостоятельные цели, не слова в предложении: 44 px высоты */
-.crumbs a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.crumbs a { display: inline-flex; align-items: center; min-height: var(--tap); min-width: var(--tap); }
 .crumbs [aria-current="page"] { color: var(--c-deep); }
 
 /* ---------- «Заява про доступність» (ТЗ 4.14; решение 054) ---------- */
@@ -975,20 +977,17 @@ a.pager__link:hover { background: var(--c-pale); color: var(--c-ink); }
 .gallery__btn:disabled { opacity: 0; pointer-events: none; }
 .gallery__btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .gallery__dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 0; margin-top: var(--s-2); }
-/* Точка 10 px, тач-цель — кнопка целиком, 44 × 28 (ТЗ 11.1, п. 4: соседние
-   цели вплотную, по высоте не меньше 24 px) */
-.gallery__dot {
-  display: grid; place-items: center; width: 28px; height: var(--tap); padding: 0;
-  border: 0; background: none; cursor: pointer;
-}
+/* Точки — указатель положения, не кнопки (чек-лист 12.4, Д2): 12 целей 44×44
+   не помещаются в ряд на телефоне, а листают стрелки, касание и счётчик.
+   Ячейка 28 × 44 — прежняя геометрия ряда. */
+.gallery__dot { display: grid; place-items: center; width: 28px; height: var(--tap); }
 .gallery__dot::before {
   content: ""; width: 10px; height: 10px; border-radius: var(--r-pill);
   background: var(--c-olive); opacity: .5;
   transition: width var(--motion-switch) var(--motion-ease), opacity var(--motion-switch) var(--motion-ease);
 }
-.gallery__dot[aria-current="true"] { width: 44px; }
-.gallery__dot[aria-current="true"]::before { width: 32px; opacity: 1; background: var(--c-mid); }
-.gallery__dot:focus-visible { outline: var(--focus-w) solid var(--c-focus); outline-offset: -2px; border-radius: var(--r-sm); }
+.gallery__dot[data-current] { width: 44px; }
+.gallery__dot[data-current]::before { width: 32px; opacity: 1; background: var(--c-mid); }
 .gallery__count { display: block; text-align: center; font-size: var(--fs-caption); color: var(--c-deep); font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: no-preference) { .gallery__track { scroll-behavior: smooth; } }
 
