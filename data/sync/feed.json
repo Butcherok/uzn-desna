@@ -1,9 +1,24 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T23:13:39.986Z",
+  "generatedAt": "2026-12-02T14:06:11.761Z",
   "source": "sync",
   "state": "data",
   "items": [
+    {
+      "urlKey": "podol.kyivzelenbud.com/news/zahyst-zelenyh-nasadzhen-na-kontraktovij-ploshhi",
+      "url": "https://podol.kyivzelenbud.com/news/zahyst-zelenyh-nasadzhen-na-kontraktovij-ploshhi/",
+      "title": "Захист зелених насаджень на Контрактовій площі",
+      "sourceId": "podol",
+      "sourceName": "КП УЗН Подільського району",
+      "sourceDomain": "podol.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-02T13:22:52.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/3857130a089c.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-02T14:06:11.761Z"
+    },
     {
       "urlKey": "hmarochos.kiev.ua/2026/12/01/park-na-rejkah-i-gastronomiya-u-vagonah-yak-varshava-onovyt-istorychnu-vulyczyu-vilensku",
       "url": "https://hmarochos.kiev.ua/2026/12/01/park-na-rejkah-i-gastronomiya-u-vagonah-yak-varshava-onovyt-istorychnu-vulyczyu-vilensku/",
@@ -4070,7 +4085,7 @@
       "fetchedAt": "2026-11-20T08:48:40.822Z"
     }
   ],
-  "fetchedAt": "2026-12-01T23:13:39.986Z",
-  "lastSuccessAt": "2026-12-01T23:13:39.986Z",
+  "fetchedAt": "2026-12-02T14:06:11.761Z",
+  "lastSuccessAt": "2026-12-02T14:06:11.761Z",
   "sourceErrors": []
 }
