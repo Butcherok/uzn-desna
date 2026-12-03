@@ -16,8 +16,6 @@ export interface GreenZonesCopy {
   photo: string;
   prev: string;
   next: string;
-  dotsLabel: string;
-  dot: (n: number) => string;
   readMore: string;
   showLess: string;
 }
@@ -43,8 +41,6 @@ export const GREEN_ZONES_COPY: PageCopy<GreenZonesCopy> = {
     photo: 'Фото',
     prev: 'Попереднє фото',
     next: 'Наступне фото',
-    dotsLabel: 'Перейти до фото',
-    dot: (n) => `Фото ${n}`,
     readMore: 'Читати повністю',
     showLess: 'Згорнути',
   },
@@ -68,8 +64,6 @@ export const GREEN_ZONES_COPY: PageCopy<GreenZonesCopy> = {
     photo: 'Photo',
     prev: 'Previous photo',
     next: 'Next photo',
-    dotsLabel: 'Go to photo',
-    dot: (n) => `Photo ${n}`,
     readMore: 'Read more',
     showLess: 'Show less',
   },
