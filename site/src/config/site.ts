@@ -41,12 +41,13 @@ export const ENTERPRISE = {
 } as const;
 
 /**
- * Индексация поисковиками (ТЗ 3.3, 11.4). Пока `false`, на каждой странице
- * `noindex, nofollow`. Снятие закрытия — одна эта строка плюс `robots.txt` и
- * `sitemap.xml` (ТЗ 11.4, порядок снятия; решение 039). Страницы с
- * `indexable={false}` (404, «Новини») остаются вне индекса и после снятия.
+ * Индексация поисковиками (ТЗ 3.3, 11.4). Включена решением руководства
+ * 03.12.2026 (решение 068): `<meta name="robots">` выводится только у страниц с
+ * `indexable={false}` (404, «Новини», `/admin`) — `noindex, follow`. По этой же
+ * разметке после сборки пишутся `robots.txt` и `sitemap.xml`. `false` снова
+ * закрывает сайт целиком: `noindex, nofollow` везде, запрет обхода, без `sitemap.xml`.
  */
-export const INDEXING_ENABLED = false;
+export const INDEXING_ENABLED = true;
 
 /**
  * Адрес сервиса на Render (ТЗ 10.5: не секрет; решения 036, 040). Страница

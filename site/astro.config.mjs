@@ -1,4 +1,35 @@
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
+import { seoFiles } from './src/domain/seo-files.ts';
+
+/**
+ * `robots.txt` и `sitemap.xml` после сборки — из разметки собранных страниц
+ * (ТЗ 11.4, пп. 2–3; решение 068): в `sitemap.xml` попадает только то, что
+ * страница сама объявила индексируемым.
+ */
+function seoFilesIntegration() {
+  let sitemapUrl = '';
+  return {
+    name: 'uzn-seo-files',
+    hooks: {
+      'astro:config:done': ({ config }) => {
+        sitemapUrl = new URL(`${config.base.replace(/\/?$/, '/')}sitemap.xml`, config.site).href;
+      },
+      'astro:build:done': async ({ dir, logger }) => {
+        const root = fileURLToPath(dir);
+        const files = (await readdir(root, { recursive: true })).filter((f) => f.endsWith('.html'));
+        const pages = await Promise.all(files.map((f) => readFile(join(root, f), 'utf8')));
+        const out = seoFiles(pages, sitemapUrl);
+        await writeFile(join(root, 'robots.txt'), out.robots);
+        if (out.sitemap) await writeFile(join(root, 'sitemap.xml'), out.sitemap);
+        const count = out.sitemap ? (out.sitemap.match(/<loc>/g) ?? []).length : 0;
+        logger.info(out.sitemap ? `sitemap.xml: ${count} адресов` : 'сайт закрыт: sitemap.xml нет');
+      },
+    },
+  };
+}
 
 /**
  * Базовый путь и адрес сайта берутся из переменных окружения (ТЗ 3.2, п. 1):
@@ -19,7 +50,7 @@ export default defineConfig({
   // предпросмотр карточек в админке (ТЗ 9.3). В версии 1 островов нет, а
   // включённая интеграция кладёт в сборку клиентский рантайм React (220 КБ),
   // который ни одна страница не запрашивает. Зависимости уже установлены.
-  integrations: [],
+  integrations: [seoFilesIntegration()],
   i18n: {
     defaultLocale: 'uk',
     locales: ['uk', 'en'],
