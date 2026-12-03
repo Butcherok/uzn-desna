@@ -1,9 +1,20 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T23:13:39.986Z",
+  "generatedAt": "2026-12-03T04:22:33.382Z",
   "source": "sync",
   "state": "data",
   "items": [
+    {
+      "tenderID": "UA-2026-12-02-005240-a",
+      "title": "Послуги з ремонту, технічного обслуговування транспортних засобів і супутнього обладнання та супутні послуги",
+      "status": "complete",
+      "amount": 158550,
+      "currency": "UAH",
+      "vatIncluded": true,
+      "datePublished": "2026-12-02",
+      "tenderEndDate": null,
+      "url": "https://prozorro.gov.ua/tender/UA-2026-12-02-005240-a"
+    },
     {
       "tenderID": "UA-2026-12-01-002650-a",
       "title": "Диск щіточний поліпропіленовий",
@@ -29,7 +40,7 @@
     {
       "tenderID": "UA-2026-11-27-010735-a",
       "title": "Сіль технічна",
-      "status": "active.tendering",
+      "status": "unsuccessful",
       "amount": 163400,
       "currency": "UAH",
       "vatIncluded": false,
@@ -212,20 +223,9 @@
       "datePublished": "2026-11-17",
       "tenderEndDate": null,
       "url": "https://prozorro.gov.ua/tender/UA-2026-11-17-009630-a"
-    },
-    {
-      "tenderID": "UA-2026-11-17-001186-a",
-      "title": "Корд тримерний",
-      "status": "complete",
-      "amount": 51705,
-      "currency": "UAH",
-      "vatIncluded": false,
-      "datePublished": "2026-11-17",
-      "tenderEndDate": null,
-      "url": "https://prozorro.gov.ua/tender/UA-2026-11-17-001186-a"
     }
   ],
-  "fetchedAt": "2026-12-01T23:13:39.986Z",
-  "lastSuccessAt": "2026-12-01T23:13:39.986Z",
+  "fetchedAt": "2026-12-03T04:22:33.382Z",
+  "lastSuccessAt": "2026-12-03T04:22:33.382Z",
   "sourceErrors": []
 }
