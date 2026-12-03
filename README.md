@@ -53,7 +53,7 @@ npm run dev
 | Действующая страница предприятия | `https://desna.kyivzelenbud.com/`                             |
 | Facebook                         | `https://www.facebook.com/kpuzndesn`                          |
 
-До решения руководства сайт закрыт от поисковиков: `noindex, nofollow` на каждой странице.
+Сайт открыт для поисковиков с 03.12.2026 по решению руководства (решение 068): `sitemap.xml` и `robots.txt` собираются вместе с сайтом; 404, «Новини» и `/admin` — `noindex, follow`.
 
 ## Секреты
 
