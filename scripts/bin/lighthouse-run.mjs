@@ -53,6 +53,12 @@ const PAGES = [
 /** Пороги приёмки ТЗ 11.2: LCP, TBT, TTFB — мс; оценки — не ниже. */
 const LIMITS = { lcp: 2500, cls: 0.1, tbt: 300, ttfb: 1200, score: 90 };
 
+/**
+ * Страницы вне индекса нарочно (ТЗ 11.4, п. 1): Lighthouse снижает им SEO за
+ * `noindex`, поэтому порог SEO к ним не применяется (решение 068).
+ */
+const NOINDEX = new Set(['/news/']);
+
 const [base, out, runsArg] = process.argv.slice(2);
 if (!base || !out) {
   console.error('Нужно: <базовый адрес> <каталог> [прогонов]');
@@ -80,7 +86,7 @@ async function once(url) {
       url,
       '--output=json',
       '--quiet',
-      '--only-categories=performance,accessibility,best-practices',
+      '--only-categories=performance,accessibility,best-practices,seo',
       '--chrome-flags=--headless=new --no-sandbox',
     ],
     { maxBuffer: 64 * 1024 * 1024, env: { ...process.env, CHROME_PATH: chrome } },
@@ -93,6 +99,7 @@ async function once(url) {
     perf: score('performance'),
     a11y: score('accessibility'),
     bp: score('best-practices'),
+    seo: score('seo'),
     lcp: a['largest-contentful-paint']?.numericValue,
     cls: a['cumulative-layout-shift']?.numericValue,
     tbt: a['total-blocking-time']?.numericValue,
@@ -116,6 +123,7 @@ for (const [path, name] of pages) {
     perf: m('perf'),
     a11y: m('a11y'),
     bp: m('bp'),
+    seo: m('seo'),
     lcp: m('lcp'),
     cls: m('cls'),
     tbt: m('tbt'),
@@ -131,17 +139,18 @@ const failed = (r) =>
     r.tbt > LIMITS.tbt && 'TBT',
     r.ttfb > LIMITS.ttfb && 'TTFB',
     Math.min(r.perf, r.a11y, r.bp) < LIMITS.score && 'оценка',
+    !NOINDEX.has(r.path) && r.seo < LIMITS.score && 'SEO',
   ].filter(Boolean);
 
 const at = new Date().toISOString();
 const sec = (ms) => `${(ms / 1000).toFixed(2).replace('.', ',')} с`;
 const num = (x, d) => x.toFixed(d).replace('.', ',');
 const table = [
-  '| Страница | Perf | A11y | BP | LCP | CLS | TBT | TTFB | Порог ТЗ 11.2 |',
-  '| --- | --- | --- | --- | --- | --- | --- | --- | --- |',
+  '| Страница | Perf | A11y | BP | SEO | LCP | CLS | TBT | TTFB | Порог ТЗ 11.2 |',
+  '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
   ...rows.map((r) => {
     const f = failed(r);
-    return `| ${r.name} | ${r.perf} | ${r.a11y} | ${r.bp} | ${sec(r.lcp)} | ${num(r.cls, 3)} | ${Math.round(r.tbt)} мс | ${Math.round(r.ttfb)} мс | ${f.length ? `**не пройдено: ${f.join(', ')}**` : 'пройдено'} |`;
+    return `| ${r.name} | ${r.perf} | ${r.a11y} | ${r.bp} | ${NOINDEX.has(r.path) ? `${r.seo}¹` : r.seo} | ${sec(r.lcp)} | ${num(r.cls, 3)} | ${Math.round(r.tbt)} мс | ${Math.round(r.ttfb)} мс | ${f.length ? `**не пройдено: ${f.join(', ')}**` : 'пройдено'} |`;
   }),
 ].join('\n');
 
@@ -153,7 +162,7 @@ const md = [
   '',
   table,
   '',
-  `Пороги ТЗ 11.2: LCP ${sec(LIMITS.lcp)}, CLS ${num(LIMITS.cls, 2)}, TBT ${LIMITS.tbt} мс, TTFB ${sec(LIMITS.ttfb)}, оценки не ниже ${LIMITS.score}. История — \`history.csv\`.`,
+  `Пороги ТЗ 11.2: LCP ${sec(LIMITS.lcp)}, CLS ${num(LIMITS.cls, 2)}, TBT ${LIMITS.tbt} мс, TTFB ${sec(LIMITS.ttfb)}, оценки не ниже ${LIMITS.score}. ¹ Страница вне индекса нарочно (\`noindex\`, решение 068): SEO не оценивается. История — \`history.csv\`.`,
   '',
 ].join('\n');
 
@@ -164,12 +173,18 @@ const exists = await access(csv).then(
   () => true,
   () => false,
 );
-if (!exists) await writeFile(csv, 'at,commit,path,perf,a11y,bp,lcp_ms,cls,tbt_ms,ttfb_ms\n');
-const before = exists ? await readFile(csv, 'utf8') : '';
+const HEADER = 'at,commit,path,perf,a11y,bp,lcp_ms,cls,tbt_ms,ttfb_ms,seo';
+if (!exists) await writeFile(csv, `${HEADER}\n`);
+let before = exists ? await readFile(csv, 'utf8') : '';
+// Колонка `seo` добавлена в конец (решение 068): у старых строк она пустая.
+if (before && !before.startsWith(`${HEADER}\n`)) {
+  before = before.replace(/^[^\n]*/, HEADER);
+  await writeFile(csv, before);
+}
 const lines = rows
   .map(
     (r) =>
-      `${at},${commit},${r.path},${r.perf},${r.a11y},${r.bp},${Math.round(r.lcp)},${r.cls.toFixed(4)},${Math.round(r.tbt)},${Math.round(r.ttfb)}`,
+      `${at},${commit},${r.path},${r.perf},${r.a11y},${r.bp},${Math.round(r.lcp)},${r.cls.toFixed(4)},${Math.round(r.tbt)},${Math.round(r.ttfb)},${r.seo}`,
   )
   .join('\n');
 await appendFile(csv, (before && !before.endsWith('\n') ? '\n' : '') + lines + '\n');
