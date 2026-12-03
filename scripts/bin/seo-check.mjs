@@ -15,18 +15,27 @@
  *    каждой странице `noindex, nofollow` (ТЗ 3.3). После снятия закрытия
  *    `noindex` остаётся у 404 и у всех страниц «Новин».
  * 6. `application/ld+json` разбирается как JSON; на главной он есть.
+ * 7. `robots.txt` и `sitemap.xml` (ТЗ 11.4, пп. 2–3; решение 068). Сайт закрыт —
+ *    `Disallow: /`, `sitemap.xml` нет. Открыт — обход разрешён, строка `Sitemap:`
+ *    с абсолютным адресом, в `sitemap.xml` ровно канонические адреса страниц в
+ *    индексе, без `priority` и `changefreq`.
  */
-import { readdir, readFile } from 'node:fs/promises';
+import { access, readdir, readFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 
 const DIST = 'site/dist';
 const CONFIG = 'site/src/config/site.ts';
 const TITLE_MAX = 60;
 const DESCRIPTION_MAX = 160;
-/** Страницы вне индекса и после снятия закрытия (решения 039, 040) */
-const NOT_INDEXABLE = new Set(['404.html', 'news/index.html', 'admin/index.html']);
-/** Страницы «Новин» после первой (решение 055): `news/<n>/index.html` */
-const NEWS_PAGE = /^news\/\d+\/index\.html$/;
+/** Страницы вне индекса и после снятия закрытия (решения 039, 040, 068) */
+const NOT_INDEXABLE = new Set([
+  '404.html',
+  'news/index.html',
+  'en/news/index.html',
+  'admin/index.html',
+]);
+/** Страницы «Новин» после первой (решение 055), обе языковые версии */
+const NEWS_PAGE = /^(en\/)?news\/\d+\/index\.html$/;
 
 async function htmlFiles(dir) {
   const out = [];
@@ -88,6 +97,8 @@ const indexing = flag[1] === 'true';
 const errors = [];
 const seenTitles = new Map();
 const seenDescriptions = new Map();
+/** Канонические адреса страниц в индексе — сверяются с `sitemap.xml` */
+const indexed = new Set();
 const files = (await htmlFiles(DIST)).sort();
 if (files.length === 0) {
   console.error(`seo:check: в ${DIST} нет страниц — сначала npm run build`);
@@ -143,6 +154,8 @@ for (const file of files) {
     if (!robots?.includes('noindex')) fail('страница вне индекса без noindex');
   } else if (robots?.includes('noindex')) {
     fail('индексация включена, а у страницы noindex');
+  } else if (m.canonicals[0]) {
+    indexed.add(m.canonicals[0]);
   }
 
   for (const block of m.jsonLd) {
@@ -155,11 +168,40 @@ for (const file of files) {
   if (page === 'index.html' && m.jsonLd.length === 0) fail('на главной нет разметки организации');
 }
 
+const robotsTxt = await readFile(join(DIST, 'robots.txt'), 'utf8').catch(() => null);
+const sitemapPath = join(DIST, 'sitemap.xml');
+const hasSitemap = await access(sitemapPath).then(
+  () => true,
+  () => false,
+);
+if (robotsTxt === null) errors.push('robots.txt: нет в сборке');
+else if (!indexing) {
+  if (!/^Disallow: \/$/m.test(robotsTxt)) errors.push('robots.txt: сайт закрыт, а Disallow: / нет');
+  if (hasSitemap) errors.push('sitemap.xml: сайт закрыт, а файл есть');
+} else {
+  if (/^Disallow: \/$/m.test(robotsTxt))
+    errors.push('robots.txt: индексация включена, а обход запрещён');
+  if (!/^Sitemap: https:\/\/\S+\/sitemap\.xml$/m.test(robotsTxt)) {
+    errors.push('robots.txt: нет строки Sitemap: с абсолютным адресом');
+  }
+  if (!hasSitemap) errors.push('sitemap.xml: индексация включена, а файла нет');
+  else {
+    const xml = await readFile(sitemapPath, 'utf8');
+    if (/<priority>|<changefreq>/.test(xml))
+      errors.push('sitemap.xml: priority и changefreq не выводятся');
+    const locs = [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((x) => x[1].replace(/&amp;/g, '&'));
+    const listed = new Set(locs);
+    if (listed.size !== locs.length) errors.push('sitemap.xml: адрес повторяется');
+    for (const loc of indexed) if (!listed.has(loc)) errors.push(`sitemap.xml: нет ${loc}`);
+    for (const loc of listed) if (!indexed.has(loc)) errors.push(`sitemap.xml: лишний ${loc}`);
+  }
+}
+
 if (errors.length > 0) {
   console.error(`seo:check: ${errors.length} нарушений`);
   for (const e of errors) console.error(`  ${e}`);
   process.exit(1);
 }
 console.log(
-  `seo:check: ${files.length} страниц, нарушений нет (индексация ${indexing ? 'включена' : 'закрыта'})`,
+  `seo:check: ${files.length} страниц, нарушений нет (индексация ${indexing ? `включена, в sitemap.xml ${indexed.size}` : 'закрыта'})`,
 );
