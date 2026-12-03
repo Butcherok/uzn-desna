@@ -26,7 +26,7 @@ export const CONTACTS_COPY: PageCopy<ContactsCopy> = {
   },
   en: {
     description:
-      'Address, phone numbers and opening hours of Desnianskyi Green Spaces: front office, accounts department, human resources, duty officer. How to get here and our Facebook page.',
+      'Address, phone numbers and opening hours of Desnianskyi Green Spaces: front office, accounts, HR, duty officer. How to get here and our Facebook page.',
     emailTitle: 'Email',
     emailNote: '— for enquiries and information requests.',
     routeTitle: 'How to get here',
