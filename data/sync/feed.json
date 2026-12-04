@@ -1,9 +1,39 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T14:06:11.761Z",
+  "generatedAt": "2026-12-04T11:06:40.213Z",
   "source": "sync",
   "state": "data",
   "items": [
+    {
+      "urlKey": "podol.kyivzelenbud.com/news/protyozheledna-obrobka-pishohidnyh-marshrutiv-u-parkah-i-skverah-podolu",
+      "url": "https://podol.kyivzelenbud.com/news/protyozheledna-obrobka-pishohidnyh-marshrutiv-u-parkah-i-skverah-podolu/",
+      "title": "Протиожеледна обробка пішохідних маршрутів у парках і скверах Подолу",
+      "sourceId": "podol",
+      "sourceName": "КП УЗН Подільського району",
+      "sourceDomain": "podol.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-04T08:21:29.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/c2134d27ee0e.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-04T11:06:40.213Z"
+    },
+    {
+      "urlKey": "desna.kyivzelenbud.com/news/foto/obrobka-parkiv-ta-skveriv-vid-ozheledytsi",
+      "url": "https://desna.kyivzelenbud.com/news/foto/obrobka-parkiv-ta-skveriv-vid-ozheledytsi/",
+      "title": "❄️ **Обробка парків та скверів від ожеледиці ❄️",
+      "sourceId": "desna",
+      "sourceName": "КП УЗН Деснянського району",
+      "sourceDomain": "desna.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-04T07:38:27.000Z",
+      "excerpt": "Через складні погодні умови на вулицях і пішохідних доріжках утворилася ожеледиця, тому закликаємо всіх бути особливо обережними під час пересування! А працівники КП УЗН Деснянського району вже з…",
+      "category": null,
+      "imagePath": "media/feed/283ed334c69c.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-04T11:06:40.213Z"
+    },
     {
       "urlKey": "podol.kyivzelenbud.com/news/zahyst-zelenyh-nasadzhen-na-kontraktovij-ploshhi",
       "url": "https://podol.kyivzelenbud.com/news/zahyst-zelenyh-nasadzhen-na-kontraktovij-ploshhi/",
@@ -4085,7 +4115,7 @@
       "fetchedAt": "2026-11-20T08:48:40.822Z"
     }
   ],
-  "fetchedAt": "2026-12-02T14:06:11.761Z",
-  "lastSuccessAt": "2026-12-02T14:06:11.761Z",
+  "fetchedAt": "2026-12-04T11:06:40.213Z",
+  "lastSuccessAt": "2026-12-04T11:06:40.213Z",
   "sourceErrors": []
 }
