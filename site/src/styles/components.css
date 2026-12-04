@@ -109,12 +109,12 @@ main > :last-child { margin-bottom: 0; }
 .stack > * + * { margin-top: var(--s-4); }
 
 .grid { display: grid; gap: var(--gap); grid-template-columns: 1fr; }
-@media (min-width: 600px) {
+@media (min-width: 37.5em) {
   .grid--2 { grid-template-columns: repeat(2, 1fr); }
   .grid--3 { grid-template-columns: repeat(2, 1fr); }
   .grid--4 { grid-template-columns: repeat(2, 1fr); }
 }
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .grid--3 { grid-template-columns: repeat(3, 1fr); }
   .grid--4 { grid-template-columns: repeat(4, 1fr); }
 }
@@ -166,7 +166,7 @@ main > :last-child { margin-bottom: 0; }
 
 .btn[aria-disabled="true"] { opacity: .55; pointer-events: none; }
 
-@media (min-width: 600px) {
+@media (min-width: 37.5em) {
   .btn { width: auto; justify-content: center; }
   .btn--block { width: 100%; justify-content: space-between; }
 }
@@ -192,9 +192,13 @@ main > :last-child { margin-bottom: 0; }
 /* С 600 px кнопка-телефон шириной по содержимому, а не во всю колонку
    (решение 050): на широкой колонке рамка в 600+ px читалась как поле ввода.
    Нижняя граница — чтобы кнопки в столбик не были разной ширины. */
-@media (min-width: 600px) {
+@media (min-width: 37.5em) {
   .tel { width: fit-content; min-width: min(18rem, 100%); max-width: 100%; }
 }
+/* Адрес-ссылка в абзаце переносится внутри слова, если не помещается
+   (WCAG 1.4.12 на 320 px, решение 074). `break-word`, а не `anywhere`:
+   ширина по содержимому у соседних блоков не меняется. */
+main p a { overflow-wrap: break-word; }
 /* Телефон внутри строки текста: номер не разрывается переносом */
 .tel-text { white-space: nowrap; font-variant-numeric: tabular-nums; }
 
@@ -323,7 +327,7 @@ main > :last-child { margin-bottom: 0; }
 .about-split { display: grid; gap: var(--stack); }
 .about-split > * { min-width: 0; }
 .about-split p { max-width: 60ch; }
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .about-split {
     grid-template-columns: minmax(0, 1fr) 18rem;
     column-gap: var(--stack);
@@ -338,6 +342,10 @@ main > :last-child { margin-bottom: 0; }
 /* Таблица «Що доглядаємо»: числа вправо, табличные цифры — разряды стоят
    столбиком. Шириной — по мере строки текста. До 600 px — кегль подписи:
    три колонки помещаются от 320 px с видимой полосой прокрутки (замер). */
+/* Таблица площадей прокручивается внутри себя, когда не помещается
+   (интервалы 1.4.12, крупный текст; решение 074, ТЗ 11.1, п. 6). Область
+   с именем и `tabindex="0"`: прокрутка доступна с клавиатуры. */
+.figures-scroll { max-width: var(--measure); overflow-x: auto; }
 .figures { width: 100%; max-width: var(--measure); border-collapse: collapse; font-size: var(--fs-caption); font-variant-numeric: tabular-nums; }
 .figures th, .figures td { padding: var(--s-2) 0 var(--s-2) var(--s-2); border-bottom: var(--bw) solid var(--c-line); text-align: left; vertical-align: top; }
 .figures th:first-child { padding-left: 0; }
@@ -345,7 +353,7 @@ main > :last-child { margin-bottom: 0; }
 .figures thead th { font-size: var(--fs-caption); font-weight: 600; color: var(--c-deep); vertical-align: bottom; }
 .figures .figures__n { text-align: right; }
 .figures td.figures__n { white-space: nowrap; }
-@media (min-width: 600px) { .figures { font-size: inherit; } }
+@media (min-width: 37.5em) { .figures { font-size: inherit; } }
 .figures tfoot th, .figures tfoot td { font-weight: 700; border-bottom: 0; border-top: var(--bw) solid var(--c-ink); }
 
 /* Текст только для чтения с экрана (метка «немає даних» у прочерка). */
@@ -378,7 +386,7 @@ main > :last-child { margin-bottom: 0; }
    только токенами. `.brand__cut` — прорезь ствола в кроне: заливка цвета
    круга. `.brand__crown` — четыре фигуры: три доли и прямоугольник между
    ними. Полоска земли идёт во всю ширину и обрезается по кругу */
-.brand__mark { flex: none; }
+.brand__mark { flex: none; width: 2rem; height: 2rem; }
 .brand__disc { fill: var(--c-deep); }
 .brand__crown { fill: var(--c-mint); }
 .brand__trunk { fill: var(--c-mint); }
@@ -398,13 +406,13 @@ main > :last-child { margin-bottom: 0; }
    `isolation`, поэтому отрицательный `z-index` не уходит под страницу. */
 .pill { position: relative; isolation: isolate; display: inline-flex; flex: none; }
 .pill::before {
-  content: ""; position: absolute; inset: 6px 8px; z-index: -1;
+  content: ""; position: absolute; inset: .375rem .5rem; z-index: -1;
   border: var(--bw) solid var(--c-border); border-radius: var(--r-pill);
   background: var(--c-surface);
 }
 .pill__thumb {
-  position: absolute; top: 9px; left: 11px; z-index: -1;
-  width: 33px; height: 26px; border-radius: var(--r-pill);
+  position: absolute; top: .5625rem; left: .6875rem; z-index: -1;
+  width: 2.0625rem; height: 1.625rem; border-radius: var(--r-pill);
   background: var(--c-deep); box-shadow: var(--shadow-thumb);
 }
 .pill__item {
@@ -418,19 +426,19 @@ main > :last-child { margin-bottom: 0; }
 /* Видимый сегмент — внутренняя часть коробки: у первой ячейки поле слева,
    у второй справа. Заливка наведения и контур фокуса рисуются по сегменту,
    а не по всей зоне нажатия. */
-.pill__item--a { padding: 9px 0 9px 11px; }
-.pill__item--b { padding: 9px 11px 9px 0; }
+.pill__item--a { padding: .5625rem 0 .5625rem .6875rem; }
+.pill__item--b { padding: .5625rem .6875rem .5625rem 0; }
 .pill__item::after {
   content: ""; position: absolute; z-index: -1; border-radius: var(--r-pill);
   transition: background-color var(--motion-fast) var(--motion-ease);
 }
-.pill__item--a::after { inset: 9px 0 9px 11px; }
-.pill__item--b::after { inset: 9px 11px 9px 0; }
+.pill__item--a::after { inset: .5625rem 0 .5625rem .6875rem; }
+.pill__item--b::after { inset: .5625rem .6875rem .5625rem 0; }
 a.pill__item:hover::after, button.pill__item:hover::after { background: var(--c-pale); }
 .pill__item:focus-visible { outline: none; }
 .pill__item:focus-visible::after { outline: var(--focus-w) solid var(--c-focus); outline-offset: var(--focus-offset); }
 button.pill__item { cursor: pointer; }
-.pill__item svg { flex: none; }
+.pill__item svg { flex: none; width: 1rem; height: 1rem; }
 
 /* Переключатель языка `UA / EN`, вид «таблетка» — от 1024 px справа после
    пунктов меню (решения 056–058). Ссылки, без JavaScript: текущий язык —
@@ -441,7 +449,7 @@ button.pill__item { cursor: pointer; }
 .lang-switch__list { display: flex; list-style: none; margin: 0; padding: 0; }
 .lang-switch__list li { display: flex; }
 .lang-switch__thumb { view-transition-name: lang-thumb; }
-.lang-switch[data-current="en"] .lang-switch__thumb { left: 44px; }
+.lang-switch[data-current="en"] .lang-switch__thumb { left: 2.75rem; }
 /* Надписи — свои слои перехода: иначе подложка проехала бы поверх них */
 .lang-switch__item--uk { view-transition-name: lang-uk; }
 .lang-switch__item--en { view-transition-name: lang-en; }
@@ -459,7 +467,7 @@ button.pill__item { cursor: pointer; }
   color: var(--c-mid); text-decoration: none;
 }
 .lang-coin__link::before {
-  content: ""; position: absolute; inset: 6px; z-index: -1; border-radius: 50%;
+  content: ""; position: absolute; inset: .375rem; z-index: -1; border-radius: 50%;
   border: var(--bw) solid var(--c-border); background: var(--c-surface); box-shadow: var(--shadow-thumb);
   transition: background-color var(--motion-fast) var(--motion-ease);
 }
@@ -475,7 +483,7 @@ button.pill__item { cursor: pointer; }
    `aria-pressed`: тема ставится до отрисовки, `aria-pressed` — позже.
    Без JavaScript кнопок нет: атрибут `data-js` на `<html>` ставит скрипт. */
 .theme-switch { display: none; }
-.theme-switch__thumb { translate: calc(var(--theme-at) * 33px) 0; }
+.theme-switch__thumb { translate: calc(var(--theme-at) * 2.0625rem) 0; }
 .theme-switch__item--light { color: color-mix(in srgb, var(--c-bg) calc((1 - var(--theme-at)) * 100%), var(--c-mid)); }
 .theme-switch__item--dark { color: color-mix(in srgb, var(--c-bg) calc(var(--theme-at) * 100%), var(--c-mid)); }
 .theme-row { display: none; }
@@ -504,11 +512,26 @@ button.pill__item { cursor: pointer; }
    «монетка» 44, меню 44, поля 2 × 16: полное название со знаком входит
    от 326 px; уже — без знака (полное название — в имени ссылки-логотипа).
    Замер 27.11.2026, решение 058. */
-@media (max-width: 1023.98px) {
+@media (max-width: 63.9988em) {
   .site-header__bar:has(.lang-coin) { gap: var(--tap-gap); }
 }
-@media (max-width: 325.98px) {
+@media (max-width: 20.3738em) {
   .site-header__bar:has(.lang-coin) .brand__mark { display: none; }
+}
+
+/* Узкий режим крупного текста (решение 074, ТЗ 11.1, п. 8): в ширину
+   помещается меньше 18 размеров шрифта — от ~150 % текста на телефоне
+   320 px. При стандартном шрифте не включается: 18em = 288 px, уже любой
+   поддерживаемой ширины. Название в шапке прячется (полное — в имени
+   ссылки-логотипа), остаётся знак; длинные слова (и в меню) переносятся по слогам,
+   номер телефона — между группами цифр. */
+@media (max-width: 17.99em) {
+  .site-header__bar:has(.lang-coin) .brand__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .site-header__bar:has(.lang-coin) .brand__mark { display: block; }
+  main, .site-footer, .nav__list { overflow-wrap: anywhere; hyphens: auto; }
+  .tel__num, .tel-text { white-space: normal; }
+  .site-footer__grid > *, .card, .grid > * { min-width: 0; }
+  :root[data-js] .theme-row { flex-wrap: wrap; }
 }
 
 /* Переход между страницами без JavaScript (решение 057; MDN, BCD 8.1.11:
@@ -549,6 +572,7 @@ button.pill__item { cursor: pointer; }
   color: var(--c-ink); cursor: pointer;
 }
 .nav__toggle:hover { background: var(--c-pale); }
+.nav__toggle svg { width: 1.5rem; height: 1.5rem; }
 .nav__list { list-style: none; margin: 0; padding: var(--s-2) 0 var(--s-4); }
 .nav__list[popover] {
   position: fixed; inset: auto 0 auto 0; top: var(--h-header);
@@ -584,7 +608,7 @@ button.pill__item { cursor: pointer; }
 /* От 1024 px меню — обычный ряд. Браузер держит закрытый popover скрытым
    (`display: none` в своей таблице стилей), поэтому стиль автора задаёт
    показ и снимает позиционирование верхнего слоя. */
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .nav__toggle { display: none; }
   /* Решение 058: справа после пунктов меню — «таблетки» языка и темы;
      «монетка» и строка темы в меню — только до 1024 px. */
@@ -601,17 +625,17 @@ button.pill__item { cursor: pointer; }
      полосе 72 px. Шрифт `--fs-micro`, значки 12 px: пропорции к высоте 20 px. */
   @media (pointer: fine) {
     .header-toggles { flex-direction: column; gap: 0; }
-    .header-toggles .pill::before { inset: 2px 0; border-radius: var(--r-xs); }
-    .header-toggles .pill__thumb { top: 4px; left: 2px; width: 30px; height: 16px; border-radius: var(--r-2xs); }
-    .header-toggles .pill__item { width: 32px; height: 24px; font-size: var(--fs-micro); }
-    .header-toggles .pill__item--a { padding: 4px 0 4px 2px; }
-    .header-toggles .pill__item--b { padding: 4px 2px 4px 0; }
+    .header-toggles .pill::before { inset: .125rem 0; border-radius: var(--r-xs); }
+    .header-toggles .pill__thumb { top: .25rem; left: .125rem; width: 1.875rem; height: 1rem; border-radius: var(--r-2xs); }
+    .header-toggles .pill__item { width: 2rem; height: 1.5rem; font-size: var(--fs-micro); }
+    .header-toggles .pill__item--a { padding: .25rem 0 .25rem .125rem; }
+    .header-toggles .pill__item--b { padding: .25rem .125rem .25rem 0; }
     .header-toggles .pill__item::after { border-radius: var(--r-2xs); }
-    .header-toggles .pill__item--a::after { inset: 4px 0 4px 2px; }
-    .header-toggles .pill__item--b::after { inset: 4px 2px 4px 0; }
-    .header-toggles .pill__item svg { width: 12px; height: 12px; }
-    .header-toggles .lang-switch[data-current="en"] .lang-switch__thumb { left: 32px; }
-    .header-toggles .theme-switch__thumb { translate: calc(var(--theme-at) * 30px) 0; }
+    .header-toggles .pill__item--a::after { inset: .25rem 0 .25rem .125rem; }
+    .header-toggles .pill__item--b::after { inset: .25rem .125rem .25rem 0; }
+    .header-toggles .pill__item svg { width: .75rem; height: .75rem; }
+    .header-toggles .lang-switch[data-current="en"] .lang-switch__thumb { left: 2rem; }
+    .header-toggles .theme-switch__thumb { translate: calc(var(--theme-at) * 1.875rem) 0; }
   }
   .nav__list[popover] {
     display: flex; gap: var(--s-5);
@@ -672,12 +696,12 @@ button.pill__item { cursor: pointer; }
 .site-footer__bar p { margin: 0; max-width: none; }
 /* Ссылка полосы — отдельная цель, не слово в предложении: 44 px высоты */
 .site-footer__bar a { display: inline-flex; align-items: center; min-height: var(--tap); }
-@media (min-width: 600px) {
+@media (min-width: 37.5em) {
   .site-footer__bar { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-2) var(--s-6); }
 }
 .ext::after { content: "↗"; margin-left: 0.25em; font-size: 0.9em; }
-@media (min-width: 600px) { .site-footer__grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1024px) { .site-footer__grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 37.5em) { .site-footer__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 64em) { .site-footer__grid { grid-template-columns: repeat(3, 1fr); } }
 
 /* ---------- Первый экран главной (ТЗ 4.1, дизайн-система 7а) ---------- */
 /* Правка 26.11.2026 (решение 051): название и девиз — над рисунком, на фоне
@@ -718,9 +742,9 @@ button.pill__item { cursor: pointer; }
      (ТЗ 4.1, «При отсутствии данных») */
   background: var(--c-mint);
 }
-@media (min-width: 600px) { .hero__pic { aspect-ratio: 3 / 2; } }
+@media (min-width: 37.5em) { .hero__pic { aspect-ratio: 3 / 2; } }
 /* 16:9 — кадр исходника целиком: виден передний план парка (было 21:9). */
-@media (min-width: 1024px) { .hero__pic { aspect-ratio: 16 / 9; } }
+@media (min-width: 64em) { .hero__pic { aspect-ratio: 16 / 9; } }
 
 /* Предметы привязаны к рисунку, а не к окну: стоят на его нижней кромке и
    выглядывают из-за боковых краёв на --prop-show, остальное спрятано за
@@ -744,15 +768,15 @@ button.pill__item { cursor: pointer; }
 
 /* Пороги — те же, что у `<source media>` в index.astro. Поле страницы при
    полосе прокрутки 17 px: 1280 — 63 px, 1440 — 143, 1700 — 273. */
-@media (min-width: 1280px) {
+@media (min-width: 80em) {
   .hero__media { --prop-w: 100px; --prop-show: 56px; }
   .hero__aside--bin, .hero__aside--planter { display: block; }
 }
-@media (min-width: 1440px) {
+@media (min-width: 90em) {
   .hero__media { --prop-w: 140px; --prop-show: 84px; }
 }
 /* 165 px — половина исходных 330 px, честная плотность 2. */
-@media (min-width: 1700px) {
+@media (min-width: 106.25em) {
   .hero__media { --prop-w: 165px; --prop-show: 100px; }
   .hero__aside--plants { display: block; }
 }
@@ -777,7 +801,7 @@ button.pill__item { cursor: pointer; }
 .specs { width: 100%; border-collapse: collapse; }
 .specs th, .specs td { text-align: left; padding: var(--s-2) 0; border-bottom: var(--bw) solid var(--c-line); }
 .specs th { font-weight: 600; width: 40%; }
-@media (max-width: 599px) {
+@media (max-width: 37.4988em) {
   .specs, .specs tbody, .specs tr, .specs th, .specs td { display: block; width: auto; }
   .specs tr { padding: var(--s-2) 0; border-bottom: var(--bw) solid var(--c-line); }
   .specs th { border: 0; padding-bottom: 0; font-size: var(--fs-caption); color: var(--c-deep); }
@@ -888,7 +912,7 @@ a.pager__link:hover { background: var(--c-pale); color: var(--c-ink); }
 .pager__link--off { color: var(--c-deep); border-style: dashed; }
 .pager__gap { min-width: var(--s-4); text-align: center; color: var(--c-deep); }
 /* На узком экране «Новіші» и «Старіші» — строкой над номерами. */
-@media (max-width: 599px) {
+@media (max-width: 37.4988em) {
   /* Номера с пропусками — в одну строку и на 320 px: 5 номеров по 44 px. */
   .pager__list { column-gap: var(--s-1); }
   .pager__gap { min-width: 0; width: var(--s-3); }
@@ -955,7 +979,7 @@ a.pager__link:hover { background: var(--c-pale); color: var(--c-ink); }
   background: none; border-radius: 0; scrollbar-width: none;
   padding-block: var(--s-2) var(--s-5); padding-inline: 8%; scroll-padding-inline: 8%;
 }
-@media (min-width: 600px) {
+@media (min-width: 37.5em) {
   .gallery:not(.gallery--single) .gallery__track { padding-inline: 13%; scroll-padding-inline: 13%; }
 }
 .gallery:not(.gallery--single) .gallery__track::-webkit-scrollbar { display: none; }
@@ -1030,7 +1054,7 @@ a.pager__link:hover { background: var(--c-pale); color: var(--c-ink); }
 }
 .back-bar.is-stuck .back-bar__title { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
 /* На телефоне в полосе места на одно: стрелка и название */
-@media (max-width: 599px) {
+@media (max-width: 37.4988em) {
   .back-bar.is-stuck .back-bar__link span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
