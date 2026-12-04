@@ -12,6 +12,7 @@ import {
   hashPassword,
   verifyPassword,
 } from '../domain/password.js';
+import { LoginGuard, retryMessage } from '../domain/login-guard.js';
 import { hashSessionToken, openSession, resolveSession } from '../domain/sessions.js';
 import {
   clearSessionCookie,
@@ -22,7 +23,10 @@ import {
   type AppDeps,
 } from './http.js';
 
-/** ТЗ 8.1, п. 6: 10 попыток входа за 15 минут на пару «логин + адрес». */
+/**
+ * ТЗ 8.1, п. 6: 10 попыток входа за 15 минут на пару «логин + адрес». Второй
+ * предел — неудачи на логин с любых адресов — `LoginGuard` (решение 072).
+ */
 export const LOGIN_RATE = { max: 10, timeWindow: 15 * 60 * 1000 } as const;
 
 function loginRateKey(req: FastifyRequest): string {
@@ -33,6 +37,7 @@ function loginRateKey(req: FastifyRequest): string {
 
 export function authRoutes(app: FastifyInstance, deps: AppDeps): void {
   const { store, config } = deps;
+  const guard = new LoginGuard();
 
   /** Смена пароля перебирает текущий пароль — тот же предел, ключ — сессия. */
   const passwordRateKey = (req: FastifyRequest): string => {
@@ -47,6 +52,14 @@ export function authRoutes(app: FastifyInstance, deps: AppDeps): void {
       const body = parseBody(loginBodySchema, req.body);
       const login = normalizeLogin(body.login);
       const now = deps.now();
+
+      // Закрытый логин отвечает до проверки пароля: bcrypt не считается, и
+      // перебор не нагружает слабый инстанс. Ответ одинаков для любого логина.
+      const lockedMs = guard.lockedFor(login, now.getTime());
+      if (lockedMs > 0) {
+        reply.header('Retry-After', String(Math.ceil(lockedMs / 1000)));
+        throw new ApiError('RATE_LIMITED', retryMessage(lockedMs));
+      }
 
       const user = LOGIN_RE.test(login) ? await store.findUserByLogin(login) : null;
       // bcrypt считается всегда, даже без пользователя: время ответа не выдаёт,
@@ -70,6 +83,18 @@ export function authRoutes(app: FastifyInstance, deps: AppDeps): void {
           result: 'denied',
           details: { reason: user ? (user.active ? 'bad-password' : 'inactive') : 'unknown-login' },
         });
+        // Одна запись на блокировку, а не на каждый отказ после неё (решение 072).
+        if (guard.fail(login, now.getTime())) {
+          await store.appendLog({
+            at: now,
+            userId: user?.id ?? null,
+            action: 'auth.lock',
+            entity: 'user',
+            entityId: user?.id ?? null,
+            result: 'denied',
+            details: user ? { title: user.login } : { reason: 'unknown-login' },
+          });
+        }
         throw new ApiError('UNAUTHENTICATED', LOGIN_FAILED_MESSAGE);
       }
 

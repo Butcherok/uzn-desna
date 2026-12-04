@@ -2,6 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { buildApp, CSRF_VALUE, HEALTH_RATE } from './app.js';
 import { loadConfig, type AppConfig } from './config/env.js';
+import { LOGIN_ACCOUNT_RATE } from './domain/login-guard.js';
 import { hashPassword } from './domain/password.js';
 import { SESSION_TOUCH_INTERVAL_MS, SESSION_TTL_MS } from './domain/sessions.js';
 import { MemoryStore } from './gateway/memory-store.js';
@@ -308,6 +309,61 @@ describe('login', () => {
     await addUser(ctx, 'olha');
     expect((await login(ctx, 'olha')).statusCode).toBe(200);
   }, 30_000);
+
+  it('locks a login after 30 failures from any addresses for an hour (decision 072)', async () => {
+    const ctx = await setup();
+    const owner = await addUser(ctx);
+    const from = (ip: string, password: string) =>
+      ctx.app.inject({
+        method: 'POST',
+        url: '/api/v1/auth/login',
+        headers: H,
+        remoteAddress: ip,
+        payload: { login: 'anna', password },
+      });
+    // 6 адресов по 5 попыток: предел «логин + адрес» (10) ни разу не достигнут.
+    for (let i = 0; i < LOGIN_ACCOUNT_RATE.max; i++) {
+      expect((await from(`10.0.0.${i % 6}`, `wrong-password-${i}`)).statusCode).toBe(401);
+    }
+    const blocked = await from('10.0.1.1', PASSWORD);
+    expect(blocked.statusCode).toBe(429);
+    expect(blocked.json().error.code).toBe('RATE_LIMITED');
+    expect(blocked.json().error.message).toBe('Занадто багато спроб. Спробуйте за 60 хв');
+    expect(Number(blocked.headers['retry-after'])).toBe(3600);
+    const locks = ctx.store.log.filter((l) => l.action === 'auth.lock');
+    expect(locks).toHaveLength(1);
+    expect(locks[0]).toMatchObject({
+      userId: owner.id,
+      result: 'denied',
+      details: { title: 'anna' },
+    });
+    // Через час вход снова открыт.
+    ctx.clock.t += 60 * 60 * 1000;
+    expect((await from('10.0.1.1', PASSWORD)).statusCode).toBe(200);
+  }, 60_000);
+
+  it('locks an unknown login the same way, without writing the typed text', async () => {
+    const ctx = await setup();
+    for (let i = 0; i < LOGIN_ACCOUNT_RATE.max; i++) {
+      const res = await ctx.app.inject({
+        method: 'POST',
+        url: '/api/v1/auth/login',
+        headers: H,
+        remoteAddress: `10.0.2.${i % 6}`,
+        payload: { login: 'nobody', password: `wrong-password-${i}` },
+      });
+      expect(res.statusCode).toBe(401);
+    }
+    const blocked = await login(ctx, 'nobody');
+    expect(blocked.statusCode).toBe(429);
+    const lock = ctx.store.log.find((l) => l.action === 'auth.lock');
+    expect(lock).toMatchObject({
+      userId: null,
+      entityId: null,
+      details: { reason: 'unknown-login' },
+    });
+    expect(JSON.stringify(lock)).not.toContain('nobody');
+  }, 60_000);
 
   it('answers 503 when the database is down', async () => {
     const ctx = await setup();

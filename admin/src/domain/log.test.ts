@@ -25,6 +25,9 @@ describe('action log labels (TZ 9.7)', () => {
     expect(actionLabel(e({ action: 'auth.login' }))).toBe('Вхід');
     expect(actionLabel(e({ action: 'auth.login', result: 'denied' }))).toBe('Невдала спроба входу');
     expect(actionLabel(e({ action: 'feed.hide' }))).toBe('Приховано картку стрічки');
+    expect(actionLabel(e({ action: 'auth.lock', result: 'denied' }))).toBe(
+      'Вхід тимчасово закрито: 30 невдалих спроб за годину',
+    );
     expect(actionLabel(e({ action: 'x.new' }))).toBe('Інша дія');
   });
 
