@@ -9,6 +9,7 @@ import Fastify, {
 } from 'fastify';
 import { ApiError } from './domain/errors.js';
 import { StoreUnavailableError } from './domain/model.js';
+import { retryMessage } from './domain/login-guard.js';
 import { hashSessionToken } from './domain/sessions.js';
 import { ADMIN_CSP, adminRoutes, isAdminPath } from './routes/admin.js';
 import { authRoutes } from './routes/auth.js';
@@ -70,15 +71,7 @@ export async function buildApp(deps: AppDeps, opts: BuildOptions = {}): Promise<
       const token = req.cookies[config.cookieName];
       return token ? `s:${hashSessionToken(token)}` : `ip:${req.ip}`;
     },
-    errorResponseBuilder: (_req, ctx) => {
-      const minutes = Math.max(1, Math.ceil(ctx.ttl / 60_000));
-      return new ApiError(
-        'RATE_LIMITED',
-        minutes <= 1
-          ? 'Занадто багато спроб. Спробуйте за хвилину'
-          : `Занадто багато спроб. Спробуйте за ${minutes} хв`,
-      );
-    },
+    errorResponseBuilder: (_req, ctx) => new ApiError('RATE_LIMITED', retryMessage(ctx.ttl)),
   });
 
   // Файлы (ТЗ 8.4). Предел потока — самый большой допустимый файл; файл

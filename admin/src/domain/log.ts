@@ -38,6 +38,7 @@ const ACTIONS: Record<string, string> = {
   'auth.login': 'Вхід',
   'auth.logout': 'Вихід',
   'auth.password': 'Зміна пароля',
+  'auth.lock': 'Вхід тимчасово закрито: 30 невдалих спроб за годину',
   'content.create': 'Створення запису',
   'content.update': 'Зміна запису',
   'content.status': 'Зміна стану публікації',
