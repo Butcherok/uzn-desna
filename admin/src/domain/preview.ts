@@ -133,7 +133,7 @@ function labelsOf(kind: Kind): Map<string, string> {
  */
 function promptFor(missing: readonly string[], l: PreviewLang, anyEn: boolean): string {
   if (l === 'en' && !anyEn) {
-    return 'Англійською ще не заповнено. Англійська версія сайту з’явиться пізніше — тоді тут буде картка англійською.';
+    return 'Англійською ще не заповнено. Поки англійського тексту немає, англійська сторінка з цим записом на сайті не показується.';
   }
   const how = l === 'en' ? 'заповніть англійською' : 'заповніть';
   return `Щоб побачити картку, ${how}: ${quote(missing)}.`;
