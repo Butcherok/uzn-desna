@@ -65,6 +65,9 @@ export interface LogQuery {
 }
 
 export interface UserPatch {
+  displayName?: string;
+  role?: Role;
+  active?: boolean;
   passwordHash?: string;
   mustChangePassword?: boolean;
   lastLoginAt?: Date;

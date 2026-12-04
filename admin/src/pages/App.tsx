@@ -32,6 +32,7 @@ import { BackupPage } from './BackupPage';
 import { SystemPage } from './SystemPage';
 import { FilesPage } from './FilesPage';
 import { TrashPage } from './TrashPage';
+import { UsersPage } from './UsersPage';
 
 export function App() {
   const route = useRoute();
@@ -211,6 +212,9 @@ export function App() {
       break;
     case 'log':
       page = user.role === 'owner' ? <LogPage /> : <HomePage />;
+      break;
+    case 'users':
+      page = user.role === 'owner' ? <UsersPage currentLogin={user.login} /> : <HomePage />;
       break;
     case 'list':
       page = <ListPage key={route.kind} kind={route.kind} />;

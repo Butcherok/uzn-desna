@@ -897,3 +897,20 @@ textarea {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+
+/* Временный пароль (решение 069): крупно и моноширинно — его переписывают с экрана. */
+.secret {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 1.25em;
+  letter-spacing: 0.05em;
+  user-select: all;
+}
+/* «Користувачі»: три кнопки не сжимают имя — они всегда под ним. */
+@media (min-width: 768px) {
+  .row--stacked {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.users__add {
+  margin-top: var(--s-6);
+}

@@ -33,7 +33,8 @@ export function PasswordPage({ forced = false, onDone }: { forced?: boolean; onD
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (busy) return;
-    if (!current) return fail('Введіть поточний пароль', 'current');
+    if (!current)
+      return fail(forced ? 'Введіть тимчасовий пароль' : 'Введіть поточний пароль', 'current');
     if (next.length < PASSWORD_MIN)
       return fail(`Новий пароль — не коротше ${PASSWORD_MIN} знаків`, 'next');
     if (next !== repeat) return fail('Паролі не збігаються', 'repeat');
@@ -103,7 +104,7 @@ export function PasswordPage({ forced = false, onDone }: { forced?: boolean; onD
       {forced && <p className="lead">Перед роботою задайте власний пароль.</p>}
       <form className="form form--narrow" onSubmit={(e) => void submit(e)} noValidate>
         {error && <ErrorBox text={error.text} />}
-        {input('current', 'Поточний пароль', current, setCurrent)}
+        {input('current', forced ? 'Тимчасовий пароль' : 'Поточний пароль', current, setCurrent)}
         {input(
           'next',
           'Новий пароль',

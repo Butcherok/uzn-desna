@@ -58,6 +58,11 @@ const ACTIONS: Record<string, string> = {
   'publish.start': 'Запуск публікації',
   'publish.finish': 'Завершення публікації',
   'user.bootstrap': 'Створення першого власника',
+  'user.create': 'Створення користувача',
+  'user.update': 'Зміна користувача',
+  'user.block': 'Блокування користувача',
+  'user.unblock': 'Розблокування користувача',
+  'user.password-reset': 'Видача тимчасового пароля',
   'backup.start': 'Запуск резервної копії',
 };
 
