@@ -208,6 +208,14 @@ main > :last-child { margin-bottom: 0; }
 }
 .card > :last-child { margin-bottom: 0; }
 .card__title { margin: 0; font-size: var(--fs-h3); }
+/* Заголовок-ссылка карточки — управляющий элемент: зона нажатия не ниже 44 px
+   (ТЗ 11.1 п.4). Отступ растит зону, отрицательное поле возвращает строку на место:
+   набор карточки не меняется (закупки, документы). */
+.card__title > a {
+  display: inline-block;
+  padding-block: max(0px, (var(--tap) - var(--lh-head) * 1em) / 2);
+  margin-block: min(0px, (var(--lh-head) * 1em - var(--tap)) / 2);
+}
 .card__text { margin: 0; color: var(--c-deep); }
 
 /* Сетка с карточками одной высоты: все ряды равны самому высокому (решение 031) */
