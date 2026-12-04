@@ -914,3 +914,70 @@ textarea {
 .users__add {
   margin-top: var(--s-6);
 }
+
+/*
+ * Лист інструкції на друк (ТЗ 9.4, п. 9; журнал 13.3, 04.12.2026): друкується
+ * лише вміст сторінки — без шапки, меню, смуги публікації й повідомлень.
+ * Чорний текст на білому, рецепт не розривається між сторінками.
+ */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 14mm 16mm;
+  }
+  .skip,
+  .top,
+  .nav,
+  .publish,
+  .notice,
+  .help__print {
+    display: none !important;
+  }
+  html,
+  body,
+  .shell,
+  .main {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .shell {
+    display: block !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+  .lead,
+  .recipe {
+    max-width: none;
+    color: #000;
+  }
+  .main {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body {
+    font-size: 10.5pt;
+    line-height: 1.35;
+  }
+  h1 {
+    font-size: 16pt;
+    margin: 0 0 4pt;
+  }
+  h2 {
+    font-size: 12pt;
+    margin: 8pt 0 2pt;
+  }
+  .lead {
+    margin: 0 0 4pt;
+  }
+  .recipe {
+    break-inside: avoid;
+  }
+  .recipe ol {
+    margin: 0;
+    padding-left: 16pt;
+  }
+  .recipe li {
+    margin: 0 0 1pt;
+  }
+}
