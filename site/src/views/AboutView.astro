@@ -121,44 +121,46 @@ const cards: LeaderCardProps[] = await Promise.all(
       {areas.length > 0 && (
         <>
           <h3 id="about-areas">{copy.areasTitle}</h3>
-          <table class="figures" aria-labelledby="about-areas">
-            <thead>
-              <tr>
-                <th scope="col">{copy.colCategory}</th>
-                <th scope="col" class="figures__n">
-                  {copy.colCount}
-                </th>
-                <th scope="col" class="figures__n">
-                  {copy.colArea}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {areas.map((a) => (
+          <div class="figures-scroll" role="region" aria-labelledby="about-areas" tabindex="0">
+            <table class="figures" aria-labelledby="about-areas">
+              <thead>
                 <tr>
-                  <th scope="row">{pick(a.name, lang)}</th>
-                  <td class="figures__n">
-                    {a.count ? (
-                      formatCount(a.count, lang)
-                    ) : (
-                      <>
-                        <span aria-hidden="true">—</span>
-                        <span class="vh">{copy.noData}</span>
-                      </>
-                    )}
-                  </td>
-                  <td class="figures__n">{formatHectaresExact(a.hectares, lang)}</td>
+                  <th scope="col">{copy.colCategory}</th>
+                  <th scope="col" class="figures__n">
+                    {copy.colCount}
+                  </th>
+                  <th scope="col" class="figures__n">
+                    {copy.colArea}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-            <tfoot>
-              <tr>
-                <th scope="row">{copy.total}</th>
-                <td class="figures__n" />
-                <td class="figures__n">{formatHectaresExact(total, lang)}</td>
-              </tr>
-            </tfoot>
-          </table>
+              </thead>
+              <tbody>
+                {areas.map((a) => (
+                  <tr>
+                    <th scope="row">{pick(a.name, lang)}</th>
+                    <td class="figures__n">
+                      {a.count ? (
+                        formatCount(a.count, lang)
+                      ) : (
+                        <>
+                          <span aria-hidden="true">—</span>
+                          <span class="vh">{copy.noData}</span>
+                        </>
+                      )}
+                    </td>
+                    <td class="figures__n">{formatHectaresExact(a.hectares, lang)}</td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">{copy.total}</th>
+                  <td class="figures__n" />
+                  <td class="figures__n">{formatHectaresExact(total, lang)}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
         </>
       )}
     </section>
