@@ -1,9 +1,24 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T11:06:40.213Z",
+  "generatedAt": "2026-12-04T19:26:42.606Z",
   "source": "sync",
   "state": "data",
   "items": [
+    {
+      "urlKey": "desna.kyivzelenbud.com/news/plyus-ponad-100-molodyh-lyp-na-mapi-stolytsi",
+      "url": "https://desna.kyivzelenbud.com/news/plyus-ponad-100-molodyh-lyp-na-mapi-stolytsi/",
+      "title": "Плюс понад 100 молодих лип на мапі столиці",
+      "sourceId": "desna",
+      "sourceName": "КП УЗН Деснянського району",
+      "sourceDomain": "desna.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-04T13:47:12.000Z",
+      "excerpt": "Озеленювачі КП УЗН Деснянського району завершили висаджування дерев одразу на трьох локаціях району: вул. Олександри Екстер просп. Червоної Калини вул. Рональда Рейгана Для оновлення міських вуличних…",
+      "category": null,
+      "imagePath": "media/feed/88bbf244eae3.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-04T19:26:42.606Z"
+    },
     {
       "urlKey": "podol.kyivzelenbud.com/news/protyozheledna-obrobka-pishohidnyh-marshrutiv-u-parkah-i-skverah-podolu",
       "url": "https://podol.kyivzelenbud.com/news/protyozheledna-obrobka-pishohidnyh-marshrutiv-u-parkah-i-skverah-podolu/",
@@ -4115,7 +4130,7 @@
       "fetchedAt": "2026-11-20T08:48:40.822Z"
     }
   ],
-  "fetchedAt": "2026-12-04T11:06:40.213Z",
-  "lastSuccessAt": "2026-12-04T11:06:40.213Z",
+  "fetchedAt": "2026-12-04T19:26:42.606Z",
+  "lastSuccessAt": "2026-12-04T19:26:42.606Z",
   "sourceErrors": []
 }
