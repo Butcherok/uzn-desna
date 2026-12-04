@@ -15,6 +15,7 @@ export type Route =
   | { page: 'log' }
   | { page: 'backup' }
   | { page: 'system' }
+  | { page: 'users' }
   | { page: 'list'; kind: Kind }
   | { page: 'edit'; kind: Kind; id: string | null }
   | { page: 'new'; kind: Kind }
@@ -42,7 +43,8 @@ export function parseRoute(pathname: string): Route {
       first === 'feed' ||
       first === 'log' ||
       first === 'backup' ||
-      first === 'system'
+      first === 'system' ||
+      first === 'users'
     ) {
       return { page: first };
     }
@@ -73,6 +75,7 @@ export function pathOf(route: Route): string {
     case 'log':
     case 'backup':
     case 'system':
+    case 'users':
       return `${BASE}/${route.page}`;
     case 'list':
       return `${BASE}/${route.kind}`;

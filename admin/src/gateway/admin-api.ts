@@ -2,6 +2,7 @@
  * Эндпоинты API, которыми пользуется админка (ТЗ 8.2, 8.3, 8.5).
  */
 import type { Kind, RecordView, User } from '../domain/kinds';
+import type { IssuedPassword, Role, UserItem } from '../domain/users';
 import type { FeedList } from '../domain/feed';
 import type { LogPage } from '../domain/log';
 import type { BackupRun, BackupStatus } from '../domain/backup';
@@ -148,6 +149,24 @@ export const api = {
   /** Не повторяется после таймаута: второй запуск получил бы 409. */
   backup: (o: Slow = {}) =>
     data(request<BackupRun>('/backup', { ...o, method: 'POST', idempotent: false })),
+  users: (o: Slow = {}) => data(request<{ items: UserItem[] }>('/users', o)),
+  /** Не повторяется после таймаута: второй вызов получил бы «Такий логін уже є». */
+  createUser: (body: { displayName: string; login: string; role: Role }, o: Slow = {}) =>
+    data(request<IssuedPassword>('/users', { ...o, method: 'POST', body, idempotent: false })),
+  updateUser: (
+    id: string,
+    body: { displayName?: string; role?: Role; active?: boolean },
+    o: Slow = {},
+  ) => data(request<UserItem>(`/users/${encodeURIComponent(id)}`, { ...o, method: 'PATCH', body })),
+  /** Не повторяется: повтор выдал бы второй пароль, а первый уже показан. */
+  resetPassword: (id: string, o: Slow = {}) =>
+    data(
+      request<IssuedPassword>(`/users/${encodeURIComponent(id)}/password-reset`, {
+        ...o,
+        method: 'POST',
+        idempotent: false,
+      }),
+    ),
   reorder: (kind: Kind, ids: string[], o: Slow = {}) =>
     data(request<ListResult>(`/${kind}/order`, { ...o, method: 'PATCH', body: { ids } })),
 };
