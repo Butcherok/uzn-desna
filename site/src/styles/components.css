@@ -566,7 +566,8 @@ button.pill__item { cursor: pointer; }
 
 /* Меню без JavaScript: кнопка + popover (ТЗ 11.7 п.4, решение 010).
    Открытое меню живёт в верхнем слое браузера: шапку не раздвигает,
-   закрывается Esc, кнопкой и щелчком вне — всё это делает сам браузер. */
+   закрывается Esc и кнопкой — это делает сам браузер, нажатием вне —
+   затемнение-кнопка (решение 078). */
 .nav__toggle {
   width: var(--tap); height: var(--tap);
   display: flex; align-items: center; justify-content: center;
@@ -575,16 +576,48 @@ button.pill__item { cursor: pointer; }
 }
 .nav__toggle:hover { background: var(--c-pale); }
 .nav__toggle svg { width: 1.5rem; height: 1.5rem; }
-.nav__list { list-style: none; margin: 0; padding: var(--s-2) 0 var(--s-4); }
-.nav__list[popover] {
-  position: fixed; inset: auto 0 auto 0; top: var(--h-header);
-  width: auto; max-width: none;
-  max-height: calc(100vh - var(--h-header));
-  max-height: calc(100dvh - var(--h-header));
-  overflow-y: auto;
-  padding: var(--s-2) var(--gutter) var(--s-4);
-  background: var(--c-bg); color: var(--c-ink);
-  border: 0; border-bottom: var(--bw) solid var(--c-line);
+.nav__list { list-style: none; margin: 0; padding: 0; }
+.nav__scrim { display: none; }
+/* Панель меню до 1024 px (решение 078, ТЗ 3.1). `popover` — обёртка на весь
+   экран: список сверху под шапкой, под ним затемнение-кнопка «закрыть».
+   Нажатие вне списка попадает в затемнение — внутрь `popover`, поэтому браузер
+   меню не закрывает «лёгким» закрытием и элемент страницы под ним нажатия не
+   получает; закрывает сама кнопка. Полоса шапки не затемнена: кнопка меню
+   видна как «закрыть», нажатие по шапке тоже только закрывает меню. */
+@media (max-width: 63.999em) {
+  .nav__panel[popover] {
+    position: fixed; inset: 0;
+    width: auto; height: auto; max-width: none; max-height: none;
+    margin: 0; padding: 0; border: 0; overflow: hidden;
+    background: none; color: var(--c-ink);
+  }
+  .nav__list {
+    position: relative; z-index: 1;
+    margin-top: var(--h-header);
+    max-height: calc(100vh - var(--h-header));
+    max-height: calc(100dvh - var(--h-header));
+    overflow-y: auto;
+    /* Прокрутка длинного списка не переходит на страницу (iOS) */
+    overscroll-behavior: contain;
+    padding: var(--s-2) var(--gutter) var(--s-4);
+    background: var(--c-bg);
+    border-bottom: var(--bw) solid var(--c-line);
+  }
+  .nav__scrim {
+    display: block; position: absolute; inset: 0;
+    margin: 0; padding: 0; border: 0;
+    background: linear-gradient(transparent var(--h-header), var(--c-scrim) var(--h-header));
+    cursor: default;
+    /* Проведение пальцем по затемнению не прокручивает страницу */
+    touch-action: none;
+  }
+  /* Страница под открытым меню не прокручивается. Место под полосу прокрутки
+     отведено всегда, а не только при открытом меню: иначе при открытии ширина
+     страницы менялась бы, текст переносился заново и страница под меню
+     съезжала (на стенде — на 8 px). С накладными полосами (телефоны) места
+     под полосу нет и так. */
+  html { scrollbar-gutter: stable; }
+  html:has(#site-nav:popover-open) { overflow: hidden; }
 }
 .nav__list a, .nav__list span[aria-current] {
   display: flex; align-items: center; min-height: var(--tap);
@@ -649,12 +682,10 @@ button.pill__item { cursor: pointer; }
     .header-toggles .lang-switch[data-current="en"] .lang-switch__thumb { left: 2rem; }
     .header-toggles .theme-switch__thumb { translate: calc(var(--theme-at) * 1.875rem) 0; }
   }
-  .nav__list[popover] {
-    display: flex; gap: var(--s-5);
-    position: static; inset: auto; width: auto;
-    max-height: none; overflow: visible;
-    padding: 0; background: none; border: 0;
-  }
+  /* Обёртка-`popover` в раскладке не участвует: пункты — прямо в ряду шапки.
+     Стиль автора перекрывает `display: none` закрытого `popover`. */
+  .nav__panel[popover] { display: contents; }
+  .nav__list { display: flex; gap: var(--s-5); }
   /* Полоса в 3 px отводится каждому пункту заранее: у текущего она цветная,
      у остальных прозрачная — ряд не дёргается при переходе между страницами. */
   .nav__list > li > a, .nav__list > li > span[aria-current] {
@@ -692,7 +723,7 @@ button.pill__item { cursor: pointer; }
      пункты при прежнем зазоре 20 px переносились в две строки. Зазор 16 px
      даёт запас около 8 px; от 1280 px — прежние 20 px. */
   @media (max-width: 79.999em) {
-    .nav__list[popover] { gap: var(--s-4); }
+    .nav__list { gap: var(--s-4); }
   }
   .nav__sub[popover]:not(:popover-open) { display: none; }
   .nav__sub[popover]:popover-open {
@@ -885,6 +916,9 @@ button.pill__item { cursor: pointer; }
   .tag, .num, .skip, .nav__list span[aria-current="page"] { border: var(--bw) solid transparent; }
   .card__media { border-bottom: var(--bw) solid transparent; }
   .brand__mark { forced-color-adjust: none; }
+  /* Затемнения в системных цветах нет; нажатие вне меню по-прежнему только
+     закрывает его. Границу панели держит рамка снизу. */
+  .nav__scrim { background: none; }
   .brand__disc { stroke: CanvasText; stroke-width: 1px; }
   /* Иконку внутри SVG браузер в системные цвета не переводит: цвет задаётся
      явно — тот же, что у текста ссылки */
