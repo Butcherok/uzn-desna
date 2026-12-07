@@ -1,5 +1,6 @@
-/** Форма входа (ТЗ 8.2, 9.2): логин и пароль, одна ошибка на оба поля. */
+/** Форма входа (ТЗ 8.2, 9.2): логин и пароль, одна ошибка на оба поля; вид — `LoginShell`. */
 import { useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { LoginShell } from '../components/LoginShell';
 import { ErrorBox } from '../components/Status';
 import type { User } from '../domain/kinds';
 import { api } from '../gateway/admin-api';
@@ -39,11 +40,9 @@ export function LoginPage({ wake, onSlow, onDone }: Props) {
   };
 
   return (
-    <main className="boot" id="main">
-      <h1>Вхід в адміністрування</h1>
-      <p className="lead">Сайт КП УЗН Деснянського району</p>
+    <LoginShell>
       {wake}
-      <form className="form form--narrow" onSubmit={(e) => void submit(e)} noValidate>
+      <form className="form" onSubmit={(e) => void submit(e)} noValidate>
         {error && <ErrorBox text={error} />}
         <div className="field">
           <label className="field__label" htmlFor="login">
@@ -80,6 +79,6 @@ export function LoginPage({ wake, onSlow, onDone }: Props) {
           Забули пароль? Зверніться до власника сайту: відновлення через пошту немає.
         </p>
       </form>
-    </main>
+    </LoginShell>
   );
 }

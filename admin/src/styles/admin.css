@@ -203,6 +203,71 @@ a:hover {
   padding: var(--s-10) var(--gutter);
 }
 
+/* Страница входа (ТЗ 9.2, п. 1; решение 076, Д 29–30): карточка по центру
+   экрана, знак, заголовок в одну строку, над карточкой — «← На сайт». */
+.login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--s-4) var(--gutter) var(--s-10);
+}
+.login__back,
+.login__card {
+  width: 100%;
+  max-width: 26rem;
+}
+.login__back {
+  margin: 0 0 var(--s-1);
+}
+.login__back a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 600;
+}
+.login__card {
+  padding: var(--s-6) var(--s-5);
+  border-radius: var(--r-lg);
+  background: var(--c-surface);
+  box-shadow: var(--shadow-2);
+}
+.login__head {
+  margin-bottom: var(--s-6);
+  text-align: center;
+}
+.login__mark {
+  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0 auto var(--s-3);
+}
+/* Размер h2: «Вхід для редакторів» на 320 px помещается в одну строку.
+   Перенос не запрещён — при увеличенном тексте строка переносится. */
+.login__title {
+  margin: 0;
+  font-size: var(--fs-h2);
+}
+.login__sub {
+  margin: var(--s-1) 0 0;
+  color: var(--c-deep);
+  font-size: var(--fs-body);
+}
+.login__card .btn {
+  width: 100%;
+}
+/* Крупный текст браузера на 320 px: длинное слово переносится, а не
+   вылезает из карточки и не даёт прокрутку вбок. */
+.login__card {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.login__card .form {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 /* ---------------------------------------------------------- кнопки */
 
 .btn {

@@ -798,8 +798,15 @@ button.pill__item { cursor: pointer; }
 .site-footer__bar p { margin: 0; max-width: none; }
 /* Ссылка полосы — отдельная цель, не слово в предложении: 44 px высоты */
 .site-footer__bar a { display: inline-flex; align-items: center; min-height: var(--tap); }
+/* «Вхід для редакторів» (ТЗ 3.1, подвал, п. 5): неприметная — цветом текста
+   полосы, подчёркивание остаётся, чтобы ссылка читалась ссылкой. */
+.site-footer__bar a.site-footer__quiet { color: inherit; font-weight: 400; }
+.site-footer__bar a.site-footer__quiet:hover { color: var(--c-mint); }
 @media (min-width: 37.5em) {
   .site-footer__bar { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-2) var(--s-6); }
+  /* Правый край строки — под кнопкой «Нагору» (48 px у края экрана): ссылка
+     полосы туда не попадает (решение 076, ветка fix/admin-login). */
+  .site-footer__bar { padding-right: 3.5rem; }
 }
 .ext::after { content: "↗"; margin-left: 0.25em; font-size: 0.9em; }
 @media (min-width: 37.5em) { .site-footer__grid { grid-template-columns: repeat(2, 1fr); } }

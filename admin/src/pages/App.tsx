@@ -4,6 +4,7 @@
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { PublishBar } from '../components/PublishBar';
+import { LoginShell } from '../components/LoginShell';
 import { ErrorBox, WakeNotice } from '../components/Status';
 import { sectionOf, type User } from '../domain/kinds';
 import {
@@ -145,15 +146,14 @@ export function App() {
 
   if (user === undefined) {
     return (
-      <main className="boot" id="main">
-        <h1>Адміністрування</h1>
+      <LoginShell>
         {wake}
         {bootError ? (
           <ErrorBox text={bootError} onRetry={() => setAttempt((a) => a + 1)} />
         ) : (
           slowCount === 0 && <p>Перевіряємо вхід…</p>
         )}
-      </main>
+      </LoginShell>
     );
   }
 

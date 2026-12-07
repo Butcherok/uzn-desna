@@ -3,7 +3,9 @@
  * Страница-будильник `/admin` (ТЗ 4.14, 8.7; решения 036, 040). Формы входа
  * нет: страница будит сервис на Render запросом `/health`, через 3 с без ответа
  * объясняет ожидание и, когда сервис ответил, переводит на админку по его
- * адресу. Без JavaScript — прямая ссылка.
+ * адресу. Без JavaScript — прямая ссылка. Через 3 с без ответа рядом со
+ * строкой ожидания крутится индикатор (ТЗ 8.7, п. 2; решение 076, Д 31);
+ * при `prefers-reduced-motion` он стоит.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { API_ORIGIN } from '../../config/site';
@@ -18,11 +20,14 @@ const adminUrl = `${API_ORIGIN}/admin/`;
   indexable={false}
   connectSrc={[API_ORIGIN]}
 >
-  <h1>Адміністрування</h1>
+  <h1>Вхід для редакторів</h1>
   <div class="wake" data-api={API_ORIGIN}>
-    <p class="wake__status" role="status" aria-live="polite" data-status>
-      Підключаємося до сервісу…
-    </p>
+    <div class="wake__line">
+      <span class="wake__spinner" aria-hidden="true" data-spinner hidden></span>
+      <p class="wake__status" role="status" aria-live="polite" data-status>
+        Підключаємося до сервісу…
+      </p>
+    </div>
     <p data-fail hidden>
       <button type="button" class="btn btn--ghost" data-retry>
         Спробувати ще раз
@@ -39,6 +44,41 @@ const adminUrl = `${API_ORIGIN}/admin/`;
   </div>
 </BaseLayout>
 
+<style>
+  .wake__line {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+  }
+  .wake__line .wake__status {
+    margin: 0;
+  }
+  /* Индикатор ожидания: кольцо как в админке (`.spinner`), ДС 11b, раздел 7 */
+  .wake__spinner {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 3px solid var(--c-line);
+    border-top-color: var(--c-ink);
+    border-radius: 50%;
+    animation: wake-spin 900ms linear infinite;
+  }
+  .wake__spinner[hidden] {
+    display: none;
+  }
+  @keyframes wake-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wake__spinner {
+      animation: none;
+      border-top-color: var(--c-deep);
+    }
+  }
+</style>
+
 <script>
   import { WAKE } from '../../config/wake';
 
@@ -47,6 +87,10 @@ const adminUrl = `${API_ORIGIN}/admin/`;
   const fail = root?.querySelector<HTMLElement>('[data-fail]');
   const direct = root?.querySelector<HTMLElement>('[data-direct]');
   const retry = root?.querySelector<HTMLButtonElement>('[data-retry]');
+  const spinner = root?.querySelector<HTMLElement>('[data-spinner]');
+  const spin = (on: boolean) => {
+    if (spinner) spinner.hidden = !on;
+  };
   const api = root?.dataset['api'];
 
   const say = (text: string) => {
@@ -75,7 +119,10 @@ const adminUrl = `${API_ORIGIN}/admin/`;
     if (fail) fail.hidden = true;
     if (direct) direct.hidden = true;
     say('Підключаємося до сервісу…');
-    const notice = setTimeout(() => say(WAKE.waking), WAKE.noticeAfterMs);
+    const notice = setTimeout(() => {
+      say(WAKE.waking);
+      spin(true);
+    }, WAKE.noticeAfterMs);
     try {
       // Один автоматичний повтор (ТЗ 8.7, п. 3).
       for (let attempt = 0; attempt < 2; attempt += 1) {
@@ -87,6 +134,7 @@ const adminUrl = `${API_ORIGIN}/admin/`;
       }
     } finally {
       clearTimeout(notice);
+      spin(false);
     }
     say(WAKE.failed);
     if (fail) fail.hidden = false;
