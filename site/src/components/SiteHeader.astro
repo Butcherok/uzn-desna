@@ -26,6 +26,10 @@
  * списка, возврат фокуса на кнопку и `aria-expanded` делает браузер, без
  * JavaScript; скрипт ниже только закрывает список при уходе фокуса и ставит
  * его под пункт там, где нет CSS anchor positioning.
+ *
+ * Объём шапки (решение 079): при прокрутке — тень. Скрипт следит за
+ * точкой-маркером в начале страницы и ставит `data-raised`; без скрипта
+ * атрибута нет и у шапки лёгкая постоянная тень.
  */
 import { NAV, withBase, type NavItem } from '../config/site';
 import { englishNav } from '../i18n/availability';
@@ -60,6 +64,7 @@ const nav: readonly NavItem[] = lang === 'uk' ? ukNav : englishNav(ukNav, ui.sec
 const href = (path: string): string => withBase(localizedPath(path, lang));
 ---
 
+<span class="scroll-marker" aria-hidden="true" data-scroll-marker></span>
 <header class="site-header">
   <div class="container site-header__bar">
     <a class="brand" href={href('/')} aria-label={`${ui.nameShort}, ${ui.brandHome}`}>
@@ -198,6 +203,16 @@ const href = (path: string): string => withBase(localizedPath(path, lang));
 </header>
 
 <script>
+  // Тень шапки при прокрутке (решение 079): маркер ушёл из окна — страница
+  // прокручена. Наблюдатель не срабатывает на каждый пиксель прокрутки.
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const marker = document.querySelector('[data-scroll-marker]');
+  if (header && marker && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      if (entry) header.dataset.raised = String(!entry.isIntersecting);
+    }).observe(marker);
+  }
+
   // Выпадающие подпункты шапки от 1024 px (решение 077). Всё основное —
   // нативный `popover`; здесь только то, чего браузер не делает сам.
   const wide = window.matchMedia('(min-width: 64em)');

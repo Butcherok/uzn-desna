@@ -8,8 +8,8 @@
  * (ТЗ 4.1, версия 2). Блок «Новини» — три последние карточки ленты
  * (решение 027); ленты нет — блока нет.
  *
- * Первый экран переделан по замечаниям к версии 2 (решение 051): название и
- * девиз над баннером, баннер без панели, предметы выглядывают из-за него.
+ * Первый экран (решение 079): название — в шапке, `h1` скрыт визуально,
+ * лозунг — текстом на небе баннера; боковых предметов нет.
  *
  * Все сведения о предприятии — из данных, придуманного здесь нет
  * (инструкции проекта, п. 5).
@@ -20,7 +20,7 @@ import PhoneLink from '../components/PhoneLink.astro';
 import FeedCards from '../components/FeedCards.astro';
 import { contacts, enterprise, feed, hiddenFeedKeys } from '../gateway/data';
 import { FEED_ITEMS_ON_HOME, feedCards } from '../domain/news';
-import { ASIDES, BANNER } from '../gateway/media';
+import { BANNER } from '../gateway/media';
 import { contactBySlug } from '../domain/contacts';
 import { organizationJsonLd } from '../domain/organization';
 import { ENTERPRISE, NETWORK_LINKS, SITE_NAME, withBase } from '../config/site';
@@ -75,33 +75,6 @@ const bannerNight = await getImage({
   format: 'webp',
 });
 
-/** Боковые предметы: один размер 330 px — плотность 2 при выводе в 165 px. */
-const asideBin = await getImage({ src: ASIDES.bin, width: 330, format: 'webp' });
-const asidePlanter = await getImage({ src: ASIDES.planter, width: 330, format: 'webp' });
-const asidePlants = await getImage({ src: ASIDES.plants, width: 330, format: 'webp' });
-
-/**
- * С какой ширины окна выводится каждый предмет. Те же пороги стоят в
- * `components.css` (первый экран главной): там — размер и место, здесь —
- * загрузка файла. Уже 1280 px видимая часть предмета в поле страницы не
- * помещается, и файл не скачивается вовсе (дизайн-система 7а).
- */
-const ASIDE_MEDIA = {
-  bin: '(min-width: 1280px)',
-  planter: '(min-width: 1280px)',
-  plants: '(min-width: 1700px)',
-} as const;
-
-/**
- * Пустая картинка-заместитель для `<img>` внутри `<picture>` боковых предметов.
- * Ниже 1280 px ни один `<source>` не подходит, и браузер берёт этот адрес —
- * `data:` сетевого запроса не делает. Обычный `<img>` с настоящим файлом
- * скачивался бы и при `display: none`, а предметы на телефоне не выводятся
- * (дизайн-система 7а). Адрес `data:` разрешён политикой содержимого
- * (`img-src 'self' data:`, оболочка страниц).
- */
-const BLANK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E";
-
 const office = contactBySlug(contacts, 'pryimalnia');
 
 /** Новости не переводятся (ТЗ 4.13): блока «Новини» на английской главной нет */
@@ -139,48 +112,18 @@ const organization = organizationJsonLd({
   description={copy.description}
   jsonLd={lang === 'uk' ? organization : undefined}
 >
-  {/* Первый экран (ТЗ 4.1, дизайн-система 7а, правка 26.11.2026): название и
-      девиз — над рисунком, на фоне страницы: контраст текста не зависит от
-      рисунка (ТЗ 11.3, п. 1). Кнопки нет — «Контакти» есть в шапке и подвале.
-      Девиз — подзаголовок, не заголовок: заголовок на странице один */}
+  {/* Первый экран (ТЗ 4.1, дизайн-система 7а; решение 079): название
+      предприятия видно в шапке, здесь `h1` — для экранного диктора и
+      поисковиков. Лозунг — текстом поверх неба баннера, не вшит в картинку;
+      в узком режиме крупного текста — над баннером. Кнопки нет — «Контакти»
+      есть в шапке и подвале */}
   <section class="hero" aria-labelledby="home-title">
-    <div class="hero__head">
-      <h1 id="home-title" class="hero__title">
-        {ui.nameShort}
-      </h1>
-      <p class="hero__slogan">{copy.slogan}</p>
-    </div>
+    <h1 id="home-title" class="vh">
+      {ui.nameShort}
+    </h1>
 
     <div class="hero__media">
-      {/* Предмети виглядають з-за малюнка: декоративні, від 1280 px, там, де
-          їх видима частина вміщується в поле сторінки (дизайн-система 7а).
-          Стоять у розмітці перед малюнком — малюнок над ними за шарами */}
-      <div class="hero__props" aria-hidden="true">
-        <picture>
-          <source media={ASIDE_MEDIA.bin} type="image/webp" srcset={asideBin.src} />
-          <img class="hero__aside hero__aside--bin" src={BLANK} alt="" width="330" height="480" />
-        </picture>
-        <picture>
-          <source media={ASIDE_MEDIA.planter} type="image/webp" srcset={asidePlanter.src} />
-          <img
-            class="hero__aside hero__aside--planter"
-            src={BLANK}
-            alt=""
-            width="330"
-            height="480"
-          />
-        </picture>
-        <picture>
-          <source media={ASIDE_MEDIA.plants} type="image/webp" srcset={asidePlants.src} />
-          <img
-            class="hero__aside hero__aside--plants"
-            src={BLANK}
-            alt=""
-            width="330"
-            height="480"
-          />
-        </picture>
-      </div>
+      <p class="hero__slogan">{copy.slogan}</p>
 
       <picture>
         {/* `data-theme-src`: при теме, выбранной кнопкой (решение 058),
