@@ -1,9 +1,39 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T19:26:42.606Z",
+  "generatedAt": "2026-12-07T16:22:02.699Z",
   "source": "sync",
   "state": "data",
   "items": [
+    {
+      "urlKey": "desna.kyivzelenbud.com/news/z-samogo-ranku-pratsivnyky-kp-uzn-desnyanskogo-rajonu-rozpochaly-roboty-z-ochyshhennya-balansovyh-terytorij-vid-snigu",
+      "url": "https://desna.kyivzelenbud.com/news/z-samogo-ranku-pratsivnyky-kp-uzn-desnyanskogo-rajonu-rozpochaly-roboty-z-ochyshhennya-balansovyh-terytorij-vid-snigu/",
+      "title": "❄️ З самого ранку працівники КП УЗН Деснянського району розпочали роботи з очищення балансових територій від снігу.",
+      "sourceId": "desna",
+      "sourceName": "КП УЗН Деснянського району",
+      "sourceDomain": "desna.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-07T13:21:10.000Z",
+      "excerpt": "Особливу увагу приділяємо пішохідним доріжкам, підходам до зупинок громадського транспорту та ділянкам із найбільшою інтенсивністю пішохідного руху, щоб забезпечити безпечне й комфортне пересування…",
+      "category": null,
+      "imagePath": "media/feed/c89370695369.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-07T16:22:02.699Z"
+    },
+    {
+      "urlKey": "dnipro.kyivzelenbud.com/news/zasnizhena-kazka-u-stolytsi-dlya-meshkantsiv-ta-gostej-mista-tse-zymova-krasa-j-osoblyva-atmosfera-a-dlya-pratsivnykiv-nashogo-pidpryyemstva-chas-napoleglyvoyi-ta-vidpovidalnoyi-roboty",
+      "url": "https://dnipro.kyivzelenbud.com/news/zasnizhena-kazka-u-stolytsi-dlya-meshkantsiv-ta-gostej-mista-tse-zymova-krasa-j-osoblyva-atmosfera-a-dlya-pratsivnykiv-nashogo-pidpryyemstva-chas-napoleglyvoyi-ta-vidpovidalnoyi-roboty/",
+      "title": "Засніжена казка у столиці… Для мешканців та гостей міста — це зимова краса й особлива атмосфера. А для працівників нашого підприємства — час наполегливої та відповідальної роботи.",
+      "sourceId": "dnipro",
+      "sourceName": "КП УЗН Дніпровського району",
+      "sourceDomain": "dnipro.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-07T07:19:24.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/524014bee04c.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-07T16:22:02.699Z"
+    },
     {
       "urlKey": "desna.kyivzelenbud.com/news/plyus-ponad-100-molodyh-lyp-na-mapi-stolytsi",
       "url": "https://desna.kyivzelenbud.com/news/plyus-ponad-100-molodyh-lyp-na-mapi-stolytsi/",
@@ -50,6 +80,21 @@
       "fetchedAt": "2026-12-04T11:06:40.213Z"
     },
     {
+      "urlKey": "dnipro.kyivzelenbud.com/news/43-molodi-sosny-vysadyly-u-dniprovskomu-rajoni",
+      "url": "https://dnipro.kyivzelenbud.com/news/43-molodi-sosny-vysadyly-u-dniprovskomu-rajoni/",
+      "title": "43 молоді сосни висадили у Дніпровському районі",
+      "sourceId": "dnipro",
+      "sourceName": "КП УЗН Дніпровського району",
+      "sourceDomain": "dnipro.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-04T07:19:55.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/3776032d5234.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-07T16:22:02.699Z"
+    },
+    {
       "urlKey": "podol.kyivzelenbud.com/news/zahyst-zelenyh-nasadzhen-na-kontraktovij-ploshhi",
       "url": "https://podol.kyivzelenbud.com/news/zahyst-zelenyh-nasadzhen-na-kontraktovij-ploshhi/",
       "title": "Захист зелених насаджень на Контрактовій площі",
@@ -63,6 +108,21 @@
       "imagePath": "media/feed/3857130a089c.webp",
       "via": "tag",
       "fetchedAt": "2026-12-02T14:06:11.761Z"
+    },
+    {
+      "urlKey": "dnipro.kyivzelenbud.com/news/pidgotovka-grabiv-do-zymovogo-periodu",
+      "url": "https://dnipro.kyivzelenbud.com/news/pidgotovka-grabiv-do-zymovogo-periodu/",
+      "title": "Підготовка грабів до зимового періоду",
+      "sourceId": "dnipro",
+      "sourceName": "КП УЗН Дніпровського району",
+      "sourceDomain": "dnipro.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-02T07:36:28.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/3acba3524892.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-07T16:22:02.699Z"
     },
     {
       "urlKey": "hmarochos.kiev.ua/2026/12/01/park-na-rejkah-i-gastronomiya-u-vagonah-yak-varshava-onovyt-istorychnu-vulyczyu-vilensku",
@@ -95,6 +155,21 @@
       "fetchedAt": "2026-12-01T23:13:39.986Z"
     },
     {
+      "urlKey": "dnipro.kyivzelenbud.com/news/navit-u-perervah-mizh-povitryanymy-tryvogamy-prodovzhuyemo-dbaty-pro-chystotu-ta-poryadok-u-rajoni",
+      "url": "https://dnipro.kyivzelenbud.com/news/navit-u-perervah-mizh-povitryanymy-tryvogamy-prodovzhuyemo-dbaty-pro-chystotu-ta-poryadok-u-rajoni/",
+      "title": "Навіть у перервах між повітряними тривогами продовжуємо дбати про чистоту та порядок у районі.",
+      "sourceId": "dnipro",
+      "sourceName": "КП УЗН Дніпровського району",
+      "sourceDomain": "dnipro.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-01T07:38:43.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/11088e08c81c.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-07T16:22:02.699Z"
+    },
+    {
       "urlKey": "theconversation.com/how-a-quarry-saved-an-indiana-city-from-flooding-the-freak-event-is-a-model-for-future-flood-control-296126",
       "url": "https://theconversation.com/how-a-quarry-saved-an-indiana-city-from-flooding-the-freak-event-is-a-model-for-future-flood-control-296126",
       "title": "How a quarry saved an Indiana city from flooding – the freak event is a model for future flood control",
@@ -123,6 +198,21 @@
       "imagePath": "media/feed/253b34858e34.webp",
       "via": "tag",
       "fetchedAt": "2026-11-30T16:14:38.498Z"
+    },
+    {
+      "urlKey": "dnipro.kyivzelenbud.com/news/remontuyemo-dytyachyj-majdanchyk-u-parku-peremoga",
+      "url": "https://dnipro.kyivzelenbud.com/news/remontuyemo-dytyachyj-majdanchyk-u-parku-peremoga/",
+      "title": "🛠️ Ремонтуємо дитячий майданчик у парку «Перемога»!",
+      "sourceId": "dnipro",
+      "sourceName": "КП УЗН Дніпровського району",
+      "sourceDomain": "dnipro.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-11-30T07:40:38.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/2b34e9428f65.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-07T16:22:02.699Z"
     },
     {
       "urlKey": "dnipro.kyivzelenbud.com/news/20-sosen-zvychajnyh-u-parku-za-kinoteatrom-dnipro",
@@ -4130,7 +4220,7 @@
       "fetchedAt": "2026-11-20T08:48:40.822Z"
     }
   ],
-  "fetchedAt": "2026-12-04T19:26:42.606Z",
-  "lastSuccessAt": "2026-12-04T19:26:42.606Z",
+  "fetchedAt": "2026-12-07T16:22:02.699Z",
+  "lastSuccessAt": "2026-12-07T16:22:02.699Z",
   "sourceErrors": []
 }

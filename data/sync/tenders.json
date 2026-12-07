@@ -1,9 +1,31 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T05:36:25.156Z",
+  "generatedAt": "2026-12-07T16:22:02.699Z",
   "source": "sync",
   "state": "data",
   "items": [
+    {
+      "tenderID": "UA-2026-12-07-010727-a",
+      "title": "Акумуляторні батареї джерел безперебійного живлення",
+      "status": "complete",
+      "amount": 19500,
+      "currency": "UAH",
+      "vatIncluded": false,
+      "datePublished": "2026-12-07",
+      "tenderEndDate": null,
+      "url": "https://prozorro.gov.ua/tender/UA-2026-12-07-010727-a"
+    },
+    {
+      "tenderID": "UA-2026-12-07-003660-a",
+      "title": "Вимір опору розтікання на основних заземлювачах і заземлювачах магістралей та устаткування; перевірка ізоляції силової та освітлювальної електромережі; перевірка опору петлі фаза-нуль; випробування електроінструменту та стаціонарного електрообладнання",
+      "status": "complete",
+      "amount": 19000,
+      "currency": "UAH",
+      "vatIncluded": true,
+      "datePublished": "2026-12-07",
+      "tenderEndDate": null,
+      "url": "https://prozorro.gov.ua/tender/UA-2026-12-07-003660-a"
+    },
     {
       "tenderID": "UA-2026-12-03-006872-a",
       "title": "Сантехнічне обладнання",
@@ -73,7 +95,7 @@
     {
       "tenderID": "UA-2026-11-26-015434-a",
       "title": "Дизельне пальне (у формі облікових карток–талонів)",
-      "status": "active.awarded",
+      "status": "complete",
       "amount": 1838650,
       "currency": "UAH",
       "vatIncluded": false,
@@ -201,31 +223,9 @@
       "datePublished": "2026-11-20",
       "tenderEndDate": null,
       "url": "https://prozorro.gov.ua/tender/UA-2026-11-20-005294-a"
-    },
-    {
-      "tenderID": "UA-2026-11-19-010207-a",
-      "title": "Засіб для очищення скла зимовий та аерозоль універсальний",
-      "status": "complete",
-      "amount": 30800.35,
-      "currency": "UAH",
-      "vatIncluded": true,
-      "datePublished": "2026-11-19",
-      "tenderEndDate": null,
-      "url": "https://prozorro.gov.ua/tender/UA-2026-11-19-010207-a"
-    },
-    {
-      "tenderID": "UA-2026-11-18-011315-a",
-      "title": "Картриджі",
-      "status": "complete",
-      "amount": 46320,
-      "currency": "UAH",
-      "vatIncluded": false,
-      "datePublished": "2026-11-18",
-      "tenderEndDate": null,
-      "url": "https://prozorro.gov.ua/tender/UA-2026-11-18-011315-a"
     }
   ],
-  "fetchedAt": "2026-12-04T05:36:25.156Z",
-  "lastSuccessAt": "2026-12-04T05:36:25.156Z",
+  "fetchedAt": "2026-12-07T16:22:02.699Z",
+  "lastSuccessAt": "2026-12-07T16:22:02.699Z",
   "sourceErrors": []
 }
