@@ -212,7 +212,9 @@ const organization = organizationJsonLd({
       добавлял бы к названиям карточек. Название блока получает сам раздел —
       им пользуется навигация с экранного диктора (ТЗ 11.3) */}
   <section class="section" aria-label={copy.sectionsLabel}>
-    <div class="grid grid--4">
+    {/* Карточек столько, сколько разделов на этом языке: у английской главной
+        их три — тогда ряд из трёх, без одинокой карточки в ряду (решение 077) */}
+    <div class={`grid ${SECTIONS.length === 3 ? 'grid--trio' : 'grid--4'}`}>
       {SECTIONS.map((item) => (
         <a class="card card--link" href={href(item.path)}>
           <span class="card__title">{item.title}</span>

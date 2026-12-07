@@ -27,8 +27,9 @@ export interface AboutCopy {
   leadersTitle: string;
   moreTitle: string;
   /**
-   * «Докладніше» — ссылки на украинские подразделы. На английской странице
-   * пусто: подразделы не переводятся (ТЗ 4.13), блок не выводится.
+   * «Докладніше» — ссылки на подразделы (ТЗ 4.2, п. 5). Пути без языка:
+   * страница ставит префикс сама и не выводит ссылку, у которой в сборке
+   * нет страницы на этом языке (английские «Jobs» — только при вакансиях).
    */
   more: readonly { path: string; label: string; text: string }[];
 }
@@ -104,6 +105,22 @@ export const ABOUT_COPY: PageCopy<AboutCopy> = {
     legalBasisTitle: 'Legal basis',
     leadersTitle: 'Management',
     moreTitle: 'More',
-    more: [],
+    more: [
+      {
+        path: '/about/public-info/',
+        label: 'Public information',
+        text: '— documents of the enterprise and the information it publishes by law.',
+      },
+      {
+        path: '/tenders/',
+        label: 'Procurement',
+        text: '— our procurement in the Prozorro system.',
+      },
+      {
+        path: '/jobs/',
+        label: 'Jobs',
+        text: '— open vacancies and the HR department phone number.',
+      },
+    ],
   },
 };

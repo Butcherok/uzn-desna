@@ -113,6 +113,8 @@ main > :last-child { margin-bottom: 0; }
   .grid--2 { grid-template-columns: repeat(2, 1fr); }
   .grid--3 { grid-template-columns: repeat(2, 1fr); }
   .grid--4 { grid-template-columns: repeat(2, 1fr); }
+  /* Ровно три карточки — сразу тремя в ряд: без одинокой во втором ряду (решение 077) */
+  .grid--trio { grid-template-columns: repeat(3, 1fr); }
 }
 @media (min-width: 64em) {
   .grid--3 { grid-template-columns: repeat(3, 1fr); }
@@ -602,8 +604,18 @@ button.pill__item { cursor: pointer; }
   border-left: var(--bw-mark) solid var(--c-mid);
   padding-left: var(--s-3);
 }
-.nav__sub { list-style: none; margin: 0; padding-left: var(--s-4); }
+/* Подпункты до 1024 px — вложенный список панели меню (решение 077). Список
+   размечен `popover` ради выпадающего вида на ПК; здесь стиль автора снимает
+   скрытие закрытого `popover` из таблицы браузера и его рамку, как у
+   `#site-nav` от 1024 px. Кнопка-раскрывашка до 1024 px не нужна. */
+.nav__sub, .nav__sub[popover] {
+  display: block; position: static; inset: auto;
+  width: auto; height: auto; margin: 0; overflow: visible;
+  list-style: none; padding: 0 0 0 var(--s-4);
+  background: none; color: inherit; border: 0;
+}
 .nav__sub a { font-weight: 400; }
+.nav__more { display: none; }
 
 /* От 1024 px меню — обычный ряд. Браузер держит закрытый popover скрытым
    (`display: none` в своей таблице стилей), поэтому стиль автора задаёт
@@ -660,7 +672,51 @@ button.pill__item { cursor: pointer; }
     padding-left: 0;
     border-bottom-color: var(--c-mid);
   }
-  .nav__sub { display: none; }
+  /* Выпадающие подпункты (решение 077, ТЗ 3.1). Пункт и кнопка-раскрывашка
+     44×44 — одна группа без зазора; стрелка в открытом состоянии смотрит вверх. */
+  .nav__parent { display: flex; align-items: center; anchor-name: --nav-parent; }
+  .nav__more {
+    display: flex; align-items: center; justify-content: center;
+    width: var(--tap); height: var(--tap); padding: 0;
+    background: none; border: 0; border-radius: var(--r-sm);
+    color: var(--c-ink); cursor: pointer;
+  }
+  .nav__more:hover { background: var(--c-pale); }
+  .nav__more svg { width: 1rem; height: 1rem; }
+  .nav__parent:has(.nav__sub:popover-open) .nav__more svg { rotate: 180deg; }
+  /* Открыта страница-подпункт: пункт-родитель — той же полоской снизу, что
+     текущий пункт, но без насыщенности 700 и без `aria-current`: текущая
+     страница — та, что в списке. */
+  .nav__list > li > a.nav__link--section { border-bottom-color: var(--c-mid); }
+  /* Кнопка-раскрывашка забирает у ряда 44 px: на 1024–1279 px украинские
+     пункты при прежнем зазоре 20 px переносились в две строки. Зазор 16 px
+     даёт запас около 8 px; от 1280 px — прежние 20 px. */
+  @media (max-width: 79.999em) {
+    .nav__list[popover] { gap: var(--s-4); }
+  }
+  .nav__sub[popover]:not(:popover-open) { display: none; }
+  .nav__sub[popover]:popover-open {
+    position: fixed;
+    position-anchor: --nav-parent;
+    top: anchor(bottom); left: anchor(left); right: auto; bottom: auto;
+    /* Пункт высотой 44 px стоит по центру полосы: отступ ставит верх списка
+       на нижний край шапки */
+    margin: calc((var(--h-header) - var(--tap)) / 2) 0 0;
+    position-try-fallbacks: flip-inline;
+    min-width: 14rem; max-width: calc(100vw - 2 * var(--gutter));
+    max-height: calc(100dvh - var(--h-header) - var(--s-4)); overflow-y: auto;
+    padding: var(--s-1) 0;
+    background: var(--c-surface); color: var(--c-ink);
+    border: var(--bw) solid var(--c-line); border-radius: var(--r-sm);
+    box-shadow: var(--shadow-float);
+  }
+  .nav__sub a, .nav__sub span[aria-current] { padding-inline: var(--s-4); }
+  .nav__sub li:last-child > a, .nav__sub li:last-child > span[aria-current] { border-bottom: 0; }
+  /* Без CSS anchor positioning — под шапкой у правого края; скрипт шапки
+     ставит список под пункт по его положению */
+  @supports not (position-area: bottom) {
+    .nav__sub[popover]:popover-open { top: var(--h-header); left: auto; right: var(--gutter); margin: 0; }
+  }
 }
 
 /* ---------- Подвал (ТЗ 3.1) ---------- */
