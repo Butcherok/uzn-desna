@@ -207,7 +207,10 @@ main p a { overflow-wrap: break-word; }
 /* ---------- Карточка (общая основа) ---------- */
 .card {
   background: var(--c-surface);
-  border: var(--bw) solid var(--c-line);
+  /* Нижний уровень шкалы теней; в тёмной теме и в системных цветах карточку
+     отделяет граница (решение 079) */
+  border: var(--bw) solid var(--card-edge);
+  box-shadow: var(--shadow-1);
   border-radius: var(--r-md);
   padding: var(--card-pad);
   display: flex; flex-direction: column; gap: var(--s-3);
@@ -374,7 +377,16 @@ main p a { overflow-wrap: break-word; }
 .site-header {
   position: sticky; top: 0; z-index: 10;
   background: var(--c-bg); border-bottom: var(--bw) solid var(--c-line);
+  /* Объём шапки (решение 079): без скрипта — лёгкая постоянная тень. Скрипт
+     шапки ставит `data-raised` по точке-маркеру в начале страницы: наверху
+     тени нет, при прокрутке — средний уровень и, в тёмной теме, поверхность
+     светлее страницы. Размытия фона нет. */
+  box-shadow: var(--shadow-1);
 }
+.site-header[data-raised="false"] { box-shadow: none; }
+.site-header[data-raised="true"] { box-shadow: var(--shadow-2); background: var(--header-raised-bg); }
+/* Маркер прокрутки: 1 px в самом начале страницы, вне потока */
+.scroll-marker { position: absolute; top: 0; left: 0; width: 1px; height: 1px; pointer-events: none; }
 .site-header__bar {
   display: flex; align-items: center; justify-content: space-between; gap: var(--s-3);
   min-height: var(--h-header);
@@ -752,7 +764,10 @@ button.pill__item { cursor: pointer; }
 
 /* ---------- Подвал (ТЗ 3.1) ---------- */
 .site-footer {
-  background: var(--c-deep); color: var(--c-bg);
+  /* Фон — свой токен (решение 079): в тёмной теме подвал темнее страницы,
+     остальные значения подвала — светлый набор (tokens.css) */
+  background: var(--c-foot); color: var(--c-bg);
+  border-top: var(--foot-edge);
   padding-block: var(--s-8);
   font-size: var(--fs-caption);
   /* Общий контур фокуса — --c-ink; на заливке подвала он даёт 1,36:1 и не
@@ -791,30 +806,12 @@ button.pill__item { cursor: pointer; }
 @media (min-width: 64em) { .site-footer__grid { grid-template-columns: repeat(3, 1fr); } }
 
 /* ---------- Первый экран главной (ТЗ 4.1, дизайн-система 7а) ---------- */
-/* Правка 26.11.2026 (решение 051): название и девиз — над рисунком, на фоне
-   страницы; панели под рисунком и кнопки нет. */
-.hero__head { margin-bottom: var(--stack); }
-.hero__title { margin: 0 0 var(--s-2); }
-/* Девиз — подзаголовок: размер h3, обычное начертание. Не заголовок —
-   заголовок на странице один (7а). */
-.hero__slogan {
-  margin: 0;
-  max-width: none;
-  font-family: var(--f-head);
-  font-size: var(--fs-h3);
-  font-weight: 400;
-  line-height: var(--lh-head);
-  color: var(--c-deep);
-  text-wrap: balance;
-}
-
-/* Рисунок и предметы в одной коробке шириной с полосу содержимого.
-   `isolation` замыкает слои внутри: предметы под рисунком, но над фоном. */
-.hero__media { position: relative; isolation: isolate; }
+/* Правка 07.12.2026 (решение 079): название — только в шапке, `h1` скрыт
+   визуально (`.vh`); лозунг — текстом поверх неба баннера. Боковых предметов
+   нет. */
+.hero__media { position: relative; }
 
 .hero__pic {
-  position: relative;
-  z-index: 1;
   display: block;
   width: 100%;
   height: auto;
@@ -822,9 +819,8 @@ button.pill__item { cursor: pointer; }
   object-fit: cover;
   object-position: center;
   border-radius: var(--r-lg);
-  /* Тень отделяет рисунок от предметов за ним (концепт). Тень в прокрутку
-     не входит: горизонтальной прокрутки не даёт. */
-  box-shadow: var(--hero-pic-shadow);
+  /* Верхний уровень шкалы теней (раздел 5а) */
+  box-shadow: var(--shadow-3);
   /* Пока рисунка нет, первый экран показывается на фоне цвета палитры
      (ТЗ 4.1, «При отсутствии данных») */
   background: var(--c-mint);
@@ -833,46 +829,49 @@ button.pill__item { cursor: pointer; }
 /* 16:9 — кадр исходника целиком: виден передний план парка (было 21:9). */
 @media (min-width: 64em) { .hero__pic { aspect-ratio: 16 / 9; } }
 
-/* Предметы привязаны к рисунку, а не к окну: стоят на его нижней кромке и
-   выглядывают из-за боковых краёв на --prop-show, остальное спрятано за
-   рисунком. Наружу выходит только --prop-show, и пороги подобраны так, что
-   это меньше поля страницы даже с полосой прокрутки 17 px — поэтому полоса
-   шириной в окно (`100vw`) не нужна и горизонтальной прокрутки нет. */
-.hero__props { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-.hero__aside {
+/* Лозунг — на небе, по центру. Цвет букв — `--c-ink` своей темы; под текстом
+   мягкий градиент цвета неба кадра: не слабее 0,55 под всеми строками и
+   сходит на нет за 2,5 строки ниже текста. Поэтому контраст не зависит от
+   длины лозунга и от того, что нарисовано на небе: `contrast:check` сверяет
+   верхние 30 % обоих кадров с этой подложкой (решение 079). Лозунг —
+   не заголовок: заголовок на странице один. */
+.hero__slogan {
   position: absolute;
-  bottom: 0;
-  height: auto;
-  display: none;
-  width: var(--prop-w);
-  filter: var(--hero-aside-filter);
+  inset: 0 0 auto;
+  margin: 0;
+  max-width: none;
+  padding: var(--s-4) var(--s-4) 2.5em;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  background: linear-gradient(
+    to bottom,
+    rgb(var(--hero-veil) / 0.8),
+    rgb(var(--hero-veil) / 0.55) calc(100% - 2.5em),
+    rgb(var(--hero-veil) / 0)
+  );
+  font-family: var(--f-head);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: var(--lh-head);
+  text-align: center;
+  text-wrap: balance;
+  color: var(--c-ink);
 }
-.hero__aside--bin { left: calc(-1 * var(--prop-show)); }
-.hero__aside--planter { right: calc(-1 * var(--prop-show)); z-index: 1; }
-/* Куст — за вазоном и дальше от рисунка: правый край на --prop-show + 90 px
-   снаружи, левый заходит за вазон. */
-.hero__aside--plants { right: calc(-1 * (var(--prop-show) + 90px)); }
-
-/* Пороги — те же, что у `<source media>` в index.astro. Поле страницы при
-   полосе прокрутки 17 px: 1280 — 63 px, 1440 — 143, 1700 — 273. */
-@media (min-width: 80em) {
-  .hero__media { --prop-w: 100px; --prop-show: 56px; }
-  .hero__aside--bin, .hero__aside--planter { display: block; }
+@media (min-width: 37.5em) {
+  .hero__slogan { padding: var(--s-6) var(--s-8) 2.5em; font-size: var(--fs-h3); }
 }
-@media (min-width: 90em) {
-  .hero__media { --prop-w: 140px; --prop-show: 84px; }
+@media (min-width: 64em) {
+  .hero__slogan { padding: var(--s-10) var(--s-16) 2.5em; font-size: var(--fs-h2); }
 }
-/* 165 px — половина исходных 330 px, честная плотность 2. */
-@media (min-width: 106.25em) {
-  .hero__media { --prop-w: 165px; --prop-show: 100px; }
-  .hero__aside--plants { display: block; }
+/* Вузький режим великого тексту (розділ 5, п. 9): лозунг не помещается на
+   небе — он над баннером, на фоне страницы */
+@media (max-width: 17.99em) {
+  .hero__slogan {
+    position: static;
+    padding: 0 0 var(--stack);
+    background: none;
+    text-align: start;
+  }
 }
-
-/* Предметы нарисованы при дневном свете. В тёмной теме они гасятся фильтром:
-   это дешевле трёх ночных файлов и отменяется одной строкой (решение 020).
-   Фильтр меняет только цвет и ничего не двигает. Значения тени и фильтра —
-   токены `--hero-pic-shadow` и `--hero-aside-filter` в наборах темы
-   (tokens.css): тема бывает и по системе, и по выбору кнопкой (решение 058). */
 
 /* ---------- Карточка-ссылка: вся карточка — цель нажатия ---------- */
 .card--link {
@@ -880,7 +879,7 @@ button.pill__item { cursor: pointer; }
   text-decoration: none;
   gap: var(--s-2);
 }
-.card--link:hover { background: var(--c-pale); color: var(--c-ink); border-color: var(--c-border); }
+.card--link:hover { background: var(--c-pale); color: var(--c-ink); border-color: var(--c-border); box-shadow: var(--shadow-2); }
 .card--link .card__title { color: var(--c-mid); text-decoration: underline; text-underline-offset: var(--bw-mark); }
 .card--link:hover .card__title { color: var(--c-ink); }
 

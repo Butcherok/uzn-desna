@@ -17,8 +17,19 @@
  *
  * Тема по выбору кнопкой (решение 058) — те же наборы вторым правилом;
  * шаг сверяет, что копии совпадают.
+ *
+ * Подвал (решение 079): фон — свой токен `--c-foot`, в тёмной теме темнее
+ * страницы; цвета текста в нём — светлый набор. Его пары считаются против
+ * `--c-foot` каждого набора.
+ *
+ * Лозунг на баннере (решение 079; ТЗ 4.1): буквы `--c-ink` своей темы на
+ * кадре под подложкой `--hero-veil` с непрозрачностью 0,55 — столько её под
+ * любой строкой лозунга. Проверяются все пиксели верхних 30 % кадра на всю
+ * ширину: ниже лозунг не опускается ни на одной ширине. Заменили баннер —
+ * шаг пересчитает сам.
  */
 import { readFile } from 'node:fs/promises';
+import sharp from 'sharp';
 
 const TOKENS = 'site/src/styles/tokens.css';
 const TEXT = 4.5;
@@ -140,6 +151,13 @@ const twins = [
   ['тёмная', darkBlock, pickedDark],
   ['контраст тёмн', moreDarkBlock, pickedMoreDark],
 ];
+/** Пары подвала против его фона `--c-foot`; подложка языка в подвале не бывает */
+const FOOT = DEEP_SURFACE.filter(([, bg]) => bg === 'deep').map(([fg, , min, where]) => [
+  fg,
+  'foot',
+  min,
+  where,
+]);
 const stricter = (pairs) => pairs.map(([fg, bg, min, where]) => [fg, bg, MORE[min], where]);
 
 let failed = 0;
@@ -172,6 +190,42 @@ check('тёмная', dark, PAGE);
 check('контраст свет', moreLight, stricter(PAGE));
 check('контраст свет', moreLightFooter, stricter(DEEP_SURFACE));
 check('контраст тёмн', moreDark, stricter(PAGE));
+check('тёмная', { ...light, foot: dark.foot }, FOOT);
+check('контраст тёмн', { ...moreLightFooter, foot: moreDark.foot }, stricter(FOOT));
+
+/** Лозунг на баннере: доля высоты кадра под лозунгом и непрозрачность подложки */
+const SLOGAN_BAND = 0.3;
+const VEIL_ALPHA = 0.55;
+const veils = [...css.matchAll(/--hero-veil:\s*(\d+)\s+(\d+)\s+(\d+)\s*;/g)].map((m) =>
+  m.slice(1, 4).map(Number),
+);
+const hex = (rgb) => `#${rgb.map((c) => Math.round(c).toString(16).padStart(2, '0')).join('')}`;
+const frames = [
+  ['дневной кадр', 'media/banner/banner-day.png', light.ink, veils[0]],
+  ['ночной кадр', 'media/banner/banner-night.png', dark.ink, veils[1]],
+];
+for (const [name, file, ink, veil] of frames) {
+  if (!veil) {
+    console.error(`✗ ${name}: в ${TOKENS} нет --hero-veil`);
+    failed += 1;
+    continue;
+  }
+  const { data, info } = await sharp(file)
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const rows = Math.round(info.height * SLOGAN_BAND);
+  let worst = Infinity;
+  for (let i = 0; i < rows * info.width * 3; i += 3) {
+    const px = [0, 1, 2].map((k) => data[i + k] * (1 - VEIL_ALPHA) + veil[k] * VEIL_ALPHA);
+    worst = Math.min(worst, ratio(ink, hex(px)));
+  }
+  const ok = worst >= TEXT;
+  if (!ok) failed += 1;
+  (ok ? console.log : console.error)(
+    `${ok ? '✓' : '✗'} лозунг        ${worst.toFixed(2).padStart(5)}:1 ≥ ${TEXT}  --c-ink на ${name}, худший пиксель верхних ${SLOGAN_BAND * 100} %`,
+  );
+}
 
 if (failed) {
   console.error(`\ncontrast:check: ${failed} пар(ы) ниже порога`);
