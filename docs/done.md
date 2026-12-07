@@ -145,3 +145,4 @@
 - `fix/nav-desktop-en` (решения 076, 077): выпадающие подпункты в шапке от 1024 px, «More» в английской «About», три карточки на `/en/` в ряд; QA 15 перепроверен — `docs/checks/2026-12-07-fix-nav-desktop-en.md`.
 - `fix/nav-desktop-en` прогнан вживую на Pages 07.12.2026 — `docs/checks/2026-12-07-fix-nav-desktop-en.md`, «Живьём».
 - `fix/mobile-menu` (решения 076, 078): затемнение под мобильным меню — кнопка «закрыть» внутри меню, нажатие вне только закрывает (без JavaScript), прокрутка страницы заблокирована, шапка не затемнена — `docs/checks/2026-12-07-fix-mobile-menu.md`.
+- `fix/mobile-menu` прогнан вживую на Pages и проверен Заказчиком в Safari и Firefox 07.12.2026 — `docs/checks/2026-12-07-fix-mobile-menu.md`, «Живьём».
