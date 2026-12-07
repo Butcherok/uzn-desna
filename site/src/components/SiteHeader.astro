@@ -11,6 +11,9 @@
  * Значок вкладки `site/public/favicon.svg` — тот же рисунок, форма Д2:
  * увеличен в 16/15, круг там занимает весь квадрат. Правки держать парой.
  *
+ * Затемнение под открытым меню (решение 078): нажатие вне меню только закрывает
+ * его, страница под ним не прокручивается — тоже без JavaScript.
+ *
  * Язык и тема (решение 058). До 1024 px в полосе: бренд, «монетка» языка,
  * кнопка меню; тема — первой строкой панели меню. От 1024 px: бренд, пункты
  * меню, «таблетки» языка и темы. Каждый переключатель выведен в двух местах,
@@ -114,60 +117,76 @@ const href = (path: string): string => withBase(localizedPath(path, lang));
         </svg>
       </button>
 
-      <ul class="nav__list" id="site-nav" popover>
-        <li class="theme-row">
-          <ThemeSwitch lang={lang} variant="menu" />
-        </li>
-        {nav.map((item, index) => (
-          <li class:list={{ nav__parent: item.children !== undefined }}>
-            {isCurrent(item.path) ? (
-              <span aria-current="page">{item.label}</span>
-            ) : (
-              <a href={href(item.path)} class:list={{ 'nav__link--section': inSection(item) }}>
-                {item.label}
-              </a>
-            )}
-            {item.children && (
-              <button
-                class="nav__more"
-                type="button"
-                popovertarget={`site-nav-sub-${index}`}
-                aria-label={`${ui.subMenuButton}: ${item.label}`}
-              >
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 16 16"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path
-                    d="M3.5 6l4.5 4.5L12.5 6"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  ></path>
-                </svg>
-              </button>
-            )}
-            {item.children && (
-              <ul class="nav__sub" id={`site-nav-sub-${index}`} popover>
-                {item.children.map((child) => (
-                  <li>
-                    {isCurrent(child.path) ? (
-                      <span aria-current="page">{child.label}</span>
-                    ) : (
-                      <a href={href(child.path)}>{child.label}</a>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            )}
+      {/* Панель меню до 1024 px (решения 010, 078): список и под ним затемнение
+          страницы. Затемнение — кнопка «закрыть» того же `popover`: нажатие вне
+          меню попадает в неё, только закрывает меню и не срабатывает на элементе
+          под ним — без JavaScript. От 1024 px обёртка в раскладке не участвует. */}
+      <div class="nav__panel" id="site-nav" popover>
+        <ul class="nav__list">
+          <li class="theme-row">
+            <ThemeSwitch lang={lang} variant="menu" />
           </li>
-        ))}
-      </ul>
+          {nav.map((item, index) => (
+            <li class:list={{ nav__parent: item.children !== undefined }}>
+              {isCurrent(item.path) ? (
+                <span aria-current="page">{item.label}</span>
+              ) : (
+                <a href={href(item.path)} class:list={{ 'nav__link--section': inSection(item) }}>
+                  {item.label}
+                </a>
+              )}
+              {item.children && (
+                <button
+                  class="nav__more"
+                  type="button"
+                  popovertarget={`site-nav-sub-${index}`}
+                  aria-label={`${ui.subMenuButton}: ${item.label}`}
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M3.5 6l4.5 4.5L12.5 6"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    ></path>
+                  </svg>
+                </button>
+              )}
+              {item.children && (
+                <ul class="nav__sub" id={`site-nav-sub-${index}`} popover>
+                  {item.children.map((child) => (
+                    <li>
+                      {isCurrent(child.path) ? (
+                        <span aria-current="page">{child.label}</span>
+                      ) : (
+                        <a href={href(child.path)}>{child.label}</a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+        {/* Только для мыши и касания: вне порядка Tab и скрыта от чтения с экрана —
+          с клавиатуры меню закрывают `Esc` и кнопка меню (ТЗ 3.1) */}
+        <button
+          class="nav__scrim"
+          type="button"
+          popovertarget="site-nav"
+          popovertargetaction="hide"
+          tabindex="-1"
+          aria-hidden="true"
+        ></button>
+      </div>
     </nav>
 
     {/* От 1024 px — стопка из двух низких «таблеток» (решение 062) */}
@@ -213,4 +232,10 @@ const href = (path: string): string => withBase(localizedPath(path, lang));
       if (!wide.matches && isOpen()) sub.hidePopover();
     });
   }
+  // Окно расширили до ряда при открытом мобильном меню — меню закрыть, иначе
+  // блокировка прокрутки страницы (решение 078) осталась бы включённой
+  const panel = document.getElementById('site-nav');
+  wide.addEventListener('change', () => {
+    if (wide.matches && panel?.matches(':popover-open')) panel.hidePopover();
+  });
 </script>
