@@ -58,6 +58,8 @@ export interface UiStrings {
     updated: string;
     accessibility: string;
     developer: string;
+    /** Неприметная ссылка на страницу-будильник `/admin/` (ТЗ 3.1, подвал, п. 5) */
+    editorLogin: string;
   };
 }
 
@@ -105,6 +107,7 @@ export const UI: Record<Lang, UiStrings> = {
       updated: 'Оновлено',
       accessibility: 'Заява про доступність',
       developer: 'Розробка — S#RP',
+      editorLogin: 'Вхід для редакторів',
     },
   },
   en: {
@@ -153,6 +156,7 @@ export const UI: Record<Lang, UiStrings> = {
       updated: 'Updated',
       accessibility: 'Accessibility statement',
       developer: 'Website by S#RP',
+      editorLogin: 'Editor sign-in',
     },
   },
 };

@@ -4,6 +4,9 @@
 export const ADMIN_CONFIG = {
   /** API на том же адресе, что и админка (решение 036). */
   apiBase: '/api/v1',
+  /** Публичный сайт: ссылка «← На сайт» на странице входа (ТЗ 9.2, п. 1).
+   *  При переезде на свой домен меняется здесь. */
+  siteUrl: 'https://butcherok.github.io/uzn-desna/',
   /** Заголовок защиты от подделки запросов (ТЗ 8.2, п. 2). */
   csrfHeader: 'X-Requested-With',
   csrfValue: 'uzn-admin',

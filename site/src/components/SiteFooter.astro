@@ -127,6 +127,12 @@ const year = new Intl.DateTimeFormat('en', { ...KYIV, year: 'numeric' }).format(
           {ui.footer.accessibility}
         </a>
       </p>
+      {/* Не последней: в правом нижнем углу её закрывала бы кнопка «Нагору». */}
+      <p>
+        <a class="site-footer__quiet" href={withBase('/admin/')} hreflang={ukHref}>
+          {ui.footer.editorLogin}
+        </a>
+      </p>
       <p>{ui.footer.developer}</p>
     </div>
   </div>
