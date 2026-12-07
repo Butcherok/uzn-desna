@@ -23,6 +23,8 @@ export interface UiStrings {
   toTop: string;
   navLabel: string;
   menuButton: string;
+  /** Кнопка-раскрывашка подпунктов в шапке от 1024 px: «<это>: <пункт>» (решение 077) */
+  subMenuButton: string;
   crumbsLabel: string;
   /** Подпись блока переключателя языка */
   langNav: string;
@@ -69,6 +71,7 @@ export const UI: Record<Lang, UiStrings> = {
     toTop: 'Нагору',
     navLabel: 'Розділи сайту',
     menuButton: 'Меню розділів',
+    subMenuButton: 'Розділи',
     crumbsLabel: 'Ви тут',
     langNav: 'Мова сайту',
     langLink: 'українська версія',
@@ -113,6 +116,7 @@ export const UI: Record<Lang, UiStrings> = {
     toTop: 'Back to top',
     navLabel: 'Site sections',
     menuButton: 'Sections menu',
+    subMenuButton: 'Sections',
     crumbsLabel: 'You are here',
     langNav: 'Site language',
     langLink: 'English version',

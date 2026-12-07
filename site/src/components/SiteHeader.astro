@@ -16,6 +16,13 @@
  * меню, «таблетки» языка и темы. Каждый переключатель выведен в двух местах,
  * виден один по ширине экрана: порядок в разметке совпадает с видимым на
  * обеих ширинах, и обход с клавиатуры идёт слева направо.
+ *
+ * Подпункты (решение 077, ТЗ 3.1). До 1024 px — вложенным списком в панели
+ * меню. От 1024 px — выпадающим списком: рядом с пунктом кнопка-раскрывашка
+ * с `popovertarget`, сам список — `popover`. Открытие, `Esc`, нажатие вне
+ * списка, возврат фокуса на кнопку и `aria-expanded` делает браузер, без
+ * JavaScript; скрипт ниже только закрывает список при уходе фокуса и ставит
+ * его под пункт там, где нет CSS anchor positioning.
  */
 import { NAV, withBase, type NavItem } from '../config/site';
 import { englishNav } from '../i18n/availability';
@@ -35,6 +42,9 @@ interface Props {
 const { currentPath, lang = 'uk' } = Astro.props;
 const ui = UI[lang];
 const isCurrent = (path: string): boolean => path === currentPath;
+/** Открыта страница-подпункт этого пункта: в ряду на ПК пункт помечается полоской */
+const inSection = (item: NavItem): boolean =>
+  (item.children ?? []).some((child) => isCurrent(child.path));
 
 /**
  * Меню (решения 056, 063). Английское — то же дерево, что украинское, но
@@ -108,15 +118,42 @@ const href = (path: string): string => withBase(localizedPath(path, lang));
         <li class="theme-row">
           <ThemeSwitch lang={lang} variant="menu" />
         </li>
-        {nav.map((item) => (
-          <li>
+        {nav.map((item, index) => (
+          <li class:list={{ nav__parent: item.children !== undefined }}>
             {isCurrent(item.path) ? (
               <span aria-current="page">{item.label}</span>
             ) : (
-              <a href={href(item.path)}>{item.label}</a>
+              <a href={href(item.path)} class:list={{ 'nav__link--section': inSection(item) }}>
+                {item.label}
+              </a>
             )}
             {item.children && (
-              <ul class="nav__sub">
+              <button
+                class="nav__more"
+                type="button"
+                popovertarget={`site-nav-sub-${index}`}
+                aria-label={`${ui.subMenuButton}: ${item.label}`}
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M3.5 6l4.5 4.5L12.5 6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </svg>
+              </button>
+            )}
+            {item.children && (
+              <ul class="nav__sub" id={`site-nav-sub-${index}`} popover>
                 {item.children.map((child) => (
                   <li>
                     {isCurrent(child.path) ? (
@@ -140,3 +177,40 @@ const href = (path: string): string => withBase(localizedPath(path, lang));
     </div>
   </div>
 </header>
+
+<script>
+  // Выпадающие подпункты шапки от 1024 px (решение 077). Всё основное —
+  // нативный `popover`; здесь только то, чего браузер не делает сам.
+  const wide = window.matchMedia('(min-width: 64em)');
+  const anchored = CSS.supports('position-area: bottom');
+  for (const sub of document.querySelectorAll<HTMLElement>('.nav__sub[popover]')) {
+    const toggle = document.querySelector<HTMLButtonElement>(`[popovertarget="${sub.id}"]`);
+    const parent = sub.parentElement;
+    if (!toggle || !parent) continue;
+    const isOpen = (): boolean => sub.matches(':popover-open');
+    // Уход фокуса (ТЗ 3.1): фокус ушёл и не в список, и не на его кнопку.
+    // `relatedTarget` пуст, когда фокус уходит из окна или на пустое место, —
+    // нажатие вне списка закрывает его браузер, а уход в другое окно — не повод.
+    const closeOnLeave = (event: FocusEvent): void => {
+      const next = event.relatedTarget;
+      if (!isOpen() || !(next instanceof Node)) return;
+      if (next === toggle || sub.contains(next)) return;
+      sub.hidePopover();
+    };
+    sub.addEventListener('focusout', closeOnLeave);
+    toggle.addEventListener('focusout', closeOnLeave);
+    // Без CSS anchor positioning (Safari до 26, Firefox до 147) — под пункт
+    // по его положению; без скрипта там список прижат к правому краю.
+    if (!anchored) {
+      sub.addEventListener('beforetoggle', (event) => {
+        if ((event as ToggleEvent).newState !== 'open') return;
+        sub.style.left = `${parent.getBoundingClientRect().left}px`;
+        sub.style.right = 'auto';
+      });
+    }
+    // Окно сузили до мобильного меню при открытом списке — список закрыть
+    wide.addEventListener('change', () => {
+      if (!wide.matches && isOpen()) sub.hidePopover();
+    });
+  }
+</script>
