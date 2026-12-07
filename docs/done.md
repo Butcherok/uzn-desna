@@ -128,3 +128,9 @@
 ## `feat/indexing` — закрытие от индексации снято (03.12.2026)
 
 Решение руководства — журнал 13.3, решение 068, ТЗ 3.61. `INDEXING_ENABLED = true`; `robots.txt` и `sitemap.xml` после сборки из разметки (`site/src/domain/seo-files.ts`, 6 тестов); `seo:check` проверяет оба файла и английские «Новини»; Lighthouse меряет SEO. Сборка на данных `content-data` и `sync-data`: 100 страниц, в `sitemap.xml` 74 адреса (37 английских), «Новин» и 404 нет, `seo:check` зелёный после сокращения описания английских «Контактів».
+
+## Этап 9: ревью дизайна и QA (06–07.12.2026)
+
+- `docs/cleanup-findings-toc` слит (PR #124).
+- `docs/review-design` (решение 075, PR #125): ревью дизайна вслепую — `docs/checks/2026-12-06-review-design.md`.
+- `docs/review-qa` (решение 075): QA публичной части вслепую — `docs/checks/2026-12-07-review-qa.md`.
