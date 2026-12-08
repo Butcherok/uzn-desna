@@ -841,6 +841,9 @@ button.pill__item { cursor: pointer; }
 .site-footer__login svg {
   fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
 }
+/* Поля по бокам минус 10 px: зона 44 px заходит только на «·» своего и
+   следующего пункта, не на соседние ссылки (решение 081, п. 1). */
+.site-footer__bar a.site-footer__login { margin-inline: -10px; }
 .site-footer__bar a.site-footer__login:hover { color: var(--c-mint); }
 .site-footer__bar a.site-footer__login:focus-visible { outline-offset: -2px; }
 /* Телефон: снизу запас под кнопку «Нагору» (48 px у края экрана; Д 19) */
@@ -849,9 +852,18 @@ button.pill__item { cursor: pointer; }
   /* Правый край строки — под кнопкой «Нагору»: ссылка туда не попадает */
   .site-footer__bar { padding-right: 3.5rem; }
 }
+/* ПК: группы по краям (вариант A, решение 081). Справа запас под «Нагору»
+   считается от края окна: 5 rem от края экрана минус поле контейнера. У первого
+   пункта правой группы «·» нет — группы разнесены промежутком. */
 @media (min-width: 64em) {
-  .site-footer__bar { display: flex; flex-wrap: wrap; align-items: center; }
+  .site-footer__bar {
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; column-gap: var(--s-5);
+    padding-right: max(0px, calc(5rem - (100vw - 100%) / 2));
+  }
   .site-footer__bar .site-footer__row + .site-footer__row { margin-top: 0; margin-inline-start: 0; }
+  .site-footer__row + .site-footer__row > .site-footer__item:first-child { padding-inline-start: 0; text-indent: 0; }
+  .site-footer__row + .site-footer__row > .site-footer__item:first-child::before { content: none; }
 }
 .ext::after { content: "↗"; margin-left: 0.25em; font-size: 0.9em; }
 @media (min-width: 37.5em) { .site-footer__grid { grid-template-columns: repeat(2, 1fr); } }
