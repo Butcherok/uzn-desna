@@ -1316,9 +1316,10 @@ a.pager__link:hover { background: var(--c-pale); color: var(--c-ink); }
   padding: var(--s-2) var(--s-3); font-size: 1rem;
 }
 .zone-filter__list { gap: var(--s-2); }
-/* 320–359 px: три чипа в одну строку, 273 px из 273 (замер uk/en; решение 076,
-   Д 17; решение 081, п. 3). Цель по высоте остаётся 44 px. */
-@media (max-width: 22.49em) {
+/* 320–383 px: три чипа в одну строку, 273 px из 273 на 320 (замер uk/en;
+   решение 076, Д 17; решение 081, п. 3). Обычные чипы умещаются в строку с
+   384 px (uk; en — с 380). Цель по высоте остаётся 44 px. */
+@media (max-width: 23.99em) {
   .zone-filter__list { gap: 6px; flex-wrap: nowrap; }
   .zone-filter .btn { padding-inline: 6px; font-size: var(--fs-caption); }
   .zone-filter__count { margin-left: 3px; }
