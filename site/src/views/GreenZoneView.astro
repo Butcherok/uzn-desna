@@ -70,6 +70,9 @@ const slides = await Promise.all(
     };
   }),
 );
+// Одна левая кромка (решение 076, Д 8): название, строка под ним и текст
+// начинаются от левого края текущего кадра карусели.
+const edge = slides.length > 1 ? 'zone__edge' : 'zone__edge zone__edge--single';
 const { lead, rest } = splitDescription(pick(zone.description, lang) ?? '');
 const back = ZONE_FILTERS.find((f) => f.key === zone.kind) ?? ZONE_FILTERS[0]!;
 const summary = lead ? richPlainText(lead).slice(0, 150) : `${title}: ${address}.`;
@@ -98,10 +101,10 @@ const pageTitle =
       </span>
     </div>
   </nav>
-  <h1 class="zone__title" data-zone-title>
+  <h1 class:list={['zone__title', edge]} data-zone-title>
     {title}
   </h1>
-  <p class="zone__meta">
+  <p class:list={['zone__meta', edge]}>
     <span>{address}</span>
     {area && <span>{area}</span>}
     {zone.mapUrl && (
@@ -186,7 +189,7 @@ const pageTitle =
   )}
 
   {lead && (
-    <div class="zone__text">
+    <div class:list={['zone__text', edge]}>
       <Fragment set:html={renderStatic(RichText, { text: lead })} />
       {rest && (
         <details class="zone__more">

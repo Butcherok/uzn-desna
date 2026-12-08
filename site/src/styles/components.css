@@ -1138,10 +1138,22 @@ a.pager__link:hover { background: var(--c-pale); color: var(--c-ink); }
 .card--zone .card__meta { padding-top: var(--s-1); }
 .card__media--zone { aspect-ratio: 4 / 3; }
 
-.zone__title { text-align: center; }
+/* Страница объекта — одна левая кромка (решение 076, Д 8; заменяет название
+   по центру из решения 061): колонка той же ширины, что карусель, с полем,
+   равным отступу текущего кадра — 8 % ленты (13 % от 600 px) плюс поле слайда.
+   Одно фото и заглушка — колонка 800 px без поля. */
+.zone__edge {
+  box-sizing: border-box; max-width: 1000px; margin-inline: auto;
+  padding-inline: calc(min(1000px, 100%) * 0.08 + var(--s-1));
+}
+@media (min-width: 37.5em) {
+  .zone__edge { padding-inline: calc(min(1000px, 100%) * 0.13 + var(--s-1)); }
+}
+.zone__edge.zone__edge--single { max-width: 800px; padding-inline: 0; }
+.zone__title { text-align: start; }
 .zone__meta {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-1) var(--s-4);
-  margin: var(--s-2) auto var(--s-6); text-align: center; color: var(--c-deep);
+  display: flex; flex-wrap: wrap; justify-content: flex-start; gap: var(--s-1) var(--s-4);
+  margin-block: var(--s-2) var(--s-6); text-align: start; color: var(--c-deep);
 }
 
 .gallery { max-width: 800px; margin: 0 auto var(--s-6); }
@@ -1280,7 +1292,7 @@ a.pager__link:hover { background: var(--c-pale); color: var(--c-ink); }
 /* Повышенный контраст: тени сняты (токены), кнопку отделяет рамка */
 @media (prefers-contrast: more) { .to-top { border: var(--bw) solid var(--c-border); } }
 
-.zone__text { max-width: 72ch; margin-inline: auto; }
+
 .zone__more { margin-top: var(--s-3); }
 .zone__more > summary { list-style: none; width: fit-content; }
 .zone__more > summary::-webkit-details-marker { display: none; }
