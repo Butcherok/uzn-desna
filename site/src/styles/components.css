@@ -277,6 +277,14 @@ main p a { overflow-wrap: break-word; }
   font-size: var(--fs-caption);
 }
 .card__more { margin-left: auto; font-weight: 600; }
+/* Ссылки под карточкой ленты («Детальніше», машинный перевод) — 44 px зоны без
+   сдвига вёрстки: отступ растит зону, отрицательное поле возвращает строку
+   (как решение 073; решение 076, Д 21). */
+.card__actions > a {
+  display: inline-block;
+  padding-block: max(0px, (var(--tap) - var(--lh-body) * 1em) / 2);
+  margin-block: min(0px, (var(--lh-body) * 1em - var(--tap)) / 2);
+}
 
 /* Метка-признак: смысл передаётся словом, не цветом (ТЗ 11.3 п.10).
    Переноса-запрета здесь нет намеренно: с `white-space: nowrap` метка длиннее
@@ -787,26 +795,63 @@ button.pill__item { cursor: pointer; }
 /* Подпись-часы: на тёмном фоне подвала --c-deep не читается (ТЗ 11.3 п.1) */
 .site-footer .tel__hint { color: var(--c-sand); }
 .site-footer__grid { display: grid; gap: var(--s-6); grid-template-columns: 1fr; }
-/* Нижняя полоса подвала (решение 050): ©, дата обновления, разработчик.
-   На телефоне — столбиком, с 600 px — строкой по краям. */
+/* Ссылки колонок подвала — не ниже 24 px (решение 076, Д 20): отступ растит
+   зону, отрицательное поле возвращает строку, вёрстка не сдвигается. */
+.site-footer__grid a:not(.tel) {
+  display: inline-block;
+  padding-block: max(0px, (1.5rem - var(--lh-body) * 1em) / 2);
+  margin-block: min(0px, (var(--lh-body) * 1em - 1.5rem) / 2);
+}
+/* Почта подвала — отдельная цель: 44 px высоты (решение 076, Д 20) */
+.site-footer__grid .site-footer__mail a {
+  padding-block: max(0px, (var(--tap) - var(--lh-body) * 1em) / 2);
+  margin-block: min(0px, (var(--lh-body) * 1em - var(--tap)) / 2);
+}
+/* Нижняя полоса подвала (решения 050, 080): две группы — «© · Оновлено» и
+   «Заява · вход · Сайт»; с 64em — одной строкой. Каждый пункт начинается с «·»
+   шириной --sep; ряд сдвинут влево на ту же ширину, а полоса срезает всё левее
+   своего края (запас 6 px — под контур фокуса). Точка в начале строки, в том
+   числе после переноса, попадает в срез. */
 .site-footer__bar {
-  display: flex; flex-direction: column; gap: var(--s-2);
-  margin-top: var(--s-8); padding-top: var(--s-6);
+  --sep: 1.2em;
+  margin-top: var(--s-6); padding-top: var(--s-4);
   border-top: var(--bw) solid var(--c-olive);
   color: var(--c-sand);
+  clip-path: inset(-8px -8px -8px -6px);
 }
-.site-footer__bar p { margin: 0; max-width: none; }
-/* Ссылка полосы — отдельная цель, не слово в предложении: 44 px высоты */
-.site-footer__bar a { display: inline-flex; align-items: center; min-height: var(--tap); }
-/* «Вхід для редакторів» (ТЗ 3.1, подвал, п. 5): неприметная — цветом текста
-   полосы, подчёркивание остаётся, чтобы ссылка читалась ссылкой. */
-.site-footer__bar a.site-footer__quiet { color: inherit; font-weight: 400; }
-.site-footer__bar a.site-footer__quiet:hover { color: var(--c-mint); }
+.site-footer__bar .site-footer__row {
+  display: flex; flex-wrap: wrap; align-items: center; row-gap: var(--s-2);
+  margin: 0; margin-inline-start: calc(-1 * var(--sep)); max-width: none;
+}
+.site-footer__bar .site-footer__row + .site-footer__row { margin-top: var(--s-2); }
+/* Пункт — обычный текст: при крупном шрифте переносится по словам. Висячий
+   отступ: «·» стоит в первой строке левее текста, продолжение пункта
+   начинается от края полосы и не попадает в срез. */
+.site-footer__item { max-width: 100%; padding-inline-start: var(--sep); text-indent: calc(-1 * var(--sep)); }
+.site-footer__item::before { content: "·"; display: inline-block; width: var(--sep); text-align: center; text-indent: 0; }
+/* Ссылки полосы — не ниже 24 px (ТЗ 11.1, п. 4; решение 076, Д 20) */
+.site-footer__bar a { display: inline-flex; align-items: center; min-height: 1.5rem; vertical-align: middle; text-indent: 0; }
+/* Вход для редакторов (ТЗ 3.1, подвал, п. 5): значок-замок цветом текста
+   полосы, зона 44×44 без наложения на соседей; от соседних целей не меньше
+   8 px (WCAG 2.5.5). Строка с ним выше остальных на 20 px — это его зона. */
+.site-footer__bar a.site-footer__login {
+  justify-content: center; width: var(--tap); height: var(--tap);
+  border-radius: var(--r-md); color: inherit;
+}
+.site-footer__login svg {
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.site-footer__bar a.site-footer__login:hover { color: var(--c-mint); }
+.site-footer__bar a.site-footer__login:focus-visible { outline-offset: -2px; }
+/* Телефон: снизу запас под кнопку «Нагору» (48 px у края экрана; Д 19) */
+@media (max-width: 37.49em) { .site-footer { padding-bottom: 5rem; } }
 @media (min-width: 37.5em) {
-  .site-footer__bar { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-2) var(--s-6); }
-  /* Правый край строки — под кнопкой «Нагору» (48 px у края экрана): ссылка
-     полосы туда не попадает (решение 076, ветка fix/admin-login). */
+  /* Правый край строки — под кнопкой «Нагору»: ссылка туда не попадает */
   .site-footer__bar { padding-right: 3.5rem; }
+}
+@media (min-width: 64em) {
+  .site-footer__bar { display: flex; flex-wrap: wrap; align-items: center; }
+  .site-footer__bar .site-footer__row + .site-footer__row { margin-top: 0; margin-inline-start: 0; }
 }
 .ext::after { content: "↗"; margin-left: 0.25em; font-size: 0.9em; }
 @media (min-width: 37.5em) { .site-footer__grid { grid-template-columns: repeat(2, 1fr); } }
@@ -911,6 +956,7 @@ button.pill__item { cursor: pointer; }
   .card__credit { background: rgba(0, 0, 0, 0.85); }
   .hero__slogan { color: var(--c-ink); }
   .pager__link { border-color: var(--c-border); }
+  .pager__link.pager__link--off { border-color: transparent; }
 }
 
 /* `forced-colors: active` — «Контрастні теми» Windows: цвета задаёт система,
@@ -935,6 +981,8 @@ button.pill__item { cursor: pointer; }
   .nav__list > li > a { border-bottom-color: Canvas; }
   /* Заливка текущей страницы снята системой: её отмечает толстая рамка. */
   .pager__link--current { border-width: 3px; border-color: CanvasText; }
+  /* Сила выше базового правила ниже по файлу */
+  .pager .pager__link.pager__link--off { border-color: Canvas; }
   :where(a, button, summary, input, [tabindex]):focus-visible { outline-color: Highlight; }
   /* Переключатель языка: подложка и надпись на ней — системной парой
      выделения, рамка — цветом текста */
@@ -1005,7 +1053,8 @@ kbd {
 a.pager__link:hover { background: var(--c-pale); color: var(--c-ink); }
 /* Текущая — заливкой и рамкой: рамка видна и в системных цветах Windows. */
 .pager__link--current { background: var(--c-deep); border-color: var(--c-deep); color: var(--c-surface); }
-.pager__link--off { color: var(--c-deep); border-style: dashed; }
+/* Неактивный крайний пункт — без рамки и приглушённый: не похож на кнопку (Д 4) */
+.pager__link.pager__link--off { color: var(--c-deep); border-color: transparent; font-weight: 400; }
 .pager__gap { min-width: var(--s-4); text-align: center; color: var(--c-deep); }
 /* На узком экране «Новіші» и «Старіші» — строкой над номерами. */
 @media (max-width: 37.4988em) {
