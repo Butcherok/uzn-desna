@@ -324,7 +324,8 @@ main p a { overflow-wrap: break-word; }
 }
 .leader__name { margin: 0; font-size: var(--fs-h4); font-family: var(--f-head); font-weight: 700; }
 .leader__post { margin: var(--s-1) 0 0; font-size: var(--fs-caption); color: var(--c-deep); }
-.leader__bio { border-top: var(--bw) solid var(--c-line); padding-top: var(--s-3); }
+/* На всю ширину карточки: `.leader` прижимает детей к началу (решение 076, Д 3) */
+.leader__bio { align-self: stretch; border-top: var(--bw) solid var(--c-line); padding-top: var(--s-3); }
 .leader__bio > summary {
   min-height: var(--tap); display: flex; align-items: center; gap: var(--s-2);
   cursor: pointer; font-weight: 600; color: var(--c-mid); list-style: none;
