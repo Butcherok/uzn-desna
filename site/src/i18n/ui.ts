@@ -54,7 +54,6 @@ export interface UiStrings {
     networkLinks: readonly [string, string];
     facebookTitle: string;
     facebookLink: string;
-    rights: string;
     updated: string;
     accessibility: string;
     developer: string;
@@ -103,10 +102,9 @@ export const UI: Record<Lang, UiStrings> = {
       networkLinks: ['Київзеленбуд', 'Чинна сторінка підприємства'],
       facebookTitle: 'Facebook',
       facebookLink: 'Сторінка підприємства',
-      rights: 'Усі права захищено.',
       updated: 'Оновлено',
       accessibility: 'Заява про доступність',
-      developer: 'Розробка — S#RP',
+      developer: 'Сайт — S#RP',
       editorLogin: 'Вхід для редакторів',
     },
   },
@@ -152,10 +150,9 @@ export const UI: Record<Lang, UiStrings> = {
       ],
       facebookTitle: 'Facebook',
       facebookLink: 'Our Facebook page (in Ukrainian)',
-      rights: 'All rights reserved.',
       updated: 'Updated',
       accessibility: 'Accessibility statement',
-      developer: 'Website by S#RP',
+      developer: 'Site by S#RP',
       editorLogin: 'Editor sign-in',
     },
   },

@@ -3,7 +3,8 @@
  * Подвал на всех страницах (ТЗ 3.1, подвал): реквизиты и телефоны с признаком
  * «Показувати в підвалі» (в данных — приймальня), «Підприємства мережі»,
  * Facebook; нижняя полоса — © предприятия, дата обновления, ссылка на
- * «Заяву про доступність» (решение 054) и разработчик (решение 050). Колонки дежурного нет: оперативний черговий — только на
+ * «Заяву про доступність» (решение 054), вход для редакторов значком и
+ * разработчик (решения 050, 080). Колонки дежурного нет: оперативний черговий — только на
  * «Контактах» (решение 052).
  *
  * Телефоны и почта приходят параметрами: слой components выводит переданные
@@ -73,7 +74,7 @@ const year = new Intl.DateTimeFormat('en', { ...KYIV, year: 'numeric' }).format(
         </>
       ))}
       {email && (
-        <p class="mt-2">
+        <p class="mt-2 site-footer__mail">
           <Fragment set:html={mailtoLinkHtml(email)} />
         </p>
       )}
@@ -115,25 +116,47 @@ const year = new Intl.DateTimeFormat('en', { ...KYIV, year: 'numeric' }).format(
   </div>
 
   <div class="container">
+    {/*
+      Компактная полоса (решение 080): две группы — «© · Оновлено» и
+      «Заява · вход · Сайт». С 64em — одной строкой. Разделитель «·» стоит
+      перед каждым пунктом; в начале строки он попадает в срезанную полосу
+      слева и не виден (CSS, без скрипта).
+    */}
     <div class="site-footer__bar">
-      <p>
-        © {year} {ui.nameShort}. {ui.footer.rights}
+      <p class="site-footer__row">
+        <span class="site-footer__item">
+          © {year} {ui.nameShort}
+        </span>
+        <span class="site-footer__item">
+          {ui.footer.updated} <time datetime={updatedIso}>{updated}</time>
+        </span>
       </p>
-      <p>
-        {ui.footer.updated} <time datetime={updatedIso}>{updated}</time>
+      <p class="site-footer__row">
+        <span class="site-footer__item">
+          <a
+            href={withBase(a11yPath)}
+            hreflang={a11yPath === '/accessibility/' ? ukHref : undefined}
+          >
+            {ui.footer.accessibility}
+          </a>
+        </span>
+        {/* Не последней: в правом нижнем углу её закрывала бы кнопка «Нагору». */}
+        <span class="site-footer__item">
+          <a
+            class="site-footer__login"
+            href={withBase('/admin/')}
+            hreflang={ukHref}
+            aria-label={ui.footer.editorLogin}
+            title={ui.footer.editorLogin}
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="5" y="10.5" width="14" height="10" rx="2"></rect>
+              <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"></path>
+            </svg>
+          </a>
+        </span>
+        <span class="site-footer__item">{ui.footer.developer}</span>
       </p>
-      <p>
-        <a href={withBase(a11yPath)} hreflang={a11yPath === '/accessibility/' ? ukHref : undefined}>
-          {ui.footer.accessibility}
-        </a>
-      </p>
-      {/* Не последней: в правом нижнем углу её закрывала бы кнопка «Нагору». */}
-      <p>
-        <a class="site-footer__quiet" href={withBase('/admin/')} hreflang={ukHref}>
-          {ui.footer.editorLogin}
-        </a>
-      </p>
-      <p>{ui.footer.developer}</p>
     </div>
   </div>
 </footer>
