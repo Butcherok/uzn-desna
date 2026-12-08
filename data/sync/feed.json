@@ -1,9 +1,54 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T16:22:02.699Z",
+  "generatedAt": "2026-12-08T15:58:36.368Z",
   "source": "sync",
   "state": "data",
   "items": [
+    {
+      "urlKey": "desna.kyivzelenbud.com/news/pratsivnyky-kp-uzn-desnyanskogo-rajonu-popovnyuyut-spetsialni-kontejnery-pishhano-solyanoyu-sumishshyu-v-parkah-i-skverah",
+      "url": "https://desna.kyivzelenbud.com/news/pratsivnyky-kp-uzn-desnyanskogo-rajonu-popovnyuyut-spetsialni-kontejnery-pishhano-solyanoyu-sumishshyu-v-parkah-i-skverah/",
+      "title": "🧊 Працівники КП УЗН Деснянського району поповнюють спеціальні контейнери піщано-соляною сумішшю в парках і скверах",
+      "sourceId": "desna",
+      "sourceName": "КП УЗН Деснянського району",
+      "sourceDomain": "desna.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-08T12:25:32.000Z",
+      "excerpt": "Це наш запас безпеки на зимовий період ❄️, який дозволяє оперативно реагувати на погодні виклики, підтримувати належний стан пішохідних доріжок та робити прогулянки комфортнішими й безпечнішими…",
+      "category": null,
+      "imagePath": "media/feed/0809ae3a66d6.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-08T15:58:36.368Z"
+    },
+    {
+      "urlKey": "podol.kyivzelenbud.com/news/zymove-prybyrannya-parkiv-i-skveriv-podilskogo-rajonu",
+      "url": "https://podol.kyivzelenbud.com/news/zymove-prybyrannya-parkiv-i-skveriv-podilskogo-rajonu/",
+      "title": "Зимове прибирання парків і скверів Подільського району",
+      "sourceId": "podol",
+      "sourceName": "КП УЗН Подільського району",
+      "sourceDomain": "podol.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-08T10:07:50.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/725cea7c32d2.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-08T15:58:36.368Z"
+    },
+    {
+      "urlKey": "podol.kyivzelenbud.com/news/publications/vydalennya-omely-vazhlyva-skladova-doglyadu-za-derevamy",
+      "url": "https://podol.kyivzelenbud.com/news/publications/vydalennya-omely-vazhlyva-skladova-doglyadu-za-derevamy/",
+      "title": "Видалення омели – важлива складова догляду за деревами",
+      "sourceId": "podol",
+      "sourceName": "КП УЗН Подільського району",
+      "sourceDomain": "podol.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-08T10:05:12.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/f0c325502925.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-08T15:58:36.368Z"
+    },
     {
       "urlKey": "desna.kyivzelenbud.com/news/z-samogo-ranku-pratsivnyky-kp-uzn-desnyanskogo-rajonu-rozpochaly-roboty-z-ochyshhennya-balansovyh-terytorij-vid-snigu",
       "url": "https://desna.kyivzelenbud.com/news/z-samogo-ranku-pratsivnyky-kp-uzn-desnyanskogo-rajonu-rozpochaly-roboty-z-ochyshhennya-balansovyh-terytorij-vid-snigu/",
@@ -4220,7 +4265,7 @@
       "fetchedAt": "2026-11-20T08:48:40.822Z"
     }
   ],
-  "fetchedAt": "2026-12-07T16:22:02.699Z",
-  "lastSuccessAt": "2026-12-07T16:22:02.699Z",
+  "fetchedAt": "2026-12-08T15:58:36.368Z",
+  "lastSuccessAt": "2026-12-08T15:58:36.368Z",
   "sourceErrors": []
 }
