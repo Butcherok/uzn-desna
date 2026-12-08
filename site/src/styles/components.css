@@ -272,6 +272,12 @@ main p a { overflow-wrap: break-word; }
 }
 .card--feed .card__title.card__clamp { min-height: calc(3em * var(--lh-head)); }
 .card__excerpt { margin-top: var(--s-3); min-height: calc(3em * var(--lh-body)); }
+/* Телефон, одна колонка: высота карточки — по содержимому, место под
+   заголовок и отрывок не держится (решение 076, Д 2, QA 8; решение 081, п. 6) */
+@media (max-width: 37.49em) {
+  .grid--even { grid-auto-rows: auto; }
+  .card--feed .card__title.card__clamp, .card__excerpt { min-height: 0; }
+}
 .card__meta { margin: auto 0 0; padding-top: var(--s-3); color: var(--c-deep); font-size: var(--fs-caption); }
 .card__actions {
   margin-block: var(--s-2) 0;
