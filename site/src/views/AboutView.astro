@@ -181,7 +181,7 @@ const cards: LeaderCardProps[] = await Promise.all(
 
   <section class="section">
     <h2>{copy.requisitesTitle}</h2>
-    <table class="specs">
+    <table class="specs specs--measure">
       <tbody>
         <tr>
           <th scope="row">{copy.fullName}</th>
@@ -235,7 +235,7 @@ const cards: LeaderCardProps[] = await Promise.all(
     {enterprise.legalBasis && enterprise.legalBasis.length > 0 && (
       <>
         <h3>{copy.legalBasisTitle}</h3>
-        <ul class="list-bare">
+        <ul class="list-bare measure">
           {enterprise.legalBasis.map((item) => (
             <li>{pick(item, lang)}</li>
           ))}

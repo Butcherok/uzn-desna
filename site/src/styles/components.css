@@ -970,6 +970,11 @@ button.pill__item { cursor: pointer; }
   .specs th { border: 0; padding-bottom: 0; font-size: var(--fs-caption); color: var(--c-deep); }
   .specs td { border: 0; padding-top: 0; }
 }
+/* «Реквізити» шириной с таблицу «Що доглядаємо» — по мере строки
+   (решение 076, Д 11) */
+.specs.specs--measure { max-width: var(--measure); }
+/* Перечень по мере строки текста, как абзац (решение 076, Д 10) */
+.measure { max-width: var(--measure); }
 /* Телефоны «Контактів» от 1024 px — две колонки; строка — блок «подпись над
    номером» с линией снизу (решение 076, Д 13; решение 081, п. 5).
    «Реквізити» (.specs без модификатора) не меняются. */
