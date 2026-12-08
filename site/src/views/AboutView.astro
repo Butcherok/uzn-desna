@@ -31,6 +31,7 @@ import {
 import { enterprise, leaders, staticBlockText } from '../gateway/data';
 import { leaderPhoto } from '../gateway/media';
 import { publishedLeaders } from '../domain/leaders';
+import { numSizesByRow } from '../domain/nums';
 import { RichText } from '../components/cards/RichText';
 import { withBase } from '../config/site';
 import { localizedPath, type Lang } from '../i18n/lang';
@@ -62,6 +63,8 @@ const facts: { value: string; label: string }[] = [
     .filter((a) => a.inSummary && a.count)
     .map((a) => ({ value: formatCount(a.count ?? 0, lang), label: pick(a.name, lang) })),
 ];
+// Кегль числа — по самому длинному числу ряда из двух (решение 081, п. 4)
+const factSizes = numSizesByRow(facts.map((f) => f.value));
 const historyBlock = staticBlockText('about.history');
 const history = pick(historyBlock, lang)?.trim() ?? '';
 // Фото — WebP 88 px с плотностями 1 и 2, нарезанные сборкой (ТЗ 5.3); фото
@@ -111,9 +114,9 @@ const cards: LeaderCardProps[] = await Promise.all(
               {copy.factsTitle}
             </h3>
             <ul class="nums nums--2 list-bare">
-              {facts.map((f) => (
+              {facts.map((f, i) => (
                 <li class="num">
-                  <span class="num__v">{f.value}</span>
+                  <span class={['num__v', factSizes[i]].filter(Boolean).join(' ')}>{f.value}</span>
                   <span class="num__l">{f.label}</span>
                 </li>
               ))}
