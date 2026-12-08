@@ -187,7 +187,10 @@ main > :last-child { margin-bottom: 0; }
   text-decoration: none;
 }
 .tel:hover { background: var(--c-pale); color: var(--c-ink); }
-.tel .ico { flex: none; color: var(--c-deep); }
+/* Трубка — по первой строке, а не по центру кнопки в две строки
+   (решение 076, Д 14; решение 081, п. 5) */
+.tel { align-items: flex-start; }
+.tel .ico { flex: none; color: var(--c-deep); margin-top: calc((var(--lh-body) * 1em - 20px) / 2); }
 .tel__num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tel__hint { display: block; font-weight: 400; font-size: var(--fs-caption); color: var(--c-deep); }
 .tel + .tel { margin-top: var(--tap-gap); }
@@ -959,6 +962,16 @@ button.pill__item { cursor: pointer; }
   .specs tr { padding: var(--s-2) 0; border-bottom: var(--bw) solid var(--c-line); }
   .specs th { border: 0; padding-bottom: 0; font-size: var(--fs-caption); color: var(--c-deep); }
   .specs td { border: 0; padding-top: 0; }
+}
+/* Телефоны «Контактів» от 1024 px — две колонки; строка — блок «подпись над
+   номером» с линией снизу (решение 076, Д 13; решение 081, п. 5).
+   «Реквізити» (.specs без модификатора) не меняются. */
+@media (min-width: 64em) {
+  .specs--phones, .specs--phones tr, .specs--phones th, .specs--phones td { display: block; width: auto; }
+  .specs--phones tbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); }
+  .specs--phones tr { padding: var(--s-3) 0; border-bottom: var(--bw) solid var(--c-line); }
+  .specs--phones th, .specs--phones td { border: 0; padding: 0; }
+  .specs--phones th { margin-bottom: var(--s-2); }
 }
 
 /* ---------- Повышенный контраст и системные цвета (решение 054) ----------
