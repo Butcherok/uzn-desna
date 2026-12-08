@@ -2,7 +2,6 @@ import type { PageCopy } from './types';
 
 /** «Зелені зони» (ТЗ 4.11; английская версия — решение 063) */
 export interface GreenZonesCopy {
-  lead: string;
   filterLabel: string;
   filters: Record<'all' | 'park' | 'square', string>;
   kind: Record<'park' | 'square', string>;
@@ -22,7 +21,6 @@ export interface GreenZonesCopy {
 
 export const GREEN_ZONES_COPY: PageCopy<GreenZonesCopy> = {
   uk: {
-    lead: 'Парки й сквери Деснянського району, які доглядає підприємство.',
     filterLabel: 'Тип об’єкта',
     filters: { all: 'Усі', park: 'Парки', square: 'Сквери' },
     kind: { park: 'Парк', square: 'Сквер' },
@@ -45,7 +43,6 @@ export const GREEN_ZONES_COPY: PageCopy<GreenZonesCopy> = {
     showLess: 'Згорнути',
   },
   en: {
-    lead: 'Parks and public gardens of Desnianskyi District looked after by the enterprise.',
     filterLabel: 'Type of site',
     filters: { all: 'All', park: 'Parks', square: 'Squares' },
     kind: { park: 'Park', square: 'Square' },

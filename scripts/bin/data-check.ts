@@ -86,22 +86,27 @@ async function checkSyncFiles(problems: string[]): Promise<void> {
 
 /** Утверждённые правки украинских текстов (решение 064): файл обязан пройти схему. */
 /** Возвращает новые тексты правок: перевод сверяется уже с ними. */
+const FIX_FILES = ['uk-fixes-green-zones.json', 'fixes-2-green-zones.json'] as const;
+
 async function checkTextFixes(problems: string[]): Promise<Set<string>> {
-  const name = 'uk-fixes-green-zones.json';
-  let raw: string;
-  try {
-    raw = await readFile(join(DATA_DIR, 'seed', name), 'utf8');
-  } catch {
-    return new Set();
+  const texts = new Set<string>();
+  for (const name of FIX_FILES) {
+    let raw: string;
+    try {
+      raw = await readFile(join(DATA_DIR, 'seed', name), 'utf8');
+    } catch {
+      continue;
+    }
+    const result = textFixSeedSchema.safeParse(JSON.parse(raw));
+    if (!result.success) {
+      const issue = result.error.issues[0];
+      problems.push(`seed/${name}: ${issue?.path.join('.') || 'файл'} — ${issue?.message}`);
+      continue;
+    }
+    console.log(`data:check — seed/${name}: ок, ${result.data.items.length} правок`);
+    for (const item of result.data.items) if (item.lang === 'uk') texts.add(item.new);
   }
-  const result = textFixSeedSchema.safeParse(JSON.parse(raw));
-  if (!result.success) {
-    const issue = result.error.issues[0];
-    problems.push(`seed/${name}: ${issue?.path.join('.') || 'файл'} — ${issue?.message}`);
-    return new Set();
-  }
-  console.log(`data:check — seed/${name}: ок, ${result.data.items.length} правок`);
-  return new Set(result.data.items.map((item) => item.new));
+  return texts;
 }
 
 /**

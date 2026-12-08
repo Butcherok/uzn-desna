@@ -44,13 +44,24 @@ export function stripHtml(html: string): string {
     .trim();
 }
 
+/**
+ * Без выделения Markdown `**` и `__` (решение 076, Д 5, QA 6): Facebook и сайт
+ * источника отдают его как текст, часто без пары. Одиночная `*` остаётся.
+ */
+export function stripEmphasis(text: string): string {
+  return text
+    .replace(/\*\*|__/gu, '')
+    .replace(/\s+/gu, ' ')
+    .trim();
+}
+
 export function cleanTitle(raw: string): string {
-  return stripHtml(raw);
+  return stripEmphasis(stripHtml(raw));
 }
 
 /** Отрывок до 200 символов по границе слова (ТЗ 5.2, 7.4, п. 7). */
 export function excerptOf(html: string): string | null {
-  const text = stripHtml(html);
+  const text = stripEmphasis(stripHtml(html));
   return text === '' ? null : truncateAtWord(text, TRUNCATE_EXCERPT);
 }
 

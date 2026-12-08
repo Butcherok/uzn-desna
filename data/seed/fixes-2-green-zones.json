@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "approvedAt": "2026-12-08",
+  "approvedBy": "Замовник (Шкляр Р.П.), «продолжаем» 08.12.2026 — за рекомендаціями (fix/content-cleanup, рішення 082)",
+  "items": [
+    {
+      "kind": "green-zones",
+      "key": "park-z-vodnymy-obiektamy-vzdovzh-prosp-romana-shukhevycha",
+      "path": ["address"],
+      "lang": "uk",
+      "old": "між просп. Червоної Калини і вул. Оноре де Бальзака",
+      "new": "Між просп. Червоної Калини і вул. Оноре де Бальзака"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-z-vodnymy-obiektamy-vzdovzh-prosp-romana-shukhevycha",
+      "path": ["description"],
+      "lang": "uk",
+      "old": "**Інфраструктура:** парк розташовано на перетині просп. Червоної Калини, просп. Р. Шухевича та вул. Оноре де Бальзака. Поряд знаходяться зупинки громадського транспорту, заклади відпочинку, продовольчі магазини, торгові центри, АЗС та інше.\nІсторія парку : будівництво парку почалося у 2018 році біля водойми з боку проспекту Червоної Калини. Тоді було прокладено пішохідні доріжки, встановлено лави для відпочинку, дитячий та спортивний майданчики, а також альтанку, з якої відкривається панорама парку. Вхід до парку прикрашає стела з надписом «Я люблю мій парк», яку часто відвідувачі використовують як фото зону. Особливістю цієї частини парку є кам’яний ландшафтний басейн з різних видів рослин.\nДругу чергу парку було збудовано у 2020 році. Під час будівництва цієї частини парку, зелена зона розширилася і доповнилася композиціями зі злакових трав, дерев модрини, катальпи, туї, ялини та інших рослин.\nДля організації дозвілля в парку встановлено шаховий павільон, обладнано спортивний майданчик для TRX-тренувань, футбольне поле, майданчик для вигулу собак та оглядовий майданчик. Для любителів порибалити на березі озера облаштовано спеціальні вимостки.\nУ серпні 2021 року відкрито ІІІ чергу парку з водними об’єктами. Особливістю цієї частини парку стала альтанка в Кримсько-татарському стилі, прикрашена мозаїчною підлогою, ажурним декором карнизів і стрілоподібними арками в стилістиці кримськотатарської архітектури.\nПокриття сферичного купола виконано з оригінальної сучасної бітумної черепиці, яка нагадує стару черепицю. Купол увінчує шпиль. Орнаменти для підлоги та декору розробляв заслужений майстер народної творчості України, кримськотатарський художник-кераміст Рустем Скибін.\nДовкола альтанки висаджено троянди та гортензії, що відтворюють унікальний кримський ландшафт.\n**Цікаво:** на території ІІІ черги парку висаджено лавандове поле площею 450 м2. Це єдине поле з кущами лаванди, яким можна помилуватися не виїжджаючи за територію міста Києва.",
+      "new": "**Інфраструктура:** парк розташовано на перетині просп. Червоної Калини, просп. Р. Шухевича та вул. Оноре де Бальзака. Поряд знаходяться зупинки громадського транспорту, заклади відпочинку, продовольчі магазини, торгові центри, АЗС та інше.\n**Історія парку:** будівництво парку почалося у 2018 році біля водойми з боку проспекту Червоної Калини. Тоді було прокладено пішохідні доріжки, встановлено лави для відпочинку, дитячий та спортивний майданчики, а також альтанку, з якої відкривається панорама парку. Вхід до парку прикрашає стела з надписом «Я люблю мій парк», яку часто відвідувачі використовують як фото зону. Особливістю цієї частини парку є кам’яний ландшафтний басейн з різних видів рослин.\nДругу чергу парку було збудовано у 2020 році. Під час будівництва цієї частини парку, зелена зона розширилася і доповнилася композиціями зі злакових трав, дерев модрини, катальпи, туї, ялини та інших рослин.\nДля організації дозвілля в парку встановлено шаховий павільон, обладнано спортивний майданчик для TRX-тренувань, футбольне поле, майданчик для вигулу собак та оглядовий майданчик. Для любителів порибалити на березі озера облаштовано спеціальні вимостки.\nУ серпні 2021 року відкрито ІІІ чергу парку з водними об’єктами. Особливістю цієї частини парку стала альтанка в Кримсько-татарському стилі, прикрашена мозаїчною підлогою, ажурним декором карнизів і стрілоподібними арками в стилістиці кримськотатарської архітектури.\nПокриття сферичного купола виконано з оригінальної сучасної бітумної черепиці, яка нагадує стару черепицю. Купол увінчує шпиль. Орнаменти для підлоги та декору розробляв заслужений майстер народної творчості України, кримськотатарський художник-кераміст Рустем Скибін.\nДовкола альтанки висаджено троянди та гортензії, що відтворюють унікальний кримський ландшафт.\n**Цікаво:** на території ІІІ черги парку висаджено лавандове поле площею 450 м2. Це єдине поле з кущами лаванди, яким можна помилуватися не виїжджаючи за територію міста Києва."
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-z-vodnymy-obiektamy-vzdovzh-prosp-romana-shukhevycha",
+      "path": ["description"],
+      "lang": "en",
+      "old": "**Infrastructure:** the park lies where Chervonoi Kalyny Ave, Romana Shukhevycha Ave and Onore de Balzaka St meet. Nearby are public transport stops, cafés, food shops, shopping centres, a petrol station and more.\nHistory of the park: construction began in 2018 by the pond on the Chervonoi Kalyny Ave side. Footpaths were laid, benches, a children’s playground, a sports ground and a gazebo with a view over the park were installed. The entrance is marked by a stela reading “I love my park”, which visitors often use as a photo spot. A special feature of this part is a stone landscape pool planted with various species.\nThe second stage was built in 2020. The green area was extended with compositions of ornamental grasses, larch, catalpa, thuja, spruce and other plants.\nFor leisure, the park has a chess pavilion, a TRX training ground, a football pitch, a dog-walking area and a viewing platform. Anglers have special platforms on the lake shore.\nIn August 2021 the third stage of the park with water features opened. Its highlight is a gazebo in the Crimean Tatar style, with a mosaic floor, openwork cornice decoration and pointed arches typical of Crimean Tatar architecture.\nThe dome is covered with modern bitumen shingles that resemble old roof tiles and is crowned with a spire. The floor and decorative ornaments were designed by Rustem Skybin, Honoured Master of Folk Art of Ukraine and Crimean Tatar ceramic artist.\nRoses and hydrangeas planted around the gazebo recreate the unique Crimean landscape.\n**Of interest:** a 450 m² lavender field has been planted in the third stage. It is the only field of lavender bushes you can admire without leaving Kyiv.",
+      "new": "**Infrastructure:** the park lies where Chervonoi Kalyny Ave, Romana Shukhevycha Ave and Onore de Balzaka St meet. Nearby are public transport stops, cafés, food shops, shopping centres, a petrol station and more.\n**History of the park:** construction began in 2018 by the pond on the Chervonoi Kalyny Ave side. Footpaths were laid, benches, a children’s playground, a sports ground and a gazebo with a view over the park were installed. The entrance is marked by a stela reading “I love my park”, which visitors often use as a photo spot. A special feature of this part is a stone landscape pool planted with various species.\nThe second stage was built in 2020. The green area was extended with compositions of ornamental grasses, larch, catalpa, thuja, spruce and other plants.\nFor leisure, the park has a chess pavilion, a TRX training ground, a football pitch, a dog-walking area and a viewing platform. Anglers have special platforms on the lake shore.\nIn August 2021 the third stage of the park with water features opened. Its highlight is a gazebo in the Crimean Tatar style, with a mosaic floor, openwork cornice decoration and pointed arches typical of Crimean Tatar architecture.\nThe dome is covered with modern bitumen shingles that resemble old roof tiles and is crowned with a spire. The floor and decorative ornaments were designed by Rustem Skybin, Honoured Master of Folk Art of Ukraine and Crimean Tatar ceramic artist.\nRoses and hydrangeas planted around the gazebo recreate the unique Crimean landscape.\n**Of interest:** a 450 m² lavender field has been planted in the third stage. It is the only field of lavender bushes you can admire without leaving Kyiv."
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-desnianskyi",
+      "path": ["address"],
+      "lang": "uk",
+      "old": "розташований на території житлового масиву Вигурівщина-Троєщина, між проспектом Червоної Калини, вулицею Рональда Рейгана та вулицею Архітектора Ніколаєва",
+      "new": "Розташований на території житлового масиву Вигурівщина-Троєщина, між проспектом Червоної Калини, вулицею Рональда Рейгана та вулицею Архітектора Ніколаєва"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-imeni-romana-shukhevycha",
+      "path": ["address"],
+      "lang": "uk",
+      "old": "між просп. Р. Шухевича і вул. М. Закревського",
+      "new": "Між просп. Р. Шухевича і вул. М. Закревського"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-imeni-romana-shukhevycha",
+      "path": ["description"],
+      "lang": "uk",
+      "old": "Колишня назва – парк ім. Генерала Ватутіна.\n**Інфраструктура:** зелена зона розташована між просп. Р. Шухевича та вул. М. Закревського від просп. Червоної Калини та вул. Рональда Рейгана.\nПоряд з парком знаходяться два бювети артезіанської води, зупинки громадського транспорту, магазини та ресторани.\nІсторія парку: парк закладений у 1987 році вздовж водойми по вул. Закревського. На території об’єкту зеленого господарства розташована технічна, декоративна водойма площею 4,0 га, а також зелені насадження.\n**Цікаво:** панораму парку доповнює мурал всесвітньовідомого австралійського вуличного художника Fintan Magee «Дівчина з квітами», що знаходиться навпроти парку. На стіні 17- поверхового будинку зображена дівчина, з очей якої проростають яскраві квіти. Це найвища розмальована будівля у творчості митця, до цього він розмалював 15-поверхівку в м. Берлін.",
+      "new": "**Колишня назва:** парк ім. Генерала Ватутіна.\n**Інфраструктура:** зелена зона розташована між просп. Р. Шухевича та вул. М. Закревського від просп. Червоної Калини та вул. Рональда Рейгана.\nПоряд з парком знаходяться два бювети артезіанської води, зупинки громадського транспорту, магазини та ресторани.\n**Історія парку:** парк закладений у 1987 році вздовж водойми по вул. Закревського. На території об’єкту зеленого господарства розташована технічна, декоративна водойма площею 4,0 га, а також зелені насадження.\n**Цікаво:** панораму парку доповнює мурал всесвітньовідомого австралійського вуличного художника Fintan Magee «Дівчина з квітами», що знаходиться навпроти парку. На стіні 17- поверхового будинку зображена дівчина, з очей якої проростають яскраві квіти. Це найвища розмальована будівля у творчості митця, до цього він розмалював 15-поверхівку в м. Берлін."
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-imeni-romana-shukhevycha",
+      "path": ["description"],
+      "lang": "en",
+      "old": "Former name: General Vatutin Park.\n**Infrastructure:** the green area lies between Romana Shukhevycha Ave and Mykoly Zakrevskoho St, from Chervonoi Kalyny Ave and Ronalda Reihana St.\nNext to the park are two artesian water points, public transport stops, shops and restaurants.\nHistory of the park: the park was laid out in 1987 along the pond on Zakrevskoho St. It contains a 4.0 ha technical and ornamental pond and green plantings.\n**Of interest:** the view of the park is completed by the mural “Girl with Flowers” by world-famous Australian street artist Fintan Magee, opposite the park. The wall of a 17-storey building shows a girl with bright flowers growing from her eyes. It is the tallest building the artist has painted; before that he painted a 15-storey building in Berlin.",
+      "new": "**Former name:** General Vatutin Park.\n**Infrastructure:** the green area lies between Romana Shukhevycha Ave and Mykoly Zakrevskoho St, from Chervonoi Kalyny Ave and Ronalda Reihana St.\nNext to the park are two artesian water points, public transport stops, shops and restaurants.\n**History of the park:** the park was laid out in 1987 along the pond on Zakrevskoho St. It contains a 4.0 ha technical and ornamental pond and green plantings.\n**Of interest:** the view of the park is completed by the mural “Girl with Flowers” by world-famous Australian street artist Fintan Magee, opposite the park. The wall of a 17-storey building shows a girl with bright flowers growing from her eyes. It is the tallest building the artist has painted; before that he painted a 15-storey building in Berlin."
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-molodizhnyi",
+      "path": ["address"],
+      "lang": "uk",
+      "old": "між проспектом Червоної Калини та вулицями Олександри Екстер і Костянтина Данькевича",
+      "new": "Між проспектом Червоної Калини та вулицями Олександри Екстер і Костянтина Данькевича"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-im-arkhitektora-nikolaieva",
+      "path": ["address"],
+      "lang": "uk",
+      "old": "розташований вздовж просп. Червоної Калини від вул. Архітектора Ніколаєва до вул. Каштанова",
+      "new": "Розташований вздовж просп. Червоної Калини від вул. Архітектора Ніколаєва до вул. Каштанова"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-dshk",
+      "path": ["address"],
+      "lang": "uk",
+      "old": "розташований між просп. Леоніда Каденюка, вул. Якова Гніздовського та вул. Вінстона Черчилля",
+      "new": "Розташований між просп. Леоніда Каденюка, вул. Якова Гніздовського та вул. Вінстона Черчилля"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-muromets",
+      "path": ["address"],
+      "lang": "uk",
+      "old": "розташований між двома спальними районами міста Оболонню і Троєщиною на Трухановому острові та на острові Муромець. Урочище Чорторий, просп. Р. Шухевича з правої сторони перед Північним мостом",
+      "new": "Розташований між двома спальними районами міста Оболонню і Троєщиною на Трухановому острові та на острові Муромець. Урочище Чорторий, просп. Р. Шухевича з правої сторони перед Північним мостом"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-muromets",
+      "path": ["description"],
+      "lang": "uk",
+      "old": "Колишня назва – парк «Дружби народів».\n**Відкритий:** 1972 році.\n**Історія:** парк закладений в 1972 році в урочищі Чорторий і він став продовженням Дніпровського парку. Архітектори В. Г. Отрощенко, В. К. Юхно, В. П. Нагорний і Т. П. Шахун, дендролог В. В. Титов. У 1987 році острів Муромець, що відноситься до Оболонського району, разом з парком «Муромець» «переведений» у Деснянський район.\nУ 2018 році Рішенням Київської міської ради парк «Дружби народів» було перейменовано на парк «Муромець» на честь богатиря часів Київської Русі Іллі Муромця, який часто згадується в українському фольклорі й за переказами народився під Черніговом та служив князю Володимиру. Святі мощі Іллі Муромця нині зберігаються в Дальніх печерах Києво-Печерської лаври.\nТого ж року було здійснено реконструкцію парку: облаштовано пішохідну зону вздовж центральної алеї, висаджено дерева листяних порід, встановлено лави та урни, облаштовано автоматичний полив та освітлення. На вході до паркової зони встановлено пам’ятник богатирю Іллі Муромцю заввишки 11 метрів.\nВ парку проходить «Маршрут здоров’я» з ґрунтовими велодоріжками для активного відпочинку. На території парку «Муромець» розташований загальнозоологічний заказник місцевого значення «Бобровня» площею 32,0 га.\n**Інфраструктура:** поряд з парком розташовані клуб водних видів спорту з воднолижною канатно-буксировочною дорогою (довжина кільця канатної дороги — 560 метрів), майданчик для гри в пейнтбол, вело клуб.\n**Цікаво:** Прототипом Іллі Муромця став сучасний богатир, володар титулу “Найсильніша людина світу”, неодноразовий чемпіон світу в силовому багатоборстві та заслужений майстер спорту України В. Вірастюк.",
+      "new": "**Колишня назва:** парк «Дружби народів».\n**Відкритий:** 1972 році.\n**Історія:** парк закладений в 1972 році в урочищі Чорторий і він став продовженням Дніпровського парку. Архітектори В. Г. Отрощенко, В. К. Юхно, В. П. Нагорний і Т. П. Шахун, дендролог В. В. Титов. У 1987 році острів Муромець, що відноситься до Оболонського району, разом з парком «Муромець» «переведений» у Деснянський район.\nУ 2018 році Рішенням Київської міської ради парк «Дружби народів» було перейменовано на парк «Муромець» на честь богатиря часів Київської Русі Іллі Муромця, який часто згадується в українському фольклорі й за переказами народився під Черніговом та служив князю Володимиру. Святі мощі Іллі Муромця нині зберігаються в Дальніх печерах Києво-Печерської лаври.\nТого ж року було здійснено реконструкцію парку: облаштовано пішохідну зону вздовж центральної алеї, висаджено дерева листяних порід, встановлено лави та урни, облаштовано автоматичний полив та освітлення. На вході до паркової зони встановлено пам’ятник богатирю Іллі Муромцю заввишки 11 метрів.\nВ парку проходить «Маршрут здоров’я» з ґрунтовими велодоріжками для активного відпочинку. На території парку «Муромець» розташований загальнозоологічний заказник місцевого значення «Бобровня» площею 32,0 га.\n**Інфраструктура:** поряд з парком розташовані клуб водних видів спорту з воднолижною канатно-буксировочною дорогою (довжина кільця канатної дороги — 560 метрів), майданчик для гри в пейнтбол, вело клуб.\n**Цікаво:** Прототипом Іллі Муромця став сучасний богатир, володар титулу “Найсильніша людина світу”, неодноразовий чемпіон світу в силовому багатоборстві та заслужений майстер спорту України В. Вірастюк."
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-muromets",
+      "path": ["description"],
+      "lang": "en",
+      "old": "Former name: Druzhby Narodiv Park.\n**Opened:** 1972.\n**History:** the park was laid out in 1972 in the Chortoryi tract as a continuation of Dniprovskyi Park. Architects V. H. Otroshchenko, V. K. Yukhno, V. P. Nahornyi and T. P. Shakhun, dendrologist V. V. Tytov. In 1987 Muromets Island, which belonged to Obolonskyi District, was “transferred” to Desnianskyi District together with Muromets Park.\nIn 2018 a decision of the Kyiv City Council renamed Druzhby Narodiv Park as Muromets Park in honour of Illia Muromets, a hero of Kyivan Rus who often appears in Ukrainian folklore; legend has it he was born near Chernihiv and served Prince Volodymyr. His holy relics are kept in the Far Caves of the Kyiv-Pechersk Lavra.\nThe same year the park was renovated: a pedestrian zone was laid along the central avenue, deciduous trees were planted, benches and bins installed, automatic watering and lighting fitted. An 11-metre monument to the hero Illia Muromets stands at the entrance to the park area.\nThe park has a “Health Route” with unpaved cycle paths for active leisure. Muromets Park also contains the Bobrovnia local general zoological reserve, 32.0 ha.\n**Infrastructure:** next to the park are a water sports club with a cable water-ski run (the cable loop is 560 metres long), a paintball ground and a cycling club.\n**Of interest:** the prototype for Illia Muromets was a modern strongman — V. Virastiuk, holder of the title “World’s Strongest Man”, multiple world strongman champion and Honoured Master of Sport of Ukraine.",
+      "new": "**Former name:** Druzhby Narodiv Park.\n**Opened:** 1972.\n**History:** the park was laid out in 1972 in the Chortoryi tract as a continuation of Dniprovskyi Park. Architects V. H. Otroshchenko, V. K. Yukhno, V. P. Nahornyi and T. P. Shakhun, dendrologist V. V. Tytov. In 1987 Muromets Island, which belonged to Obolonskyi District, was “transferred” to Desnianskyi District together with Muromets Park.\nIn 2018 a decision of the Kyiv City Council renamed Druzhby Narodiv Park as Muromets Park in honour of Illia Muromets, a hero of Kyivan Rus who often appears in Ukrainian folklore; legend has it he was born near Chernihiv and served Prince Volodymyr. His holy relics are kept in the Far Caves of the Kyiv-Pechersk Lavra.\nThe same year the park was renovated: a pedestrian zone was laid along the central avenue, deciduous trees were planted, benches and bins installed, automatic watering and lighting fitted. An 11-metre monument to the hero Illia Muromets stands at the entrance to the park area.\nThe park has a “Health Route” with unpaved cycle paths for active leisure. Muromets Park also contains the Bobrovnia local general zoological reserve, 32.0 ha.\n**Infrastructure:** next to the park are a water sports club with a cable water-ski run (the cable loop is 560 metres long), a paintball ground and a cycling club.\n**Of interest:** the prototype for Illia Muromets was a modern strongman — V. Virastiuk, holder of the title “World’s Strongest Man”, multiple world strongman champion and Honoured Master of Sport of Ukraine."
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-festyvalnyi",
+      "path": ["address"],
+      "lang": "uk",
+      "old": "розташований вздовж просп. Червоної Калини від вул. Сержа Лифаря до вул. Рональда Рейгана",
+      "new": "Розташований вздовж просп. Червоної Калини від вул. Сержа Лифаря до вул. Рональда Рейгана"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-im-serzha-lyfaria",
+      "path": ["address"],
+      "lang": "uk",
+      "old": "розташований вздовж вул. Сержа Лифаря від будинку № 12 до будинку № 26 (від просп. Червоної Калини до вул Оноре де Бальзака)",
+      "new": "Розташований вздовж вул. Сержа Лифаря від будинку № 12 до будинку № 26 (від просп. Червоної Калини до вул Оноре де Бальзака)"
+    },
+    {
+      "kind": "green-zones",
+      "key": "park-po-prosp-chervonoi-kalyny",
+      "path": ["address"],
+      "lang": "uk",
+      "old": "розташований вздовж просп. Червоної Калини від вул. Сержа Лифаря до вул. Костянтина Данькевича",
+      "new": "Розташований вздовж просп. Червоної Калини від вул. Сержа Лифаря до вул. Костянтина Данькевича"
+    },
+    {
+      "kind": "green-zones",
+      "key": "parkova-zona-pamiati-zhertv-chornobylia",
+      "path": ["address"],
+      "lang": "uk",
+      "old": "розташована на розі вул. Архітектора Ніколаєва та вул. Оноре де Бальзака",
+      "new": "Розташована на розі вул. Архітектора Ніколаєва та вул. Оноре де Бальзака"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-vul-miliutenka-28",
+      "path": ["address"],
+      "lang": "uk",
+      "old": "вул. Мілютенка, 28",
+      "new": "Вул. Мілютенка, 28"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-vul-ronalda-reihana-36",
+      "path": ["address"],
+      "lang": "uk",
+      "old": "вул. Рональда Рейгана, 36",
+      "new": "Вул. Рональда Рейгана, 36"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-prosp-chervonoi-kalyny-10",
+      "path": ["address"],
+      "lang": "uk",
+      "old": "просп. Червоної Калини, 10",
+      "new": "Просп. Червоної Калини, 10"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-vul-serzha-lyfaria-16-v",
+      "path": ["address"],
+      "lang": "uk",
+      "old": "вул. Сержа Лифаря, 16-В",
+      "new": "Вул. Сержа Лифаря, 16-В"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-vzdovzh-vul-serzha-lyfaria",
+      "path": ["address"],
+      "lang": "uk",
+      "old": "вул. Сержа Лифаря, 2-8",
+      "new": "Вул. Сержа Лифаря, 2-8"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-prosp-chervonoi-kalyny-20-22",
+      "path": ["address"],
+      "lang": "uk",
+      "old": "просп. Червоної Калини, 20-22",
+      "new": "Просп. Червоної Калини, 20-22"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-prosp-chervonoi-kalyny-2-b",
+      "path": ["address"],
+      "lang": "uk",
+      "old": "просп. Червоної Калини, 2-б",
+      "new": "Просп. Червоної Калини, 2-б"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-vul-liskivska",
+      "path": ["address"],
+      "lang": "uk",
+      "old": "по вул. Лісківській напроти будинку № 28",
+      "new": "По вул. Лісківській напроти будинку № 28"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-vysotskoho-bykova",
+      "path": ["address"],
+      "lang": "uk",
+      "old": "між просп. Червоної Калини та бульварами Леоніда Бикова і Володимира Висоцького",
+      "new": "Між просп. Червоної Калини та бульварами Леоніда Бикова і Володимира Висоцького"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-prosp-chervonoi-kalyny-4",
+      "path": ["address"],
+      "lang": "uk",
+      "old": "просп. Червоної Калини, 4",
+      "new": "Просп. Червоної Калини, 4"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-na-rozi-vul-ronalda-reihana-30-32",
+      "path": ["address"],
+      "lang": "uk",
+      "old": "на розі вул. Рональда Рейгана, 30-32",
+      "new": "На розі вул. Рональда Рейгана, 30-32"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-prosp-chervonoi-kalyny-3",
+      "path": ["address"],
+      "lang": "uk",
+      "old": "по просп. Червоної Калини, 3",
+      "new": "По просп. Червоної Калини, 3"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-na-vul-ronalda-reihana-34",
+      "path": ["address"],
+      "lang": "uk",
+      "old": "по вул. Рональда Рейгана, 34",
+      "new": "По вул. Рональда Рейгана, 34"
+    },
+    {
+      "kind": "green-zones",
+      "key": "skver-po-vul-mykoly-lavrukhina-11",
+      "path": ["address"],
+      "lang": "uk",
+      "old": "по вул. Миколи Лаврухіна, 11",
+      "new": "По вул. Миколи Лаврухіна, 11"
+    }
+  ]
+}

@@ -5,6 +5,10 @@
  * поэтому она двуязычная — украинский блок и английский (решение 056).
  * Английской главной ещё нет — английские ссылки ведут на украинские
  * страницы и говорят об этом.
+ *
+ * По адресу `/en/…` скрипт ставит английский блок первым, делает его
+ * заголовок `h1`, переводит `lang` и `<title>` и показывает «EN» текущим
+ * (решение 076, QA 4–5). Без JavaScript — прежний порядок.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PhoneInline from '../components/PhoneInline.astro';
@@ -14,6 +18,7 @@ import { withBase } from '../config/site';
 import { NOT_FOUND_COPY } from '../i18n/copy/not-found';
 import { hasEnglish } from '../i18n/availability';
 import { localizedPath } from '../i18n/lang';
+import { UI } from '../i18n/ui';
 
 const office = contactBySlug(contacts, 'pryimalnia');
 const uk = NOT_FOUND_COPY.uk;
@@ -21,6 +26,7 @@ const en = NOT_FOUND_COPY.en;
 const enHome = hasEnglish('/');
 const enContacts = hasEnglish('/contacts/');
 const officeEn = office?.purpose.en?.trim();
+const base = withBase('/').replace(/\/$/u, '');
 ---
 
 <BaseLayout
@@ -30,51 +36,129 @@ const officeEn = office?.purpose.en?.trim();
   indexable={false}
   errorPage
 >
-  <h1>{uk.title}</h1>
-  <p>{uk.text}</p>
+  <div
+    data-not-found
+    data-base={base}
+    data-title-en={`${en.title} — ${UI.en.nameShort}`}
+    data-nav-en={UI.en.langNav}
+    data-uk-code={UI.uk.langCode}
+    data-uk-link={UI.uk.langLink}
+  >
+    <div id="not-found-uk" lang="uk">
+      <h1>{uk.title}</h1>
+      <p>{uk.text}</p>
 
-  <ul class="list-bare mt-6">
-    <li>
-      <a href={withBase('/')}>{uk.home}</a>
-    </li>
-    <li>
-      <a href={withBase('/contacts/')}>{uk.contacts}</a>
-    </li>
-  </ul>
+      <ul class="list-bare mt-6">
+        <li>
+          <a href={withBase('/')}>{uk.home}</a>
+        </li>
+        <li>
+          <a href={withBase('/contacts/')}>{uk.contacts}</a>
+        </li>
+      </ul>
 
-  {office && (
-    <p class="mt-6">
-      {office.purpose.uk}: <PhoneInline phone={office.phone} />
-    </p>
-  )}
+      {office && (
+        <p class="mt-6">
+          {office.purpose.uk}: <PhoneInline phone={office.phone} />
+        </p>
+      )}
+    </div>
 
-  <section class="section" lang="en" aria-labelledby="not-found-en">
-    <h2 id="not-found-en">{en.title}</h2>
-    <p>{en.text}</p>
-    <ul class="list-bare mt-6">
-      <li>
-        {enHome ? (
-          <a href={withBase(localizedPath('/', 'en'))}>{en.home}</a>
-        ) : (
-          <a href={withBase('/')} hreflang="uk">
-            {en.homeUk}
-          </a>
-        )}
-      </li>
-      <li>
-        {enContacts ? (
-          <a href={withBase(localizedPath('/contacts/', 'en'))}>{en.contacts}</a>
-        ) : (
-          <a href={withBase('/contacts/')} hreflang="uk">
-            {en.contactsUk}
-          </a>
-        )}
-      </li>
-    </ul>
-    {office && officeEn && (
-      <p class="mt-6">
-        {officeEn}: <PhoneInline phone={office.phone} />
-      </p>
-    )}
-  </section>
+    <section id="not-found-en-block" class="section" lang="en" aria-labelledby="not-found-en">
+      <h2 id="not-found-en">{en.title}</h2>
+      <p>{en.text}</p>
+      <ul class="list-bare mt-6">
+        <li>
+          {enHome ? (
+            <a href={withBase(localizedPath('/', 'en'))}>{en.home}</a>
+          ) : (
+            <a href={withBase('/')} hreflang="uk">
+              {en.homeUk}
+            </a>
+          )}
+        </li>
+        <li>
+          {enContacts ? (
+            <a href={withBase(localizedPath('/contacts/', 'en'))}>{en.contacts}</a>
+          ) : (
+            <a href={withBase('/contacts/')} hreflang="uk">
+              {en.contactsUk}
+            </a>
+          )}
+        </li>
+      </ul>
+      {office && officeEn && (
+        <p class="mt-6">
+          {officeEn}: <PhoneInline phone={office.phone} />
+        </p>
+      )}
+    </section>
+  </div>
 </BaseLayout>
+
+<script>
+  /** Английский адрес — английский блок первым и «EN» текущим (решение 076, QA 4–5). */
+  function retag(el: Element, tag: 'h1' | 'h2'): void {
+    const next = document.createElement(tag);
+    for (const attr of Array.from(el.attributes)) next.setAttribute(attr.name, attr.value);
+    next.append(...Array.from(el.childNodes));
+    el.replaceWith(next);
+  }
+
+  function englishFirst(root: HTMLElement): void {
+    const base = root.dataset.base ?? '';
+    const ukBlock = root.querySelector('#not-found-uk');
+    const enBlock = root.querySelector('#not-found-en-block');
+    if (ukBlock === null || enBlock === null) return;
+    root.insertBefore(enBlock, ukBlock);
+    enBlock.classList.remove('section');
+    ukBlock.classList.add('section');
+    const ukTitle = ukBlock.querySelector('h1');
+    const enTitle = enBlock.querySelector('h2');
+    if (ukTitle !== null) retag(ukTitle, 'h2');
+    if (enTitle !== null) retag(enTitle, 'h1');
+    document.documentElement.lang = 'en';
+    if (root.dataset.titleEn) document.title = root.dataset.titleEn;
+
+    const ukHref = `${base}/`;
+    const ukLabel = `${root.dataset.ukCode ?? 'UA'}<span class="vh"> — ${root.dataset.ukLink ?? ''}</span>`;
+
+    const pill = document.querySelector<HTMLElement>('.lang-switch');
+    if (pill !== null) {
+      pill.dataset.current = 'en';
+      if (root.dataset.navEn) pill.setAttribute('aria-label', root.dataset.navEn);
+      const ukItem = pill.querySelector('.lang-switch__item--uk');
+      const enItem = pill.querySelector('.lang-switch__item--en');
+      if (ukItem !== null && enItem !== null) {
+        const link = document.createElement('a');
+        link.className = ukItem.className;
+        link.href = ukHref;
+        link.hreflang = 'uk';
+        link.lang = 'uk';
+        link.innerHTML = ukItem.innerHTML;
+        ukItem.replaceWith(link);
+        const current = document.createElement('span');
+        current.className = enItem.className;
+        current.setAttribute('aria-current', 'true');
+        current.innerHTML = enItem.innerHTML;
+        enItem.replaceWith(current);
+      }
+    }
+
+    const coin = document.querySelector<HTMLAnchorElement>('.lang-coin__link');
+    if (coin !== null) {
+      coin.classList.replace('lang-coin__link--uk', 'lang-coin__link--en');
+      coin.href = ukHref;
+      coin.hreflang = 'uk';
+      coin.lang = 'uk';
+      coin.innerHTML = ukLabel;
+      const nav = coin.closest('nav');
+      if (nav !== null && root.dataset.navEn) nav.setAttribute('aria-label', root.dataset.navEn);
+    }
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-not-found]');
+  if (root !== null && location.pathname.startsWith(`${root.dataset.base ?? ''}/en/`)) {
+    englishFirst(root);
+  }
+</script>

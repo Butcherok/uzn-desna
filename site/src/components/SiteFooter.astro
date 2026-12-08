@@ -14,10 +14,10 @@
  */
 import { hasEnglish } from '../i18n/availability';
 import type { Contact } from '@uzn/shared';
-import { mailtoLinkHtml, textLines } from '@uzn/shared';
+import { formatDate, mailtoLinkHtml, textLines } from '@uzn/shared';
 import PhoneLink from './PhoneLink.astro';
 import { ENTERPRISE, NETWORK_LINKS, withBase } from '../config/site';
-import { INTL_LOCALE, type Lang } from '../i18n/lang';
+import type { Lang } from '../i18n/lang';
 import { UI } from '../i18n/ui';
 
 interface Props {
@@ -49,8 +49,8 @@ const a11yPath =
 const office = contacts[0];
 /** Даты — по киевскому времени: сборка идёт на сервере в UTC. */
 const KYIV = { timeZone: 'Europe/Kyiv' } as const;
-const updated = new Date(updatedAt).toLocaleDateString(INTL_LOCALE[lang], KYIV);
 const updatedIso = new Date(updatedAt).toLocaleDateString('sv-SE', KYIV);
+const updated = formatDate(updatedIso, lang);
 const year = new Intl.DateTimeFormat('en', { ...KYIV, year: 'numeric' }).format(new Date());
 ---
 

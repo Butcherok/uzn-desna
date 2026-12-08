@@ -63,7 +63,7 @@ export function statusLabel(status: string, lang: TenderLang = 'uk'): string {
     : (STATUS_LABELS_EN[status] ?? STATUS_UNKNOWN_EN);
 }
 
-/** Дата на языке страницы: `ДД.ММ.РРРР` / `DD/MM/YYYY` (`formatDate`, ТЗ 5.1). */
+/** Дата на языке страницы: `ДД.ММ.РРРР` / `4 Dec 2026` (`formatDate`, ТЗ 5.1). */
 const dateFor = (iso: string, lang: TenderLang): string => formatDate(iso, lang);
 
 const NBSP = ' ';

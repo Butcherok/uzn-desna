@@ -10,7 +10,14 @@ import { emptyFeedFile, mergeItems, nextFeedFile, toFeedItem } from './merge.js'
 import { parseAtom, parseRss, parseWpPosts } from './parse.js';
 import type { RawEntry } from './parse.js';
 import { CONVERSATION_TOPICS, fetchSource } from './sources.js';
-import { decodeEntities, excerptOf, normalizedTitle, stripHtml, urlKey } from './text.js';
+import {
+  cleanTitle,
+  decodeEntities,
+  excerptOf,
+  normalizedTitle,
+  stripHtml,
+  urlKey,
+} from './text.js';
 import { matchesTopic } from './topic.js';
 
 const RULES: FeedRules = (() => {
@@ -59,6 +66,17 @@ describe('лента: словарь тем на украинских строк
 });
 
 describe('лента: текст', () => {
+  it('снимает выделение Markdown в заголовке и отрывке, в том числе без пары (решение 076)', () => {
+    expect(cleanTitle('❄️ **Обробка парків та скверів від ожеледиці ❄️')).toBe(
+      '❄️ Обробка парків та скверів від ожеледиці ❄️',
+    );
+    expect(cleanTitle('🍂 **Листя має опадати, а не горіти!** 🍁')).toBe(
+      '🍂 Листя має опадати, а не горіти! 🍁',
+    );
+    expect(cleanTitle('__Новина__ * зірочка')).toBe('Новина * зірочка');
+    expect(excerptOf('<p>**Увага:** роботи</p>')).toBe('Увага: роботи');
+  });
+
   it('разбирает сущности WordPress', () => {
     expect(decodeEntities('Клени Фрімана &#171;Отем Блейз&#187; &amp; об&#8217;єкт')).toBe(
       'Клени Фрімана «Отем Блейз» & об’єкт',
@@ -300,6 +318,17 @@ describe('лента: слияние и вытеснение', () => {
     const sameTitle = { ...item(KZB, 2, '2026-11-02T00:00:00.000Z'), title: 'Новина 1!' };
     const merged = mergeItems([old], [again, sameTitle], new Set(['kyivzelenbud']), MERGE_NOW);
     expect(merged).toEqual([old]);
+  });
+
+  it('чистит выделение Markdown у сохранённых раньше записей (решение 076)', () => {
+    const saved = {
+      ...item(TC, 1, '2026-11-01T00:00:00.000Z'),
+      title: '❄️ **Сніг',
+      excerpt: '**x**',
+    };
+    const [merged] = mergeItems([saved], [], new Set([TC.id]), MERGE_NOW);
+    expect(merged?.title).toBe('❄️ Сніг');
+    expect(merged?.excerpt).toBe('x');
   });
 
   it('хранит публикации за год, новые первыми; выключенный источник уходит', () => {

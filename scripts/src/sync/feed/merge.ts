@@ -11,7 +11,7 @@ import type { FeedFile, FeedItem, FeedRuleSource, FeedSourceId, SyncErrorCode } 
 import type { RawEntry } from './parse.js';
 import type { FeedVia } from './sources.js';
 import { SOURCES } from './sources.js';
-import { excerptOf, normalizedTitle, urlKey } from './text.js';
+import { excerptOf, normalizedTitle, stripEmphasis, urlKey } from './text.js';
 
 export type FeedOutcome =
   | {
@@ -89,7 +89,12 @@ export function mergeItems(
     if (seenUrl.has(item.urlKey) || seenTitle.has(title)) continue;
     seenUrl.add(item.urlKey);
     seenTitle.add(title);
-    out.push(item);
+    // Записи, сохранённые до решения 076, чистятся при следующем прогоне.
+    out.push({
+      ...item,
+      title: stripEmphasis(item.title),
+      excerpt: item.excerpt === null ? null : stripEmphasis(item.excerpt),
+    });
   }
   return out.sort(byNewest).slice(0, FEED_ITEMS_MAX);
 }
