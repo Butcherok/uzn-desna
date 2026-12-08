@@ -1044,6 +1044,13 @@ button.pill__item { cursor: pointer; }
 /* Ссылки цепочки — самостоятельные цели, не слова в предложении: 44 px высоты */
 .crumbs a { display: inline-flex; align-items: center; min-height: var(--tap); min-width: var(--tap); }
 .crumbs [aria-current="page"] { color: var(--c-deep); }
+/* Уже 768 px — одна ссылка «‹ <родитель>»: цепочка в три звена переносилась
+   в две-три строки над `h1` (ТЗ 3.1; решение 076, Д 7). */
+@media (max-width: 47.99em) {
+  .crumbs li { display: none; }
+  .crumbs li:nth-last-child(2) { display: flex; }
+  .crumbs li:nth-last-child(2)::before { content: "‹"; content: "‹" / ""; margin-inline: 0 var(--s-2); }
+}
 
 /* ---------- «Заява про доступність» (ТЗ 4.14; решение 054) ---------- */
 .a11y-how h3 { font-size: var(--fs-h4); }
