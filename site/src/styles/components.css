@@ -1177,6 +1177,15 @@ a.pager__link:hover { background: var(--c-pale); color: var(--c-ink); }
 }
 .gallery__dot[data-current] { width: 44px; }
 .gallery__dot[data-current]::before { width: 32px; opacity: 1; background: var(--c-mid); }
+/* Телефон: ряд из 12 точек — одной строкой и на 320 px (11 × 20 + 36 = 256 px;
+   решение 076, Д 1; решение 081, п. 2) */
+@media (max-width: 37.49em) {
+  .gallery__dots { flex-wrap: nowrap; }
+  .gallery__dot { width: 20px; }
+  .gallery__dot::before { width: 8px; height: 8px; }
+  .gallery__dot[data-current] { width: 36px; }
+  .gallery__dot[data-current]::before { width: 24px; }
+}
 .gallery__count { display: block; text-align: center; font-size: var(--fs-caption); color: var(--c-deep); font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: no-preference) { .gallery__track { scroll-behavior: smooth; } }
 
