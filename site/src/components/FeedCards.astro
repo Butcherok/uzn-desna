@@ -79,9 +79,12 @@ const sourceLang = (name: string): 'uk' | undefined => (CYRILLIC.test(name) ? 'u
       <Heading class="card__title card__clamp" lang={card.lang} id={`feed-t-${i}`}>
         {card.title}
       </Heading>
-      <p class="card__text card__clamp card__excerpt" lang={card.lang}>
-        {card.excerpt ?? ''}
-      </p>
+      {/* Пустой отрывок не выводится (решение 081, п. 6) */}
+      {card.excerpt?.trim() && (
+        <p class="card__text card__clamp card__excerpt" lang={card.lang}>
+          {card.excerpt}
+        </p>
+      )}
       <p class="card__meta">
         <span lang={sourceLang(card.source)}>{card.source}</span> ·{' '}
         <time datetime={card.isoDate}>{card.date}</time>

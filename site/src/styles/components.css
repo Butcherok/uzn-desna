@@ -187,7 +187,10 @@ main > :last-child { margin-bottom: 0; }
   text-decoration: none;
 }
 .tel:hover { background: var(--c-pale); color: var(--c-ink); }
-.tel .ico { flex: none; color: var(--c-deep); }
+/* Трубка — по первой строке, а не по центру кнопки в две строки
+   (решение 076, Д 14; решение 081, п. 5) */
+.tel { align-items: flex-start; }
+.tel .ico { flex: none; color: var(--c-deep); margin-top: calc((var(--lh-body) * 1em - 20px) / 2); }
 .tel__num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tel__hint { display: block; font-weight: 400; font-size: var(--fs-caption); color: var(--c-deep); }
 .tel + .tel { margin-top: var(--tap-gap); }
@@ -269,6 +272,12 @@ main p a { overflow-wrap: break-word; }
 }
 .card--feed .card__title.card__clamp { min-height: calc(3em * var(--lh-head)); }
 .card__excerpt { margin-top: var(--s-3); min-height: calc(3em * var(--lh-body)); }
+/* Телефон, одна колонка: высота карточки — по содержимому, место под
+   заголовок и отрывок не держится (решение 076, Д 2, QA 8; решение 081, п. 6) */
+@media (max-width: 37.49em) {
+  .grid--even { grid-auto-rows: auto; }
+  .card--feed .card__title.card__clamp, .card__excerpt { min-height: 0; }
+}
 .card__meta { margin: auto 0 0; padding-top: var(--s-3); color: var(--c-deep); font-size: var(--fs-caption); }
 .card__actions {
   margin-block: var(--s-2) 0;
@@ -315,7 +324,8 @@ main p a { overflow-wrap: break-word; }
 }
 .leader__name { margin: 0; font-size: var(--fs-h4); font-family: var(--f-head); font-weight: 700; }
 .leader__post { margin: var(--s-1) 0 0; font-size: var(--fs-caption); color: var(--c-deep); }
-.leader__bio { border-top: var(--bw) solid var(--c-line); padding-top: var(--s-3); }
+/* На всю ширину карточки: `.leader` прижимает детей к началу (решение 076, Д 3) */
+.leader__bio { align-self: stretch; border-top: var(--bw) solid var(--c-line); padding-top: var(--s-3); }
 .leader__bio > summary {
   min-height: var(--tap); display: flex; align-items: center; gap: var(--s-2);
   cursor: pointer; font-weight: 600; color: var(--c-mid); list-style: none;
@@ -376,6 +386,9 @@ main p a { overflow-wrap: break-word; }
 .nums { display: grid; gap: var(--s-2); grid-template-columns: repeat(3, 1fr); }
 .num { background: var(--c-pale); border-radius: var(--r-sm); padding: var(--s-3) var(--s-2); text-align: center; }
 .num__v { display: block; font-family: var(--f-text); font-weight: 700; font-size: var(--fs-num); line-height: 1.1; }
+/* Длинное число — мельче, класс ставит сборка по ряду (решение 081, п. 4) */
+.num__v--m { font-size: calc(var(--fs-num) * 0.86); }
+.num__v--l { font-size: calc(var(--fs-num) * 0.76); }
 .num__l { display: block; margin-top: var(--s-1); font-size: var(--fs-caption); line-height: 1.3; color: var(--c-deep); }
 
 /* ---------- Шапка (ТЗ 3.1) ---------- */
@@ -841,6 +854,9 @@ button.pill__item { cursor: pointer; }
 .site-footer__login svg {
   fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
 }
+/* Поля по бокам минус 10 px: зона 44 px заходит только на «·» своего и
+   следующего пункта, не на соседние ссылки (решение 081, п. 1). */
+.site-footer__bar a.site-footer__login { margin-inline: -10px; }
 .site-footer__bar a.site-footer__login:hover { color: var(--c-mint); }
 .site-footer__bar a.site-footer__login:focus-visible { outline-offset: -2px; }
 /* Телефон: снизу запас под кнопку «Нагору» (48 px у края экрана; Д 19) */
@@ -849,9 +865,18 @@ button.pill__item { cursor: pointer; }
   /* Правый край строки — под кнопкой «Нагору»: ссылка туда не попадает */
   .site-footer__bar { padding-right: 3.5rem; }
 }
+/* ПК: группы по краям (вариант A, решение 081). Справа запас под «Нагору»
+   считается от края окна: 5 rem от края экрана минус поле контейнера. У первого
+   пункта правой группы «·» нет — группы разнесены промежутком. */
 @media (min-width: 64em) {
-  .site-footer__bar { display: flex; flex-wrap: wrap; align-items: center; }
+  .site-footer__bar {
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; column-gap: var(--s-5);
+    padding-right: max(0px, calc(5rem - (100vw - 100%) / 2));
+  }
   .site-footer__bar .site-footer__row + .site-footer__row { margin-top: 0; margin-inline-start: 0; }
+  .site-footer__row + .site-footer__row > .site-footer__item:first-child { padding-inline-start: 0; text-indent: 0; }
+  .site-footer__row + .site-footer__row > .site-footer__item:first-child::before { content: none; }
 }
 .ext::after { content: "↗"; margin-left: 0.25em; font-size: 0.9em; }
 @media (min-width: 37.5em) { .site-footer__grid { grid-template-columns: repeat(2, 1fr); } }
@@ -945,6 +970,21 @@ button.pill__item { cursor: pointer; }
   .specs th { border: 0; padding-bottom: 0; font-size: var(--fs-caption); color: var(--c-deep); }
   .specs td { border: 0; padding-top: 0; }
 }
+/* «Реквізити» шириной с таблицу «Що доглядаємо» — по мере строки
+   (решение 076, Д 11) */
+.specs.specs--measure { max-width: var(--measure); }
+/* Перечень по мере строки текста, как абзац (решение 076, Д 10) */
+.measure { max-width: var(--measure); }
+/* Телефоны «Контактів» от 1024 px — две колонки; строка — блок «подпись над
+   номером» с линией снизу (решение 076, Д 13; решение 081, п. 5).
+   «Реквізити» (.specs без модификатора) не меняются. */
+@media (min-width: 64em) {
+  .specs--phones, .specs--phones tr, .specs--phones th, .specs--phones td { display: block; width: auto; }
+  .specs--phones tbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); }
+  .specs--phones tr { padding: var(--s-3) 0; border-bottom: var(--bw) solid var(--c-line); }
+  .specs--phones th, .specs--phones td { border: 0; padding: 0; }
+  .specs--phones th { margin-bottom: var(--s-2); }
+}
 
 /* ---------- Повышенный контраст и системные цвета (решение 054) ----------
    `prefers-contrast: more` — значения токенов в tokens.css; здесь только то,
@@ -1009,6 +1049,13 @@ button.pill__item { cursor: pointer; }
 /* Ссылки цепочки — самостоятельные цели, не слова в предложении: 44 px высоты */
 .crumbs a { display: inline-flex; align-items: center; min-height: var(--tap); min-width: var(--tap); }
 .crumbs [aria-current="page"] { color: var(--c-deep); }
+/* Уже 768 px — одна ссылка «‹ <родитель>»: цепочка в три звена переносилась
+   в две-три строки над `h1` (ТЗ 3.1; решение 076, Д 7). */
+@media (max-width: 47.99em) {
+  .crumbs li { display: none; }
+  .crumbs li:nth-last-child(2) { display: flex; }
+  .crumbs li:nth-last-child(2)::before { content: "‹"; content: "‹" / ""; margin-inline: 0 var(--s-2); }
+}
 
 /* ---------- «Заява про доступність» (ТЗ 4.14; решение 054) ---------- */
 .a11y-how h3 { font-size: var(--fs-h4); }
@@ -1096,10 +1143,22 @@ a.pager__link:hover { background: var(--c-pale); color: var(--c-ink); }
 .card--zone .card__meta { padding-top: var(--s-1); }
 .card__media--zone { aspect-ratio: 4 / 3; }
 
-.zone__title { text-align: center; }
+/* Страница объекта — одна левая кромка (решение 076, Д 8; заменяет название
+   по центру из решения 061): колонка той же ширины, что карусель, с полем,
+   равным отступу текущего кадра — 8 % ленты (13 % от 600 px) плюс поле слайда.
+   Одно фото и заглушка — колонка 800 px без поля. */
+.zone__edge {
+  box-sizing: border-box; max-width: 1000px; margin-inline: auto;
+  padding-inline: calc(min(1000px, 100%) * 0.08 + var(--s-1));
+}
+@media (min-width: 37.5em) {
+  .zone__edge { padding-inline: calc(min(1000px, 100%) * 0.13 + var(--s-1)); }
+}
+.zone__edge.zone__edge--single { max-width: 800px; padding-inline: 0; }
+.zone__title { text-align: start; }
 .zone__meta {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-1) var(--s-4);
-  margin: var(--s-2) auto var(--s-6); text-align: center; color: var(--c-deep);
+  display: flex; flex-wrap: wrap; justify-content: flex-start; gap: var(--s-1) var(--s-4);
+  margin-block: var(--s-2) var(--s-6); text-align: start; color: var(--c-deep);
 }
 
 .gallery { max-width: 800px; margin: 0 auto var(--s-6); }
@@ -1165,6 +1224,15 @@ a.pager__link:hover { background: var(--c-pale); color: var(--c-ink); }
 }
 .gallery__dot[data-current] { width: 44px; }
 .gallery__dot[data-current]::before { width: 32px; opacity: 1; background: var(--c-mid); }
+/* Телефон: ряд из 12 точек — одной строкой и на 320 px (11 × 20 + 36 = 256 px;
+   решение 076, Д 1; решение 081, п. 2) */
+@media (max-width: 37.49em) {
+  .gallery__dots { flex-wrap: nowrap; }
+  .gallery__dot { width: 20px; }
+  .gallery__dot::before { width: 8px; height: 8px; }
+  .gallery__dot[data-current] { width: 36px; }
+  .gallery__dot[data-current]::before { width: 24px; }
+}
 .gallery__count { display: block; text-align: center; font-size: var(--fs-caption); color: var(--c-deep); font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: no-preference) { .gallery__track { scroll-behavior: smooth; } }
 
@@ -1229,7 +1297,7 @@ a.pager__link:hover { background: var(--c-pale); color: var(--c-ink); }
 /* Повышенный контраст: тени сняты (токены), кнопку отделяет рамка */
 @media (prefers-contrast: more) { .to-top { border: var(--bw) solid var(--c-border); } }
 
-.zone__text { max-width: 72ch; margin-inline: auto; }
+
 .zone__more { margin-top: var(--s-3); }
 .zone__more > summary { list-style: none; width: fit-content; }
 .zone__more > summary::-webkit-details-marker { display: none; }
@@ -1242,9 +1310,16 @@ a.pager__link:hover { background: var(--c-pale); color: var(--c-ink); }
 /* Отдельные ссылки, не слово в предложении: цель 44 px (ТЗ 11.1, п. 4) */
 .zone__meta a { display: inline-flex; align-items: center; min-height: var(--tap); }
 .zone__meta { align-items: center; }
-/* Переключатель «Усі · Парки · Сквери» — в одну строку от 360 px, на 320 — в две */
+/* Переключатель «Усі · Парки · Сквери» — в одну строку на всех ширинах (до 360 px — правило ниже) */
 .zone-filter .btn {
   width: auto; min-height: var(--tap); gap: 0;
   padding: var(--s-2) var(--s-3); font-size: 1rem;
 }
 .zone-filter__list { gap: var(--s-2); }
+/* 320–359 px: три чипа в одну строку, 273 px из 273 (замер uk/en; решение 076,
+   Д 17; решение 081, п. 3). Цель по высоте остаётся 44 px. */
+@media (max-width: 22.49em) {
+  .zone-filter__list { gap: 6px; flex-wrap: nowrap; }
+  .zone-filter .btn { padding-inline: 6px; font-size: var(--fs-caption); }
+  .zone-filter__count { margin-left: 3px; }
+}
