@@ -1,9 +1,54 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T05:59:18.390Z",
+  "generatedAt": "2026-12-09T18:29:27.120Z",
   "source": "sync",
   "state": "data",
   "items": [
+    {
+      "urlKey": "podol.kyivzelenbud.com/news/publications/rozchyshhennya-pishohidnyh-dorizhok-pislya-snigopadu",
+      "url": "https://podol.kyivzelenbud.com/news/publications/rozchyshhennya-pishohidnyh-dorizhok-pislya-snigopadu/",
+      "title": "Розчищення пішохідних доріжок після снігопаду",
+      "sourceId": "podol",
+      "sourceName": "КП УЗН Подільського району",
+      "sourceDomain": "podol.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-09T10:34:41.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": null,
+      "via": "tag",
+      "fetchedAt": "2026-12-09T18:29:27.120Z"
+    },
+    {
+      "urlKey": "podol.kyivzelenbud.com/news/doglyad-za-vichnozelenymy-nasadzhennyamy-v-zymovyj-period",
+      "url": "https://podol.kyivzelenbud.com/news/doglyad-za-vichnozelenymy-nasadzhennyamy-v-zymovyj-period/",
+      "title": "Догляд за вічнозеленими насадженнями в зимовий період",
+      "sourceId": "podol",
+      "sourceName": "КП УЗН Подільського району",
+      "sourceDomain": "podol.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-09T10:30:52.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/d5258f02cd88.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-09T18:29:27.120Z"
+    },
+    {
+      "urlKey": "desna.kyivzelenbud.com/news/publications/u-stolytsi-znovu-zasnizhylo",
+      "url": "https://desna.kyivzelenbud.com/news/publications/u-stolytsi-znovu-zasnizhylo/",
+      "title": "У столиці знову засніжило! ❄️",
+      "sourceId": "desna",
+      "sourceName": "КП УЗН Деснянського району",
+      "sourceDomain": "desna.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-09T07:59:47.000Z",
+      "excerpt": "Поки місто лише прокидається, працівники КП УЗН Деснянського району вже з самого ранку дбають про чистоту та безпеку на балансових територіях. 💪 Очищаємо від снігу пішохідні доріжки, алеї та інші…",
+      "category": null,
+      "imagePath": "media/feed/84bf018816a3.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-09T18:29:27.120Z"
+    },
     {
       "urlKey": "desna.kyivzelenbud.com/news/pratsivnyky-kp-uzn-desnyanskogo-rajonu-popovnyuyut-spetsialni-kontejnery-pishhano-solyanoyu-sumishshyu-v-parkah-i-skverah",
       "url": "https://desna.kyivzelenbud.com/news/pratsivnyky-kp-uzn-desnyanskogo-rajonu-popovnyuyut-spetsialni-kontejnery-pishhano-solyanoyu-sumishshyu-v-parkah-i-skverah/",
@@ -4265,7 +4310,7 @@
       "fetchedAt": "2026-11-20T08:48:40.822Z"
     }
   ],
-  "fetchedAt": "2026-12-09T05:59:18.390Z",
-  "lastSuccessAt": "2026-12-09T05:59:18.390Z",
+  "fetchedAt": "2026-12-09T18:29:27.120Z",
+  "lastSuccessAt": "2026-12-09T18:29:27.120Z",
   "sourceErrors": []
 }
