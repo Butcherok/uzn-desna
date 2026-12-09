@@ -1,5 +1,5 @@
 /**
- * Утверждённые правки украинских текстов (решение 064), по образцу
+ * Утверждённые правки текстов (решение 064; английских — решение 082), по образцу
  * дозаполнения переводов (решение 059):
  *
  * - текст меняется, только если в БД он совпадает с утверждённым `old`:
@@ -40,7 +40,8 @@ export async function applyTextFixes(
   const outcome: FixOutcome = { fixed: {}, skipped: [] };
   let complete = true;
   for (const item of seed.items) {
-    const label = `${item.kind}/${item.key}/${item.path.join('.')}`;
+    const lang = item.lang;
+    const label = `${item.kind}/${item.key}/${item.path.join('.')}${lang === 'uk' ? '' : `.${lang}`}`;
     const records = await store.listContent(item.kind);
     const record = records.find((r) => r.key === item.key && r.deletedAt === null);
     if (!record) {
@@ -50,12 +51,12 @@ export async function applyTextFixes(
     }
     const data = structuredClone(record.data);
     const text = langAt(data, item.path);
-    if (!text || text['uk'] === item.new) continue; // уже исправлено
-    if (text['uk'] !== item.old) {
+    if (!text || text[lang] === item.new) continue; // уже исправлено
+    if (text[lang] !== item.old) {
       outcome.skipped.push(label);
       continue;
     }
-    text['uk'] = item.new;
+    text[lang] = item.new;
     kindDef(item.kind).schema.parse(data);
     const ok = await store.replaceContent({ ...record, data, updatedAt: now }, record.updatedAt);
     if (!ok) {

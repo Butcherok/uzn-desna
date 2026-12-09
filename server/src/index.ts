@@ -17,6 +17,8 @@ import {
   EN_GREEN_ZONES_BACKFILL_ID,
   EN_GREEN_ZONES_CONTENT,
   UK_FIXES_GREEN_ZONES,
+  FIXES_2_GREEN_ZONES,
+  FIXES_2_GREEN_ZONES_ID,
   UK_FIXES_GREEN_ZONES_ID,
   EN_PAGES_BACKFILL_ID,
   EN_PAGES_CONTENT,
@@ -129,6 +131,14 @@ async function main(): Promise<void> {
         EN_GREEN_ZONES_BACKFILL_ID,
       );
       if (zonesEn) app.log.info({ translated: zonesEn }, 'green zones english texts backfilled');
+      // После перевода: правки 082 касаются и английских текстов.
+      const fixed2 = await applyTextFixes(
+        store,
+        FIXES_2_GREEN_ZONES,
+        new Date(),
+        FIXES_2_GREEN_ZONES_ID,
+      );
+      if (fixed2) app.log.info({ fixed: fixed2 }, 'green zone text fixes applied');
     } catch (err) {
       const delay = RETRY_DELAYS_MS[Math.min(attempt, RETRY_DELAYS_MS.length - 1)] ?? 60_000;
       app.log.warn({ err, retryInMs: delay }, 'database preparation failed, will retry');

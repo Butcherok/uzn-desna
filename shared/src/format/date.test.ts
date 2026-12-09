@@ -16,8 +16,10 @@ describe('formatDate', () => {
   });
 });
 
-describe('formatDate по-английски (решение 056)', () => {
-  it('ДД/ММ/РРРР — британский порядок', () => {
-    expect(formatDate('2002-01-09', 'en')).toBe('09/01/2002');
+describe('formatDate по-английски (решение 076, QA 11)', () => {
+  it('день без нуля, месяц словом: 4 Dec 2026', () => {
+    expect(formatDate('2002-01-09', 'en')).toBe('9 Jan 2002');
+    expect(formatDate('2026-12-04', 'en')).toBe('4 Dec 2026');
+    expect(formatDate('2026-11-17T14:00:00.000Z', 'en')).toBe('17 Nov 2026');
   });
 });

@@ -16,6 +16,7 @@ import enContent from '../../../data/seed/en-content.json';
 import enPages from '../../../data/seed/en-pages.json';
 import enGreenZones from '../../../data/seed/en-green-zones.json';
 import ukFixesGreenZones from '../../../data/seed/uk-fixes-green-zones.json';
+import fixes2GreenZones from '../../../data/seed/fixes-2-green-zones.json';
 import greenZonesSeed from '../../../data/seed/green-zones.json';
 import {
   greenZonesSeedSchema,
@@ -58,6 +59,9 @@ export const EN_PAGES_BACKFILL_ID = '2026-11-en-pages';
  */
 export const UK_FIXES_GREEN_ZONES: TextFixSeed = textFixSeedSchema.parse(ukFixesGreenZones);
 export const UK_FIXES_GREEN_ZONES_ID = '2026-12-uk-fixes-green-zones';
+/** Однородность текстов зон: подзаголовки, адреса с заглавной (решение 082). */
+export const FIXES_2_GREEN_ZONES: TextFixSeed = textFixSeedSchema.parse(fixes2GreenZones);
+export const FIXES_2_GREEN_ZONES_ID = '2026-12-fixes-2-green-zones';
 export const EN_GREEN_ZONES_CONTENT: TranslationSeed = translationSeedSchema.parse(enGreenZones);
 export const EN_GREEN_ZONES_BACKFILL_ID = '2026-12-en-green-zones';
 

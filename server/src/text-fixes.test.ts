@@ -3,6 +3,8 @@ import { MemoryStore } from './gateway/memory-store.js';
 import {
   EN_GREEN_ZONES_BACKFILL_ID,
   EN_GREEN_ZONES_CONTENT,
+  FIXES_2_GREEN_ZONES,
+  FIXES_2_GREEN_ZONES_ID,
   GREEN_ZONES_SEED,
   GREEN_ZONES_SEED_ID,
   UK_FIXES_GREEN_ZONES,
@@ -62,5 +64,26 @@ describe('applyTextFixes (решение 064)', () => {
     const out = await applyTextFixes(store, UK_FIXES_GREEN_ZONES, now, UK_FIXES_GREEN_ZONES_ID);
     expect(out?.skipped).toEqual([`green-zones/${item.key}/description`]);
     expect(rec.key).toBe('park-dshk');
+  });
+});
+
+describe('applyTextFixes, вторая серия (решение 082)', () => {
+  it('after seed, first fixes and English backfill: 31 fixes, Ukrainian and English', async () => {
+    const store = await zonesStore();
+    await applyTextFixes(store, UK_FIXES_GREEN_ZONES, now, UK_FIXES_GREEN_ZONES_ID);
+    await backfillTranslations(store, EN_GREEN_ZONES_CONTENT, now, EN_GREEN_ZONES_BACKFILL_ID);
+    const out = await applyTextFixes(store, FIXES_2_GREEN_ZONES, now, FIXES_2_GREEN_ZONES_ID);
+    expect(out).toEqual({ fixed: { 'green-zones': 31 }, skipped: [] });
+    const vatutin = (await zone(store, 'park-imeni-romana-shukhevycha')).data.description as {
+      uk: string;
+      en: string;
+    };
+    expect(vatutin.uk).toMatch(/^\*\*Колишня назва:\*\* /u);
+    expect(vatutin.en).toMatch(/^\*\*Former name:\*\* /u);
+    const kyoto = (await zone(store, 'park-kioto')).data.address as { uk: string };
+    expect(kyoto.uk).toMatch(/^Простягається/u);
+    for (const rec of await store.listContent('green-zones')) {
+      expect((rec.data.address as { uk: string }).uk).toMatch(/^\p{Lu}/u);
+    }
   });
 });

@@ -12,11 +12,11 @@
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PhoneInline from '../components/PhoneInline.astro';
-import { mailtoLinkHtml } from '@uzn/shared';
+import { formatDate, mailtoLinkHtml } from '@uzn/shared';
 import { contacts, enterprise } from '../gateway/data';
 import { contactBySlug } from '../domain/contacts';
 import { A11Y_REVIEWED_AT, withBase } from '../config/site';
-import { INTL_LOCALE, localizedPath, type Lang } from '../i18n/lang';
+import { localizedPath, type Lang } from '../i18n/lang';
 import { UI } from '../i18n/ui';
 import { pick } from '../i18n/text';
 import { hasEnglish } from '../i18n/availability';
@@ -29,11 +29,7 @@ const { lang } = Astro.props;
 const ui = UI[lang];
 const section = ui.sections['/accessibility/'];
 const office = contactBySlug(contacts, 'pryimalnia');
-const KYIV = { timeZone: 'Europe/Kyiv' } as const;
-const reviewed = new Date(`${A11Y_REVIEWED_AT}T12:00:00Z`).toLocaleDateString(
-  INTL_LOCALE[lang],
-  KYIV,
-);
+const reviewed = formatDate(A11Y_REVIEWED_AT, lang);
 const siteUrl = new URL(withBase(localizedPath('/', lang)), Astro.site).href;
 const zonesInEnglish = hasEnglish('/green-zones/');
 

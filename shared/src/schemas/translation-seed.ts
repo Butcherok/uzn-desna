@@ -56,6 +56,8 @@ export const textFixSeedSchema = z.object({
         kind: translationSeedItemSchema.shape.kind,
         key: z.string().min(1),
         path: translationSeedItemSchema.shape.path,
+        /** Язык правки; по умолчанию украинский (решение 064). `en` — решение 082. */
+        lang: z.enum(['uk', 'en']).default('uk'),
         old: z.string().min(1),
         new: z.string().min(1),
       }),
