@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T15:58:36.368Z",
+  "generatedAt": "2026-12-09T05:59:18.390Z",
   "source": "sync",
   "state": "data",
   "items": [
@@ -112,7 +112,7 @@
     {
       "urlKey": "desna.kyivzelenbud.com/news/foto/obrobka-parkiv-ta-skveriv-vid-ozheledytsi",
       "url": "https://desna.kyivzelenbud.com/news/foto/obrobka-parkiv-ta-skveriv-vid-ozheledytsi/",
-      "title": "❄️ **Обробка парків та скверів від ожеледиці ❄️",
+      "title": "❄️ Обробка парків та скверів від ожеледиці ❄️",
       "sourceId": "desna",
       "sourceName": "КП УЗН Деснянського району",
       "sourceDomain": "desna.kyivzelenbud.com",
@@ -382,7 +382,7 @@
     {
       "urlKey": "desna.kyivzelenbud.com/news/pershyj-snig-u-stolytsi-i-parky-ta-skvery-zagraly-novymy-barvamy",
       "url": "https://desna.kyivzelenbud.com/news/pershyj-snig-u-stolytsi-i-parky-ta-skvery-zagraly-novymy-barvamy/",
-      "title": "❄️ **Перший сніг у столиці — і парки та сквери заграли новими барвами!** 🌿🤍",
+      "title": "❄️ Перший сніг у столиці — і парки та сквери заграли новими барвами! 🌿🤍",
       "sourceId": "desna",
       "sourceName": "КП УЗН Деснянського району",
       "sourceDomain": "desna.kyivzelenbud.com",
@@ -1057,7 +1057,7 @@
     {
       "urlKey": "desna.kyivzelenbud.com/news/foto/lystya-maye-opadaty-a-ne-gority-spalyuyuchy-opale-lystya-vy-zabrudnyuyete-povitrya-yakym-dyhayemo-my-ta-nashi-dity-dym-vid-spalenogo-lystya-mistyt-shkidlyvi-rechovyny-shho-negatyvno-vplyvayut-na-zdor",
       "url": "https://desna.kyivzelenbud.com/news/foto/lystya-maye-opadaty-a-ne-gority-spalyuyuchy-opale-lystya-vy-zabrudnyuyete-povitrya-yakym-dyhayemo-my-ta-nashi-dity-dym-vid-spalenogo-lystya-mistyt-shkidlyvi-rechovyny-shho-negatyvno-vplyvayut-na-zdor/",
-      "title": "🍂 **Листя має опадати, а не горіти!** 🍁 🚫 Спалюючи опале листя, ви забруднюєте повітря, яким дихаємо ми та наші діти. 💨 Дим від спаленого листя містить шкідливі речовини, що негативно впливають на здоров’я людей і довкілля. 💚 Бережімо себе, своїх рідних і природу! Не паліть листя — дайте осені ",
+      "title": "🍂 Листя має опадати, а не горіти! 🍁 🚫 Спалюючи опале листя, ви забруднюєте повітря, яким дихаємо ми та наші діти. 💨 Дим від спаленого листя містить шкідливі речовини, що негативно впливають на здоров’я людей і довкілля. 💚 Бережімо себе, своїх рідних і природу! Не паліть листя — дайте осені",
       "sourceId": "desna",
       "sourceName": "КП УЗН Деснянського району",
       "sourceDomain": "desna.kyivzelenbud.com",
@@ -2107,13 +2107,13 @@
     {
       "urlKey": "desna.kyivzelenbud.com/news/foto/pam-yatayete-kilka-dniv-tomu-my-rozpovidaly-vam-pro-garnu-novynu",
       "url": "https://desna.kyivzelenbud.com/news/foto/pam-yatayete-kilka-dniv-tomu-my-rozpovidaly-vam-pro-garnu-novynu/",
-      "title": "🌿💚 **Пам’ятаєте, кілька днів тому ми розповідали вам про гарну новину?**",
+      "title": "🌿💚 Пам’ятаєте, кілька днів тому ми розповідали вам про гарну новину?",
       "sourceId": "desna",
       "sourceName": "КП УЗН Деснянського району",
       "sourceDomain": "desna.kyivzelenbud.com",
       "lang": "uk",
       "publishedAt": "2026-09-30T07:46:44.000Z",
-      "excerpt": "У парку з водними об’єктами вздовж проспекту Романа Шухевича — між проспектом Червоної Калини та вул. Оноре де Бальзака — розпочалися підготовчі роботи зі створення **терапевтичного (арома) саду**…",
+      "excerpt": "У парку з водними об’єктами вздовж проспекту Романа Шухевича — між проспектом Червоної Калини та вул. Оноре де Бальзака — розпочалися підготовчі роботи зі створення терапевтичного (арома) саду…",
       "category": null,
       "imagePath": "media/feed/1d04a49508b1.webp",
       "via": "tag",
@@ -4265,7 +4265,7 @@
       "fetchedAt": "2026-11-20T08:48:40.822Z"
     }
   ],
-  "fetchedAt": "2026-12-08T15:58:36.368Z",
-  "lastSuccessAt": "2026-12-08T15:58:36.368Z",
+  "fetchedAt": "2026-12-09T05:59:18.390Z",
+  "lastSuccessAt": "2026-12-09T05:59:18.390Z",
   "sourceErrors": []
 }
