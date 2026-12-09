@@ -66,3 +66,31 @@ export const textFixSeedSchema = z.object({
 });
 
 export type TextFixSeed = z.infer<typeof textFixSeedSchema>;
+
+/**
+ * Точки «Зелених зон» на мапі (решение 083): `mapUrl` меняется на пин по
+ * координатам, только если в БД он совпадает с `old` — ссылка из админки
+ * не затирается. Широта и долгота — в пределах Киева.
+ */
+export const mapPointSeedSchema = z.object({
+  schemaVersion: z.literal(1),
+  approvedAt: z.iso.date(),
+  approvedBy: z.string().min(1),
+  items: z
+    .array(
+      z.object({
+        key: z.string().min(1),
+        lat: z.number().min(50.2).max(50.65),
+        lng: z.number().min(30.2).max(30.9),
+        old: z.url(),
+      }),
+    )
+    .min(1),
+});
+
+export type MapPointSeed = z.infer<typeof mapPointSeedSchema>;
+
+/** Пин Google Maps по координатам; запятая кодируется как `%2C` (Maps URLs). */
+export function mapPointUrl(lat: number, lng: number): string {
+  return `https://www.google.com/maps/search/?api=1&query=${lat.toFixed(6)}%2C${lng.toFixed(6)}`;
+}

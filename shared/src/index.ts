@@ -117,10 +117,13 @@ export {
   translationSeedSchema,
   translationSeedItemSchema,
   textFixSeedSchema,
+  mapPointSeedSchema,
+  mapPointUrl,
 } from './schemas/translation-seed.js';
 export type {
   TranslationSeed,
   TranslationSeedItem,
   TextFixSeed,
+  MapPointSeed,
 } from './schemas/translation-seed.js';
 export type { ModerationItem, ModerationFile } from './schemas/moderation.js';

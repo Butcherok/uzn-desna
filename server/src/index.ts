@@ -10,6 +10,7 @@ import { BOOTSTRAP_MESSAGES, bootstrapOwner } from './domain/bootstrap.js';
 import { backfillContent } from './domain/content-backfill.js';
 import { backfillTranslations } from './domain/translation-backfill.js';
 import { applyTextFixes } from './domain/text-fixes.js';
+import { applyMapPoints } from './domain/map-points.js';
 import { purgeRetiredContent } from './domain/content-retired.js';
 import { mediaPathsIn, seedContent, seedKindOnce } from './domain/content-seed.js';
 import {
@@ -19,6 +20,8 @@ import {
   UK_FIXES_GREEN_ZONES,
   FIXES_2_GREEN_ZONES,
   FIXES_2_GREEN_ZONES_ID,
+  MAP_POINTS_GREEN_ZONES,
+  MAP_POINTS_GREEN_ZONES_ID,
   UK_FIXES_GREEN_ZONES_ID,
   EN_PAGES_BACKFILL_ID,
   EN_PAGES_CONTENT,
@@ -139,6 +142,13 @@ async function main(): Promise<void> {
         FIXES_2_GREEN_ZONES_ID,
       );
       if (fixed2) app.log.info({ fixed: fixed2 }, 'green zone text fixes applied');
+      const points = await applyMapPoints(
+        store,
+        MAP_POINTS_GREEN_ZONES,
+        new Date(),
+        MAP_POINTS_GREEN_ZONES_ID,
+      );
+      if (points) app.log.info({ points }, 'green zone map points applied');
     } catch (err) {
       const delay = RETRY_DELAYS_MS[Math.min(attempt, RETRY_DELAYS_MS.length - 1)] ?? 60_000;
       app.log.warn({ err, retryInMs: delay }, 'database preparation failed, will retry');

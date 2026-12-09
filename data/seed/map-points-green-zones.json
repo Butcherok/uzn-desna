@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "approvedAt": "2026-12-09",
+  "approvedBy": "Замовник (Шкляр Р.П.), точки з Google Maps і «исправляем, делаем, да» 09.12.2026 (рішення 083)",
+  "items": [
+    {
+      "key": "park-desnianskyi",
+      "lat": 50.507803,
+      "lng": 30.596786,
+      "old": "https://www.google.com/maps/search/?api=1&query=%D0%9F%D0%B0%D1%80%D0%BA%20%D0%94%D0%B5%D1%81%D0%BD%D1%8F%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%2C%20%D0%9A%D0%B8%D1%97%D0%B2"
+    },
+    {
+      "key": "park-im-serzha-lyfaria",
+      "lat": 50.514644,
+      "lng": 30.610283,
+      "old": "https://www.google.com/maps/search/?api=1&query=%D0%9F%D0%B0%D1%80%D0%BA%20%D1%96%D0%BC.%20%D0%A1%D0%B5%D1%80%D0%B6%D0%B0%20%D0%9B%D0%B8%D1%84%D0%B0%D1%80%D1%8F%2C%20%D0%9A%D0%B8%D1%97%D0%B2"
+    },
+    {
+      "key": "park-po-prosp-chervonoi-kalyny",
+      "lat": 50.519455,
+      "lng": 30.617857,
+      "old": "https://www.google.com/maps/search/?api=1&query=%D0%9F%D0%B0%D1%80%D0%BA%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF.%20%D0%A7%D0%B5%D1%80%D0%B2%D0%BE%D0%BD%D0%BE%D1%97%20%D0%9A%D0%B0%D0%BB%D0%B8%D0%BD%D0%B8%2C%20%D0%9A%D0%B8%D1%97%D0%B2"
+    },
+    {
+      "key": "parkova-zona-pamiati-zhertv-chornobylia",
+      "lat": 50.509169,
+      "lng": 30.595215,
+      "old": "https://www.google.com/maps/search/?api=1&query=%D0%9F%D0%B0%D1%80%D0%BA%D0%BE%D0%B2%D0%B0%20%D0%B7%D0%BE%D0%BD%D0%B0%20%C2%AB%D0%9F%D0%B0%D0%BC%E2%80%99%D1%8F%D1%82%D1%96%20%D0%B6%D0%B5%D1%80%D1%82%D0%B2%20%D0%A7%D0%BE%D1%80%D0%BD%D0%BE%D0%B1%D0%B8%D0%BB%D1%8F%C2%BB%2C%20%D0%9A%D0%B8%D1%97%D0%B2"
+    },
+    {
+      "key": "skver-po-vul-miliutenka-28",
+      "lat": 50.473999,
+      "lng": 30.630245,
+      "old": "https://www.google.com/maps/search/?api=1&query=%D0%A1%D0%BA%D0%B2%D0%B5%D1%80%20%D0%BF%D0%BE%20%D0%B2%D1%83%D0%BB.%20%D0%9C%D1%96%D0%BB%D1%8E%D1%82%D0%B5%D0%BD%D0%BA%D0%B0%2C%2028%2C%20%D0%9A%D0%B8%D1%97%D0%B2"
+    },
+    {
+      "key": "skver-po-vul-ronalda-reihana-36",
+      "lat": 50.513516,
+      "lng": 30.595968,
+      "old": "https://www.google.com/maps/search/?api=1&query=%D0%A1%D0%BA%D0%B2%D0%B5%D1%80%20%D0%BF%D0%BE%20%D0%B2%D1%83%D0%BB.%20%D0%A0%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%B4%D0%B0%20%D0%A0%D0%B5%D0%B9%D0%B3%D0%B0%D0%BD%D0%B0%2C%2036%2C%20%D0%9A%D0%B8%D1%97%D0%B2"
+    },
+    {
+      "key": "skver-po-prosp-chervonoi-kalyny-10",
+      "lat": 50.503133,
+      "lng": 30.596331,
+      "old": "https://www.google.com/maps/search/?api=1&query=%D0%A1%D0%BA%D0%B2%D0%B5%D1%80%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF.%20%D0%A7%D0%B5%D1%80%D0%B2%D0%BE%D0%BD%D0%BE%D1%97%20%D0%9A%D0%B0%D0%BB%D0%B8%D0%BD%D0%B8%2C%2010%2C%20%D0%9A%D0%B8%D1%97%D0%B2"
+    },
+    {
+      "key": "skver-po-vul-serzha-lyfaria-16-v",
+      "lat": 50.516501,
+      "lng": 30.61047,
+      "old": "https://www.google.com/maps/search/?api=1&query=%D0%A1%D0%BA%D0%B2%D0%B5%D1%80%20%D0%BF%D0%BE%20%D0%B2%D1%83%D0%BB.%20%D0%A1%D0%B5%D1%80%D0%B6%D0%B0%20%D0%9B%D0%B8%D1%84%D0%B0%D1%80%D1%8F%2C%2016-%D0%92%2C%20%D0%9A%D0%B8%D1%97%D0%B2"
+    },
+    {
+      "key": "skver-vzdovzh-vul-serzha-lyfaria",
+      "lat": 50.511098,
+      "lng": 30.618942,
+      "old": "https://www.google.com/maps/search/?api=1&query=%D0%A1%D0%BA%D0%B2%D0%B5%D1%80%20%D0%B2%D0%B7%D0%B4%D0%BE%D0%B2%D0%B6%20%D0%B2%D1%83%D0%BB.%20%D0%A1%D0%B5%D1%80%D0%B6%D0%B0%20%D0%9B%D0%B8%D1%84%D0%B0%D1%80%D1%8F%2C%20%D0%9A%D0%B8%D1%97%D0%B2"
+    },
+    {
+      "key": "skver-po-prosp-chervonoi-kalyny-20-22",
+      "lat": 50.506582,
+      "lng": 30.607974,
+      "old": "https://www.google.com/maps/search/?api=1&query=%D0%A1%D0%BA%D0%B2%D0%B5%D1%80%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF.%20%D0%A7%D0%B5%D1%80%D0%B2%D0%BE%D0%BD%D0%BE%D1%97%20%D0%9A%D0%B0%D0%BB%D0%B8%D0%BD%D0%B8%2C%2020-22%2C%20%D0%9A%D0%B8%D1%97%D0%B2"
+    },
+    {
+      "key": "skver-po-prosp-chervonoi-kalyny-2-b",
+      "lat": 50.498736,
+      "lng": 30.590328,
+      "old": "https://www.google.com/maps/search/?api=1&query=%D0%A1%D0%BA%D0%B2%D0%B5%D1%80%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF.%20%D0%A7%D0%B5%D1%80%D0%B2%D0%BE%D0%BD%D0%BE%D1%97%20%D0%9A%D0%B0%D0%BB%D0%B8%D0%BD%D0%B8%2C%202-%D0%B1%2C%20%D0%9A%D0%B8%D1%97%D0%B2"
+    },
+    {
+      "key": "skver-po-prosp-chervonoi-kalyny-4",
+      "lat": 50.49991,
+      "lng": 30.591119,
+      "old": "https://www.google.com/maps/search/?api=1&query=%D0%A1%D0%BA%D0%B2%D0%B5%D1%80%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF.%20%D0%A7%D0%B5%D1%80%D0%B2%D0%BE%D0%BD%D0%BE%D1%97%20%D0%9A%D0%B0%D0%BB%D0%B8%D0%BD%D0%B8%2C%204%2C%20%D0%9A%D0%B8%D1%97%D0%B2"
+    },
+    {
+      "key": "skver-po-vul-liskivska",
+      "lat": 50.52899,
+      "lng": 30.592559,
+      "old": "https://www.google.com/maps/search/?api=1&query=%D0%A1%D0%BA%D0%B2%D0%B5%D1%80%20%D0%BF%D0%BE%20%D0%B2%D1%83%D0%BB.%20%D0%9B%D1%96%D1%81%D0%BA%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0%2C%20%D0%9A%D0%B8%D1%97%D0%B2"
+    },
+    {
+      "key": "skver-vysotskoho-bykova",
+      "lat": 50.516342,
+      "lng": 30.619602,
+      "old": "https://www.google.com/maps/search/?api=1&query=%D0%A1%D0%BA%D0%B2%D0%B5%D1%80%20%D0%92%D0%B8%D1%81%D0%BE%D1%86%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE-%D0%91%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0%2C%20%D0%9A%D0%B8%D1%97%D0%B2"
+    },
+    {
+      "key": "skver-na-rozi-vul-ronalda-reihana-30-32",
+      "lat": 50.510735,
+      "lng": 30.597752,
+      "old": "https://www.google.com/maps/search/?api=1&query=%D0%A1%D0%BA%D0%B2%D0%B5%D1%80%20%D0%BD%D0%B0%20%D1%80%D0%BE%D0%B7%D1%96%20%D0%B2%D1%83%D0%BB.%20%D0%A0%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%B4%D0%B0%20%D0%A0%D0%B5%D0%B9%D0%B3%D0%B0%D0%BD%D0%B0%2C%2030-32%2C%20%D0%9A%D0%B8%D1%97%D0%B2"
+    },
+    {
+      "key": "skver-po-prosp-chervonoi-kalyny-3",
+      "lat": 50.497668,
+      "lng": 30.583983,
+      "old": "https://www.google.com/maps/search/?api=1&query=%D0%A1%D0%BA%D0%B2%D0%B5%D1%80%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF.%20%D0%A7%D0%B5%D1%80%D0%B2%D0%BE%D0%BD%D0%BE%D1%97%20%D0%9A%D0%B0%D0%BB%D0%B8%D0%BD%D0%B8%2C%203%2C%20%D0%9A%D0%B8%D1%97%D0%B2"
+    },
+    {
+      "key": "skver-na-vul-ronalda-reihana-34",
+      "lat": 50.512423,
+      "lng": 30.595929,
+      "old": "https://www.google.com/maps/search/?api=1&query=%D0%A1%D0%BA%D0%B2%D0%B5%D1%80%20%D0%BD%D0%B0%20%D0%B2%D1%83%D0%BB.%20%D0%A0%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%B4%D0%B0%20%D0%A0%D0%B5%D0%B9%D0%B3%D0%B0%D0%BD%D0%B0%2C%2034%2C%20%D0%9A%D0%B8%D1%97%D0%B2"
+    },
+    {
+      "key": "skver-po-vul-mykoly-lavrukhina-11",
+      "lat": 50.517588,
+      "lng": 30.596439,
+      "old": "https://www.google.com/maps/search/?api=1&query=%D0%A1%D0%BA%D0%B2%D0%B5%D1%80%20%D0%BF%D0%BE%20%D0%B2%D1%83%D0%BB.%20%D0%9C%D0%B8%D0%BA%D0%BE%D0%BB%D0%B8%20%D0%9B%D0%B0%D0%B2%D1%80%D1%83%D1%85%D1%96%D0%BD%D0%B0%2C%2011%2C%20%D0%9A%D0%B8%D1%97%D0%B2"
+    }
+  ]
+}

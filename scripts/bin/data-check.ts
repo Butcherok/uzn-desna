@@ -22,6 +22,7 @@ import {
   syncStateFileSchema,
   tendersFileSchema,
   textFixSeedSchema,
+  mapPointSeedSchema,
   translationSeedSchema,
   vacancySchema,
   SCHEMA_VERSION,
@@ -107,6 +108,39 @@ async function checkTextFixes(problems: string[]): Promise<Set<string>> {
     for (const item of result.data.items) if (item.lang === 'uk') texts.add(item.new);
   }
   return texts;
+}
+
+/**
+ * Точки на мапі (решение 083): файл проходит схему, ключи — из перечня зон,
+ * без повторов, `old` совпадает с `mapUrl` перечня (иначе сервер точку не поставит).
+ */
+async function checkMapPoints(problems: string[]): Promise<void> {
+  const name = 'map-points-green-zones.json';
+  let raw: string;
+  try {
+    raw = await readFile(join(DATA_DIR, 'seed', name), 'utf8');
+  } catch {
+    return;
+  }
+  const result = mapPointSeedSchema.safeParse(JSON.parse(raw));
+  if (!result.success) {
+    const issue = result.error.issues[0];
+    problems.push(`seed/${name}: ${issue?.path.join('.') || 'файл'} — ${issue?.message}`);
+    return;
+  }
+  const zones = JSON.parse(await readFile(join(DATA_DIR, 'seed', 'green-zones.json'), 'utf8')) as {
+    items: { slug: string; mapUrl?: string }[];
+  };
+  const urls = new Map(zones.items.map((z) => [z.slug, z.mapUrl]));
+  const seen = new Set<string>();
+  for (const item of result.data.items) {
+    if (seen.has(item.key)) problems.push(`seed/${name}: ${item.key} — повтор`);
+    seen.add(item.key);
+    if (!urls.has(item.key)) problems.push(`seed/${name}: ${item.key} — нет в перечне зон`);
+    else if (urls.get(item.key) !== item.old)
+      problems.push(`seed/${name}: ${item.key} — old не совпадает с mapUrl перечня`);
+  }
+  console.log(`data:check — seed/${name}: ок, ${result.data.items.length} точек`);
 }
 
 /**
@@ -287,6 +321,7 @@ async function main(): Promise<void> {
   const fixed = await checkTextFixes(problems);
   for (const name of SEED_FILES) await checkTranslationSeed(name, problems, fixed);
   await checkGreenZonesSeed(problems);
+  await checkMapPoints(problems);
 
   if (problems.length > 0) {
     console.error('data:check — не пройдено:');
