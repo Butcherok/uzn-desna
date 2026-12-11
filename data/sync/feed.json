@@ -1,9 +1,39 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T20:17:32.919Z",
+  "generatedAt": "2026-12-11T11:37:49.836Z",
   "source": "sync",
   "state": "data",
   "items": [
+    {
+      "urlKey": "podol.kyivzelenbud.com/news/zymove-utrymannya-pishohidnyh-marshrutiv-u-parkah-i-skverah-podilskogo-rajonu",
+      "url": "https://podol.kyivzelenbud.com/news/zymove-utrymannya-pishohidnyh-marshrutiv-u-parkah-i-skverah-podilskogo-rajonu/",
+      "title": "Зимове утримання пішохідних маршрутів у парках і скверах Подільського району",
+      "sourceId": "podol",
+      "sourceName": "КП УЗН Подільського району",
+      "sourceDomain": "podol.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-11T10:37:58.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/694ebeb967c9.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-11T11:37:49.836Z"
+    },
+    {
+      "urlKey": "podol.kyivzelenbud.com/news/zahyst-hvojnyh-nasadzhen-vid-samovilnogo-zrizannya-naperedodni-svyat",
+      "url": "https://podol.kyivzelenbud.com/news/zahyst-hvojnyh-nasadzhen-vid-samovilnogo-zrizannya-naperedodni-svyat/",
+      "title": "Захист хвойних насаджень від самовільного зрізання напередодні свят",
+      "sourceId": "podol",
+      "sourceName": "КП УЗН Подільського району",
+      "sourceDomain": "podol.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-11T10:35:21.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/66749c3b8462.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-11T11:37:49.836Z"
+    },
     {
       "urlKey": "desna.kyivzelenbud.com/news/novorichni-svyata-nablyzhayutsya-i-same-zaraz-nashi-hvojni-dereva-potrebuyut-osoblyvogo-zahystu",
       "url": "https://desna.kyivzelenbud.com/news/novorichni-svyata-nablyzhayutsya-i-same-zaraz-nashi-hvojni-dereva-potrebuyut-osoblyvogo-zahystu/",
@@ -4325,7 +4355,7 @@
       "fetchedAt": "2026-11-20T08:48:40.822Z"
     }
   ],
-  "fetchedAt": "2026-12-10T20:17:32.919Z",
-  "lastSuccessAt": "2026-12-10T20:17:32.919Z",
+  "fetchedAt": "2026-12-11T11:37:49.836Z",
+  "lastSuccessAt": "2026-12-11T11:37:49.836Z",
   "sourceErrors": []
 }
