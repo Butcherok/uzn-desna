@@ -1,9 +1,24 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T11:37:49.836Z",
+  "generatedAt": "2026-12-14T10:02:37.571Z",
   "source": "sync",
   "state": "data",
   "items": [
+    {
+      "urlKey": "podol.kyivzelenbud.com/news/u-parkah-i-skverah-podilskogo-rajonu-tryvaye-protyozheledna-obrobka-terytorij",
+      "url": "https://podol.kyivzelenbud.com/news/u-parkah-i-skverah-podilskogo-rajonu-tryvaye-protyozheledna-obrobka-terytorij/",
+      "title": "У парках і скверах Подільського району триває протиожеледна обробка територій",
+      "sourceId": "podol",
+      "sourceName": "КП УЗН Подільського району",
+      "sourceDomain": "podol.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-14T07:30:58.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/a193051859a4.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-14T10:02:37.571Z"
+    },
     {
       "urlKey": "podol.kyivzelenbud.com/news/zymove-utrymannya-pishohidnyh-marshrutiv-u-parkah-i-skverah-podilskogo-rajonu",
       "url": "https://podol.kyivzelenbud.com/news/zymove-utrymannya-pishohidnyh-marshrutiv-u-parkah-i-skverah-podilskogo-rajonu/",
@@ -4355,7 +4370,7 @@
       "fetchedAt": "2026-11-20T08:48:40.822Z"
     }
   ],
-  "fetchedAt": "2026-12-11T11:37:49.836Z",
-  "lastSuccessAt": "2026-12-11T11:37:49.836Z",
+  "fetchedAt": "2026-12-14T10:02:37.571Z",
+  "lastSuccessAt": "2026-12-14T10:02:37.571Z",
   "sourceErrors": []
 }
