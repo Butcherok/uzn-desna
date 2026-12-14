@@ -1,9 +1,39 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T10:02:37.571Z",
+  "generatedAt": "2026-12-14T21:41:38.353Z",
   "source": "sync",
   "state": "data",
   "items": [
+    {
+      "urlKey": "desna.kyivzelenbud.com/news/zymovyj-pejzazh-u-zelenyh-zonah",
+      "url": "https://desna.kyivzelenbud.com/news/zymovyj-pejzazh-u-zelenyh-zonah/",
+      "title": "Зимовий пейзаж у зелених зонах",
+      "sourceId": "desna",
+      "sourceName": "КП УЗН Деснянського району",
+      "sourceDomain": "desna.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-14T13:03:46.000Z",
+      "excerpt": "Декоративні злаки під снігом – це не просто гарний кадр, а й продуманий підхід до озеленення. Деякі не обрізають на зиму, і на це є кілька причин: сухі стебла та колоски захищають кореневу систему…",
+      "category": null,
+      "imagePath": "media/feed/cb7bfaec511c.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-14T21:41:38.353Z"
+    },
+    {
+      "urlKey": "podol.kyivzelenbud.com/news/gotovnist-do-ozheledytsi-u-parkah-i-skverah-podilskogo-rajonu-popovnyuyut-zapasy-protyozhelednyh-materialiv",
+      "url": "https://podol.kyivzelenbud.com/news/gotovnist-do-ozheledytsi-u-parkah-i-skverah-podilskogo-rajonu-popovnyuyut-zapasy-protyozhelednyh-materialiv/",
+      "title": "Готовність до ожеледиці: у парках і скверах Подільського району поповнюють запаси протиожеледних матеріалів",
+      "sourceId": "podol",
+      "sourceName": "КП УЗН Подільського району",
+      "sourceDomain": "podol.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-14T13:01:13.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/c3f373dd30a8.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-14T21:41:38.353Z"
+    },
     {
       "urlKey": "podol.kyivzelenbud.com/news/u-parkah-i-skverah-podilskogo-rajonu-tryvaye-protyozheledna-obrobka-terytorij",
       "url": "https://podol.kyivzelenbud.com/news/u-parkah-i-skverah-podilskogo-rajonu-tryvaye-protyozheledna-obrobka-terytorij/",
@@ -4370,7 +4400,7 @@
       "fetchedAt": "2026-11-20T08:48:40.822Z"
     }
   ],
-  "fetchedAt": "2026-12-14T10:02:37.571Z",
-  "lastSuccessAt": "2026-12-14T10:02:37.571Z",
+  "fetchedAt": "2026-12-14T21:41:38.353Z",
+  "lastSuccessAt": "2026-12-14T21:41:38.353Z",
   "sourceErrors": []
 }
