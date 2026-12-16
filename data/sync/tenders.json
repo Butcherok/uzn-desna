@@ -1,9 +1,20 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T21:41:38.353Z",
+  "generatedAt": "2026-12-16T00:47:13.464Z",
   "source": "sync",
   "state": "data",
   "items": [
+    {
+      "tenderID": "UA-2026-12-15-006379-a",
+      "title": "Канцтовари",
+      "status": "complete",
+      "amount": 27995.34,
+      "currency": "UAH",
+      "vatIncluded": true,
+      "datePublished": "2026-12-15",
+      "tenderEndDate": null,
+      "url": "https://prozorro.gov.ua/tender/UA-2026-12-15-006379-a"
+    },
     {
       "tenderID": "UA-2026-12-14-002290-a",
       "title": "Сіль технічна",
@@ -212,20 +223,9 @@
       "datePublished": "2026-11-20",
       "tenderEndDate": null,
       "url": "https://prozorro.gov.ua/tender/UA-2026-11-20-008009-a"
-    },
-    {
-      "tenderID": "UA-2026-11-20-007820-a",
-      "title": "Електроінструменти",
-      "status": "complete",
-      "amount": 25590,
-      "currency": "UAH",
-      "vatIncluded": true,
-      "datePublished": "2026-11-20",
-      "tenderEndDate": null,
-      "url": "https://prozorro.gov.ua/tender/UA-2026-11-20-007820-a"
     }
   ],
-  "fetchedAt": "2026-12-14T21:41:38.353Z",
-  "lastSuccessAt": "2026-12-14T21:41:38.353Z",
+  "fetchedAt": "2026-12-16T00:47:13.464Z",
+  "lastSuccessAt": "2026-12-16T00:47:13.464Z",
   "sourceErrors": []
 }
