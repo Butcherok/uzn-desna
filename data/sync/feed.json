@@ -1,9 +1,54 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T11:16:52.288Z",
+  "generatedAt": "2026-12-17T16:55:47.320Z",
   "source": "sync",
   "state": "data",
   "items": [
+    {
+      "urlKey": "hmarochos.kiev.ua/2026/12/17/stavky-zamist-zapravky-u-poznani-vulyczyu-z-obrysamy-serednovichnogo-sela-peretvoryat-na-park",
+      "url": "https://hmarochos.kiev.ua/2026/12/17/stavky-zamist-zapravky-u-poznani-vulyczyu-z-obrysamy-serednovichnogo-sela-peretvoryat-na-park/",
+      "title": "У Познані вулицю перетворять на парк. Її обриси повторюють середньовічне село",
+      "sourceId": "hmarochos",
+      "sourceName": "Хмарочос",
+      "sourceDomain": "hmarochos.kiev.ua",
+      "lang": "uk",
+      "publishedAt": "2026-12-17T16:22:17.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/76d7d50b6677.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-17T16:55:47.320Z"
+    },
+    {
+      "urlKey": "podol.kyivzelenbud.com/news/vidnovlyuyemo-zeleni-zony-podolu",
+      "url": "https://podol.kyivzelenbud.com/news/vidnovlyuyemo-zeleni-zony-podolu/",
+      "title": "🌳 Відновлюємо зелені зони Подолу",
+      "sourceId": "podol",
+      "sourceName": "КП УЗН Подільського району",
+      "sourceDomain": "podol.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-17T13:12:50.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/98936a9e3219.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-17T16:55:47.320Z"
+    },
+    {
+      "urlKey": "desna.kyivzelenbud.com/news/foto/nasinnya-sogodni-kvity-zavtra",
+      "url": "https://desna.kyivzelenbud.com/news/foto/nasinnya-sogodni-kvity-zavtra/",
+      "title": "🌸 Насіння сьогодні — квіти завтра! 🌱💚",
+      "sourceId": "desna",
+      "sourceName": "КП УЗН Деснянського району",
+      "sourceDomain": "desna.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-17T11:30:58.000Z",
+      "excerpt": "У квітниково-парковому господарстві КП УЗН Деснянського району триває кропітка робота з очищення насіння багаторічних квітів. Працівники дбайливо відбирають та очищують насіння, щоб підготувати його…",
+      "category": null,
+      "imagePath": "media/feed/dc5c4e2ba0ca.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-17T16:55:47.320Z"
+    },
     {
       "urlKey": "podol.kyivzelenbud.com/news/u-zelenyh-zonah-podilskogo-rajonu-tryvaye-zymove-prybyrannya-pishohidnyh-marshrutiv",
       "url": "https://podol.kyivzelenbud.com/news/u-zelenyh-zonah-podilskogo-rajonu-tryvaye-zymove-prybyrannya-pishohidnyh-marshrutiv/",
@@ -4445,7 +4490,7 @@
       "fetchedAt": "2026-11-20T08:48:40.822Z"
     }
   ],
-  "fetchedAt": "2026-12-17T11:16:52.288Z",
-  "lastSuccessAt": "2026-12-17T11:16:52.288Z",
+  "fetchedAt": "2026-12-17T16:55:47.320Z",
+  "lastSuccessAt": "2026-12-17T16:55:47.320Z",
   "sourceErrors": []
 }
