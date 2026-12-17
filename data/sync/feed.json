@@ -1,9 +1,24 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T09:53:45.204Z",
+  "generatedAt": "2026-12-17T11:16:52.288Z",
   "source": "sync",
   "state": "data",
   "items": [
+    {
+      "urlKey": "podol.kyivzelenbud.com/news/u-zelenyh-zonah-podilskogo-rajonu-tryvaye-zymove-prybyrannya-pishohidnyh-marshrutiv",
+      "url": "https://podol.kyivzelenbud.com/news/u-zelenyh-zonah-podilskogo-rajonu-tryvaye-zymove-prybyrannya-pishohidnyh-marshrutiv/",
+      "title": "У зелених зонах Подільського району триває зимове прибирання пішохідних маршрутів",
+      "sourceId": "podol",
+      "sourceName": "КП УЗН Подільського району",
+      "sourceDomain": "podol.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-17T07:25:29.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/9756fb5bc737.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-17T11:16:52.288Z"
+    },
     {
       "urlKey": "kyivzelenbud.com/news/u-kyyevi-zavershyly-obroblennya-hvojnyh-derev-repelentamy-dlya-zahystu-vid-nezakonnoyi-vyrubky-pered-novorichnymy-svyatamy",
       "url": "https://kyivzelenbud.com/news/u-kyyevi-zavershyly-obroblennya-hvojnyh-derev-repelentamy-dlya-zahystu-vid-nezakonnoyi-vyrubky-pered-novorichnymy-svyatamy/",
@@ -4430,7 +4445,7 @@
       "fetchedAt": "2026-11-20T08:48:40.822Z"
     }
   ],
-  "fetchedAt": "2026-12-16T09:53:45.204Z",
-  "lastSuccessAt": "2026-12-16T09:53:45.204Z",
+  "fetchedAt": "2026-12-17T11:16:52.288Z",
+  "lastSuccessAt": "2026-12-17T11:16:52.288Z",
   "sourceErrors": []
 }
