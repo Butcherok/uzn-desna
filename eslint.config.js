@@ -40,7 +40,7 @@ const componentRules = {
 };
 
 export default [
-  { ignores: ['**/dist/**', '**/.astro/**', 'node_modules/**', 'docs/design/**'] },
+  { ignores: ['**/dist/**', '**/.astro/**', 'node_modules/**'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   ...astro.configs.recommended,
