@@ -87,7 +87,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${BACKUP_MONGODB_URI}" ]; then
-            echo "::error title=BACKUP_NOT_CONFIGURED::нет секрета BACKUP_MONGODB_URI (docs/runbook-restore.md)"
+            echo "::error title=BACKUP_NOT_CONFIGURED::нет секрета BACKUP_MONGODB_URI (runbook-restore.md в закрытой документации)"
             exit 1
           fi
           umask 077
