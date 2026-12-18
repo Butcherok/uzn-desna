@@ -1,9 +1,42 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T11:16:52.288Z",
+  "generatedAt": "2026-12-18T10:49:23.966Z",
   "source": "sync",
   "state": "data",
   "items": [
+    {
+      "tenderID": "UA-2026-12-18-008873-a",
+      "title": "Круг шліфувальний та абразивний",
+      "status": "complete",
+      "amount": 3195.53,
+      "currency": "UAH",
+      "vatIncluded": true,
+      "datePublished": "2026-12-18",
+      "tenderEndDate": null,
+      "url": "https://prozorro.gov.ua/tender/UA-2026-12-18-008873-a"
+    },
+    {
+      "tenderID": "UA-2026-12-17-017694-a",
+      "title": "Сантехнічне обладнання",
+      "status": "complete",
+      "amount": 34186,
+      "currency": "UAH",
+      "vatIncluded": false,
+      "datePublished": "2026-12-17",
+      "tenderEndDate": null,
+      "url": "https://prozorro.gov.ua/tender/UA-2026-12-17-017694-a"
+    },
+    {
+      "tenderID": "UA-2026-12-17-012524-a",
+      "title": "Електрична енергія без розподілу",
+      "status": "active.tendering",
+      "amount": 4543851.6,
+      "currency": "UAH",
+      "vatIncluded": false,
+      "datePublished": "2026-12-17",
+      "tenderEndDate": "2026-12-22T11:00:00+02:00",
+      "url": "https://prozorro.gov.ua/tender/UA-2026-12-17-012524-a"
+    },
     {
       "tenderID": "UA-2026-12-17-004619-a",
       "title": "Кріпильні елементи",
@@ -73,7 +106,7 @@
     {
       "tenderID": "UA-2026-12-09-004300-a",
       "title": "Дизельне пальне (у формі облікових карток–талонів)",
-      "status": "active.awarded",
+      "status": "complete",
       "amount": 818583.33,
       "currency": "UAH",
       "vatIncluded": false,
@@ -139,7 +172,7 @@
     {
       "tenderID": "UA-2026-12-01-001777-a",
       "title": "Запчастини для засобів малої механізації",
-      "status": "active.qualification",
+      "status": "active.awarded",
       "amount": 43241.72,
       "currency": "UAH",
       "vatIncluded": false,
@@ -190,42 +223,9 @@
       "datePublished": "2026-11-25",
       "tenderEndDate": null,
       "url": "https://prozorro.gov.ua/tender/UA-2026-11-25-006174-a"
-    },
-    {
-      "tenderID": "UA-2026-11-24-012602-a",
-      "title": "Бензин А-95 (у формі облікових карток–талонів)",
-      "status": "complete",
-      "amount": 369000,
-      "currency": "UAH",
-      "vatIncluded": false,
-      "datePublished": "2026-11-24",
-      "tenderEndDate": "2026-11-27T11:00:00+02:00",
-      "url": "https://prozorro.gov.ua/tender/UA-2026-11-24-012602-a"
-    },
-    {
-      "tenderID": "UA-2026-11-23-012498-a",
-      "title": "Послуги із декларування продукції (розроблення технічного файлу)",
-      "status": "complete",
-      "amount": 26000,
-      "currency": "UAH",
-      "vatIncluded": true,
-      "datePublished": "2026-11-23",
-      "tenderEndDate": null,
-      "url": "https://prozorro.gov.ua/tender/UA-2026-11-23-012498-a"
-    },
-    {
-      "tenderID": "UA-2026-11-23-005805-a",
-      "title": "Навчання з питань з охорони праці та пожежної безпеки",
-      "status": "complete",
-      "amount": 102720,
-      "currency": "UAH",
-      "vatIncluded": true,
-      "datePublished": "2026-11-23",
-      "tenderEndDate": null,
-      "url": "https://prozorro.gov.ua/tender/UA-2026-11-23-005805-a"
     }
   ],
-  "fetchedAt": "2026-12-17T11:16:52.288Z",
-  "lastSuccessAt": "2026-12-17T11:16:52.288Z",
+  "fetchedAt": "2026-12-18T10:49:23.966Z",
+  "lastSuccessAt": "2026-12-18T10:49:23.966Z",
   "sourceErrors": []
 }

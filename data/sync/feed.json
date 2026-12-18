@@ -1,9 +1,24 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T16:55:47.320Z",
+  "generatedAt": "2026-12-18T10:49:23.966Z",
   "source": "sync",
   "state": "data",
   "items": [
+    {
+      "urlKey": "podol.kyivzelenbud.com/news/na-vulytsi-kyrylivskij-vysadyly-10-molodyh-kleniv",
+      "url": "https://podol.kyivzelenbud.com/news/na-vulytsi-kyrylivskij-vysadyly-10-molodyh-kleniv/",
+      "title": "На вулиці Кирилівській висадили 10 молодих кленів",
+      "sourceId": "podol",
+      "sourceName": "КП УЗН Подільського району",
+      "sourceDomain": "podol.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-18T04:52:04.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/4226a966844a.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-18T10:49:23.966Z"
+    },
     {
       "urlKey": "hmarochos.kiev.ua/2026/12/17/stavky-zamist-zapravky-u-poznani-vulyczyu-z-obrysamy-serednovichnogo-sela-peretvoryat-na-park",
       "url": "https://hmarochos.kiev.ua/2026/12/17/stavky-zamist-zapravky-u-poznani-vulyczyu-z-obrysamy-serednovichnogo-sela-peretvoryat-na-park/",
@@ -50,6 +65,21 @@
       "fetchedAt": "2026-12-17T16:55:47.320Z"
     },
     {
+      "urlKey": "dnipro.kyivzelenbud.com/news/yak-i-obitsyaly-prodovzhuyemo-zbagachuvaty-zelenyj-fond-nashogo-mista-25-sosen-u-parku-za-bk-dvrz",
+      "url": "https://dnipro.kyivzelenbud.com/news/yak-i-obitsyaly-prodovzhuyemo-zbagachuvaty-zelenyj-fond-nashogo-mista-25-sosen-u-parku-za-bk-dvrz/",
+      "title": "Як і обіцяли 👇🏻 Продовжуємо збагачувати зелений фонд нашого міста. +25 сосен у парку за БК ДВРЗ 🌲",
+      "sourceId": "dnipro",
+      "sourceName": "КП УЗН Дніпровського району",
+      "sourceDomain": "dnipro.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-17T08:45:24.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/ffd669eedc18.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-18T10:49:23.966Z"
+    },
+    {
       "urlKey": "podol.kyivzelenbud.com/news/u-zelenyh-zonah-podilskogo-rajonu-tryvaye-zymove-prybyrannya-pishohidnyh-marshrutiv",
       "url": "https://podol.kyivzelenbud.com/news/u-zelenyh-zonah-podilskogo-rajonu-tryvaye-zymove-prybyrannya-pishohidnyh-marshrutiv/",
       "title": "У зелених зонах Подільського району триває зимове прибирання пішохідних маршрутів",
@@ -80,6 +110,51 @@
       "fetchedAt": "2026-12-16T09:53:45.204Z"
     },
     {
+      "urlKey": "dnipro.kyivzelenbud.com/news/prodovzhuyemo-dbaty-pro-vashu-bezpeku",
+      "url": "https://dnipro.kyivzelenbud.com/news/prodovzhuyemo-dbaty-pro-vashu-bezpeku/",
+      "title": "Продовжуємо дбати про вашу безпеку!",
+      "sourceId": "dnipro",
+      "sourceName": "КП УЗН Дніпровського району",
+      "sourceDomain": "dnipro.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-16T08:48:14.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/002a0dcacf06.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-18T10:49:23.966Z"
+    },
+    {
+      "urlKey": "dnipro.kyivzelenbud.com/news/tsogo-razu-u-parku-za-bk-dvrz-vysadyly-20-molodyh-sosen",
+      "url": "https://dnipro.kyivzelenbud.com/news/tsogo-razu-u-parku-za-bk-dvrz-vysadyly-20-molodyh-sosen/",
+      "title": "Цього разу у парку за БК ДВРЗ висадили 20 молодих сосен.",
+      "sourceId": "dnipro",
+      "sourceName": "КП УЗН Дніпровського району",
+      "sourceDomain": "dnipro.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-16T08:47:08.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/61343c08cce7.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-18T10:49:23.966Z"
+    },
+    {
+      "urlKey": "dnipro.kyivzelenbud.com/news/na-vulytsi-ozheledytsya-budte-uvazhni-ta-oberezhni",
+      "url": "https://dnipro.kyivzelenbud.com/news/na-vulytsi-ozheledytsya-budte-uvazhni-ta-oberezhni/",
+      "title": "На вулиці ожеледиця! Будьте уважні та обережні!",
+      "sourceId": "dnipro",
+      "sourceName": "КП УЗН Дніпровського району",
+      "sourceDomain": "dnipro.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-16T08:45:57.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/8448e7c6e5da.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-18T10:49:23.966Z"
+    },
+    {
       "urlKey": "theconversation.com/greening-vacant-philly-lots-can-reduce-neighborhood-crime-for-a-decade-or-more-297967",
       "url": "https://theconversation.com/greening-vacant-philly-lots-can-reduce-neighborhood-crime-for-a-decade-or-more-297967",
       "title": "Greening vacant Philly lots can reduce neighborhood crime for a decade or more",
@@ -93,6 +168,21 @@
       "imagePath": "media/feed/0fc755283b8c.webp",
       "via": "tag",
       "fetchedAt": "2026-12-15T16:04:53.136Z"
+    },
+    {
+      "urlKey": "dnipro.kyivzelenbud.com/news/prodovzhuyemo-popovnyuvaty-zelenyj-fond-nashogo-mista",
+      "url": "https://dnipro.kyivzelenbud.com/news/prodovzhuyemo-popovnyuvaty-zelenyj-fond-nashogo-mista/",
+      "title": "Продовжуємо поповнювати зелений фонд нашого міста!",
+      "sourceId": "dnipro",
+      "sourceName": "КП УЗН Дніпровського району",
+      "sourceDomain": "dnipro.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-15T08:49:40.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/4f5e6251acfa.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-18T10:49:23.966Z"
     },
     {
       "urlKey": "desna.kyivzelenbud.com/news/zymovyj-pejzazh-u-zelenyh-zonah",
@@ -170,6 +260,51 @@
       "fetchedAt": "2026-12-11T11:37:49.836Z"
     },
     {
+      "urlKey": "dnipro.kyivzelenbud.com/news/yalynkam-zhyty-novorichni-svyata-vzhe-zovsim-blyzko-i-my-hochemo-shhob-vony-buly-radisnymy-ne-lyshe-dlya-lyudej-a-j-bezpechnymy-dlya-pryrody",
+      "url": "https://dnipro.kyivzelenbud.com/news/yalynkam-zhyty-novorichni-svyata-vzhe-zovsim-blyzko-i-my-hochemo-shhob-vony-buly-radisnymy-ne-lyshe-dlya-lyudej-a-j-bezpechnymy-dlya-pryrody/",
+      "title": "Ялинкам — жити! Новорічні свята вже зовсім близько, і ми хочемо, щоб вони були радісними не лише для людей, а й безпечними для природи.",
+      "sourceId": "dnipro",
+      "sourceName": "КП УЗН Дніпровського району",
+      "sourceDomain": "dnipro.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-11T08:59:47.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/ea0a6cfde3de.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-18T10:49:23.966Z"
+    },
+    {
+      "urlKey": "dnipro.kyivzelenbud.com/news/zyma-neprosta-pora-dlya-najmenshyh-meshkantsiv-nashyh-parkiv-pid-snigom-use-skladnishe-znajty-yizhu-a-bilochkam-tezh-hochetsya-yisty",
+      "url": "https://dnipro.kyivzelenbud.com/news/zyma-neprosta-pora-dlya-najmenshyh-meshkantsiv-nashyh-parkiv-pid-snigom-use-skladnishe-znajty-yizhu-a-bilochkam-tezh-hochetsya-yisty/",
+      "title": "Зима — непроста пора для найменших мешканців наших парків. Під снігом усе складніше знайти їжу, а білочкам теж хочеться їсти!",
+      "sourceId": "dnipro",
+      "sourceName": "КП УЗН Дніпровського району",
+      "sourceDomain": "dnipro.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-11T08:58:28.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/73b07817d1dd.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-18T10:49:23.966Z"
+    },
+    {
+      "urlKey": "dnipro.kyivzelenbud.com/news/vykonuyemo-roboty-z-formuvalnoyi-obrizky-derev",
+      "url": "https://dnipro.kyivzelenbud.com/news/vykonuyemo-roboty-z-formuvalnoyi-obrizky-derev/",
+      "title": "Виконуємо роботи з формувальної обрізки дерев. ✂️🌳",
+      "sourceId": "dnipro",
+      "sourceName": "КП УЗН Дніпровського району",
+      "sourceDomain": "dnipro.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-11T08:55:32.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/7bd30c9b096c.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-18T10:49:23.966Z"
+    },
+    {
       "urlKey": "desna.kyivzelenbud.com/news/novorichni-svyata-nablyzhayutsya-i-same-zaraz-nashi-hvojni-dereva-potrebuyut-osoblyvogo-zahystu",
       "url": "https://desna.kyivzelenbud.com/news/novorichni-svyata-nablyzhayutsya-i-same-zaraz-nashi-hvojni-dereva-potrebuyut-osoblyvogo-zahystu/",
       "title": "🌲 Новорічні свята наближаються, і саме зараз наші хвойні дерева потребують особливого захисту! 💚",
@@ -183,6 +318,21 @@
       "imagePath": "media/feed/f215f0407870.webp",
       "via": "tag",
       "fetchedAt": "2026-12-10T20:17:32.919Z"
+    },
+    {
+      "urlKey": "dnipro.kyivzelenbud.com/news/ranok-pochynayetsya-z-turboty-pro-vashu-bezpeku-ta-komfort",
+      "url": "https://dnipro.kyivzelenbud.com/news/ranok-pochynayetsya-z-turboty-pro-vashu-bezpeku-ta-komfort/",
+      "title": "Ранок починається з турботи про вашу безпеку та комфорт!",
+      "sourceId": "dnipro",
+      "sourceName": "КП УЗН Дніпровського району",
+      "sourceDomain": "dnipro.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-10T09:01:01.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/c63f2e5b1c09.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-18T10:49:23.966Z"
     },
     {
       "urlKey": "podol.kyivzelenbud.com/news/publications/rozchyshhennya-pishohidnyh-dorizhok-pislya-snigopadu",
@@ -213,6 +363,21 @@
       "imagePath": "media/feed/d5258f02cd88.webp",
       "via": "tag",
       "fetchedAt": "2026-12-09T18:29:27.120Z"
+    },
+    {
+      "urlKey": "dnipro.kyivzelenbud.com/news/zasnizhenyj-ranok-u-stolytsi-probudyv-pratsivnykiv-kp-uzn-dniprovskogo-rajonu-shhe-udosvita",
+      "url": "https://dnipro.kyivzelenbud.com/news/zasnizhenyj-ranok-u-stolytsi-probudyv-pratsivnykiv-kp-uzn-dniprovskogo-rajonu-shhe-udosvita/",
+      "title": "Засніжений ранок у столиці пробудив працівників КП УЗН Дніпровського району ще удосвіта.",
+      "sourceId": "dnipro",
+      "sourceName": "КП УЗН Дніпровського району",
+      "sourceDomain": "dnipro.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-09T09:02:29.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/cd50df7c4fa8.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-18T10:49:23.966Z"
     },
     {
       "urlKey": "desna.kyivzelenbud.com/news/publications/u-stolytsi-znovu-zasnizhylo",
@@ -4490,7 +4655,7 @@
       "fetchedAt": "2026-11-20T08:48:40.822Z"
     }
   ],
-  "fetchedAt": "2026-12-17T16:55:47.320Z",
-  "lastSuccessAt": "2026-12-17T16:55:47.320Z",
+  "fetchedAt": "2026-12-18T10:49:23.966Z",
+  "lastSuccessAt": "2026-12-18T10:49:23.966Z",
   "sourceErrors": []
 }
