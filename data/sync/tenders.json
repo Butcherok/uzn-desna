@@ -1,9 +1,20 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T10:49:23.966Z",
+  "generatedAt": "2026-12-19T10:20:57.086Z",
   "source": "sync",
   "state": "data",
   "items": [
+    {
+      "tenderID": "UA-2026-12-18-014184-a",
+      "title": "Дизельне пальне (у формі облікових карток–талонів)",
+      "status": "active.tendering",
+      "amount": 1091497.5,
+      "currency": "UAH",
+      "vatIncluded": false,
+      "datePublished": "2026-12-18",
+      "tenderEndDate": "2026-12-23T00:00:00+02:00",
+      "url": "https://prozorro.gov.ua/tender/UA-2026-12-18-014184-a"
+    },
     {
       "tenderID": "UA-2026-12-18-008873-a",
       "title": "Круг шліфувальний та абразивний",
@@ -139,7 +150,7 @@
     {
       "tenderID": "UA-2026-12-03-006872-a",
       "title": "Сантехнічне обладнання",
-      "status": "active.awarded",
+      "status": "unsuccessful",
       "amount": 34260.86,
       "currency": "UAH",
       "vatIncluded": true,
@@ -212,20 +223,9 @@
       "datePublished": "2026-11-26",
       "tenderEndDate": "2026-12-01T00:00:00+02:00",
       "url": "https://prozorro.gov.ua/tender/UA-2026-11-26-015434-a"
-    },
-    {
-      "tenderID": "UA-2026-11-25-006174-a",
-      "title": "Поповнення транспортних квитків  для оплати проїзду у транспорті загального користування)",
-      "status": "complete",
-      "amount": 1250,
-      "currency": "UAH",
-      "vatIncluded": false,
-      "datePublished": "2026-11-25",
-      "tenderEndDate": null,
-      "url": "https://prozorro.gov.ua/tender/UA-2026-11-25-006174-a"
     }
   ],
-  "fetchedAt": "2026-12-18T10:49:23.966Z",
-  "lastSuccessAt": "2026-12-18T10:49:23.966Z",
+  "fetchedAt": "2026-12-19T10:20:57.086Z",
+  "lastSuccessAt": "2026-12-19T10:20:57.086Z",
   "sourceErrors": []
 }
