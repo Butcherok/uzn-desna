@@ -1,9 +1,20 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T10:20:57.086Z",
+  "generatedAt": "2026-12-21T12:23:04.109Z",
   "source": "sync",
   "state": "data",
   "items": [
+    {
+      "tenderID": "UA-2026-12-21-012195-a",
+      "title": "Підшипники",
+      "status": "complete",
+      "amount": 13939.2,
+      "currency": "UAH",
+      "vatIncluded": true,
+      "datePublished": "2026-12-21",
+      "tenderEndDate": null,
+      "url": "https://prozorro.gov.ua/tender/UA-2026-12-21-012195-a"
+    },
     {
       "tenderID": "UA-2026-12-18-014184-a",
       "title": "Дизельне пальне (у формі облікових карток–талонів)",
@@ -212,20 +223,9 @@
       "datePublished": "2026-11-27",
       "tenderEndDate": null,
       "url": "https://prozorro.gov.ua/tender/UA-2026-11-27-005431-a"
-    },
-    {
-      "tenderID": "UA-2026-11-26-015434-a",
-      "title": "Дизельне пальне (у формі облікових карток–талонів)",
-      "status": "complete",
-      "amount": 1838650,
-      "currency": "UAH",
-      "vatIncluded": false,
-      "datePublished": "2026-11-26",
-      "tenderEndDate": "2026-12-01T00:00:00+02:00",
-      "url": "https://prozorro.gov.ua/tender/UA-2026-11-26-015434-a"
     }
   ],
-  "fetchedAt": "2026-12-19T10:20:57.086Z",
-  "lastSuccessAt": "2026-12-19T10:20:57.086Z",
+  "fetchedAt": "2026-12-21T12:23:04.109Z",
+  "lastSuccessAt": "2026-12-21T12:23:04.109Z",
   "sourceErrors": []
 }

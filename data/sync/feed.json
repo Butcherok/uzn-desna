@@ -1,9 +1,24 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T10:49:23.966Z",
+  "generatedAt": "2026-12-21T12:23:04.109Z",
   "source": "sync",
   "state": "data",
   "items": [
+    {
+      "urlKey": "podol.kyivzelenbud.com/news/dodayemo-rizdvyanogo-nastroyu-podolu",
+      "url": "https://podol.kyivzelenbud.com/news/dodayemo-rizdvyanogo-nastroyu-podolu/",
+      "title": "Додаємо різдвяного настрою Подолу",
+      "sourceId": "podol",
+      "sourceName": "КП УЗН Подільського району",
+      "sourceDomain": "podol.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-21T11:37:27.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/b01a9b086aeb.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-21T12:23:04.109Z"
+    },
     {
       "urlKey": "podol.kyivzelenbud.com/news/na-vulytsi-kyrylivskij-vysadyly-10-molodyh-kleniv",
       "url": "https://podol.kyivzelenbud.com/news/na-vulytsi-kyrylivskij-vysadyly-10-molodyh-kleniv/",
@@ -4655,7 +4670,12 @@
       "fetchedAt": "2026-11-20T08:48:40.822Z"
     }
   ],
-  "fetchedAt": "2026-12-18T10:49:23.966Z",
-  "lastSuccessAt": "2026-12-18T10:49:23.966Z",
-  "sourceErrors": []
+  "fetchedAt": "2026-12-21T12:23:04.109Z",
+  "lastSuccessAt": "2026-12-21T12:23:04.109Z",
+  "sourceErrors": [
+    {
+      "source": "hmarochos",
+      "code": "SRC_TIMEOUT"
+    }
+  ]
 }
