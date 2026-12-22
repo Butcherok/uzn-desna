@@ -1,9 +1,24 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T12:08:38.667Z",
+  "generatedAt": "2026-12-22T21:40:06.795Z",
   "source": "sync",
   "state": "data",
   "items": [
+    {
+      "urlKey": "theconversation.com/nz-neighbourhoods-are-getting-hotter-planners-must-make-room-for-trees-and-wildlife-298344",
+      "url": "https://theconversation.com/nz-neighbourhoods-are-getting-hotter-planners-must-make-room-for-trees-and-wildlife-298344",
+      "title": "NZ neighbourhoods are getting hotter. Planners must make room for trees and wildlife",
+      "sourceId": "theconversation",
+      "sourceName": "The Conversation",
+      "sourceDomain": "theconversation.com",
+      "lang": "en",
+      "publishedAt": "2026-12-22T18:52:53.000Z",
+      "excerpt": "As New Zealand gets hotter, cities will need more urban biodiversity to reduce heat exposure and protect people’s health.",
+      "category": null,
+      "imagePath": "media/feed/c46b93d6436c.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-22T21:40:06.795Z"
+    },
     {
       "urlKey": "desna.kyivzelenbud.com/news/foto/zyma-za-viknom-vyrishyla-nenadovgo-vzyaty-pauzu-snig-roztanuv-a-roboty-v-zelenomu-gospodarstvi-ne-menshaye",
       "url": "https://desna.kyivzelenbud.com/news/foto/zyma-za-viknom-vyrishyla-nenadovgo-vzyaty-pauzu-snig-roztanuv-a-roboty-v-zelenomu-gospodarstvi-ne-menshaye/",
@@ -4700,7 +4715,7 @@
       "fetchedAt": "2026-11-20T08:48:40.822Z"
     }
   ],
-  "fetchedAt": "2026-12-22T12:08:38.667Z",
-  "lastSuccessAt": "2026-12-22T12:08:38.667Z",
+  "fetchedAt": "2026-12-22T21:40:06.795Z",
+  "lastSuccessAt": "2026-12-22T21:40:06.795Z",
   "sourceErrors": []
 }
