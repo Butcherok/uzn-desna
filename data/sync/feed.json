@@ -1,9 +1,39 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T21:40:06.795Z",
+  "generatedAt": "2026-12-24T11:58:25.403Z",
   "source": "sync",
   "state": "data",
   "items": [
+    {
+      "urlKey": "dnipro.kyivzelenbud.com/news/zyma-tymchasovo-vzyala-pauzu-zi-snigom-tozh-prodovzhuyemo-navodyty-lad-u-zelenyh-zonah",
+      "url": "https://dnipro.kyivzelenbud.com/news/zyma-tymchasovo-vzyala-pauzu-zi-snigom-tozh-prodovzhuyemo-navodyty-lad-u-zelenyh-zonah/",
+      "title": "❄️ Зима тимчасово взяла паузу зі снігом, тож продовжуємо наводити лад у зелених зонах!",
+      "sourceId": "dnipro",
+      "sourceName": "КП УЗН Дніпровського району",
+      "sourceDomain": "dnipro.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-24T07:23:21.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/22c0c2cb1995.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-24T11:58:25.403Z"
+    },
+    {
+      "urlKey": "podol.kyivzelenbud.com/news/na-vulytsi-peremyshlskij-vidnovlyuyut-poshkodzhene-derevo",
+      "url": "https://podol.kyivzelenbud.com/news/na-vulytsi-peremyshlskij-vidnovlyuyut-poshkodzhene-derevo/",
+      "title": "На вулиці Перемишльській відновлюють пошкоджене дерево",
+      "sourceId": "podol",
+      "sourceName": "КП УЗН Подільського району",
+      "sourceDomain": "podol.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-24T06:26:04.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/636cf9772d08.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-24T11:58:25.403Z"
+    },
     {
       "urlKey": "theconversation.com/nz-neighbourhoods-are-getting-hotter-planners-must-make-room-for-trees-and-wildlife-298344",
       "url": "https://theconversation.com/nz-neighbourhoods-are-getting-hotter-planners-must-make-room-for-trees-and-wildlife-298344",
@@ -35,6 +65,21 @@
       "fetchedAt": "2026-12-22T12:08:38.667Z"
     },
     {
+      "urlKey": "dnipro.kyivzelenbud.com/news/dbayemo-pro-chystotu-ta-zatyshok-zelenyh-zon-dniprovskogo-rajonu",
+      "url": "https://dnipro.kyivzelenbud.com/news/dbayemo-pro-chystotu-ta-zatyshok-zelenyh-zon-dniprovskogo-rajonu/",
+      "title": "Дбаємо про чистоту та затишок зелених зон Дніпровського району!",
+      "sourceId": "dnipro",
+      "sourceName": "КП УЗН Дніпровського району",
+      "sourceDomain": "dnipro.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-22T07:23:41.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/5be52ac932d2.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-24T11:58:25.403Z"
+    },
+    {
       "urlKey": "podol.kyivzelenbud.com/news/yalynka-u-skveri-petra-sagajdachnogo",
       "url": "https://podol.kyivzelenbud.com/news/yalynka-u-skveri-petra-sagajdachnogo/",
       "title": "Ялинка у сквері Петра Сагайдачного",
@@ -48,6 +93,21 @@
       "imagePath": "media/feed/c471cdf80e11.webp",
       "via": "tag",
       "fetchedAt": "2026-12-22T12:08:38.667Z"
+    },
+    {
+      "urlKey": "dnipro.kyivzelenbud.com/news/poky-za-viknom-pogoda-perekonlyvo-nagaduye-shho-zyma-povnistyu-vstupyla-u-svoyi-prava-v-oranzherejno-parnykovomu-gospodarstvi-nashogo-pidpryyemstva-panuye-spravzhnye-lito",
+      "url": "https://dnipro.kyivzelenbud.com/news/poky-za-viknom-pogoda-perekonlyvo-nagaduye-shho-zyma-povnistyu-vstupyla-u-svoyi-prava-v-oranzherejno-parnykovomu-gospodarstvi-nashogo-pidpryyemstva-panuye-spravzhnye-lito/",
+      "title": "Поки за вікном погода переконливо нагадує, що зима повністю вступила у свої права, в оранжерейно-парниковому господарстві нашого підприємства панує справжнє літо! 🌱☀️",
+      "sourceId": "dnipro",
+      "sourceName": "КП УЗН Дніпровського району",
+      "sourceDomain": "dnipro.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-21T13:24:45.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/04617ffeebeb.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-24T11:58:25.403Z"
     },
     {
       "urlKey": "podol.kyivzelenbud.com/news/dodayemo-rizdvyanogo-nastroyu-podolu",
@@ -4715,7 +4775,7 @@
       "fetchedAt": "2026-11-20T08:48:40.822Z"
     }
   ],
-  "fetchedAt": "2026-12-22T21:40:06.795Z",
-  "lastSuccessAt": "2026-12-22T21:40:06.795Z",
+  "fetchedAt": "2026-12-24T11:58:25.403Z",
+  "lastSuccessAt": "2026-12-24T11:58:25.403Z",
   "sourceErrors": []
 }
