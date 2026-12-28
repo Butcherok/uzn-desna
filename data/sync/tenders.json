@@ -1,9 +1,20 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T11:49:40.701Z",
+  "generatedAt": "2026-12-28T13:43:20.510Z",
   "source": "sync",
   "state": "data",
   "items": [
+    {
+      "tenderID": "UA-2026-12-28-008894-a",
+      "title": "Послуги із розподілу електричної енергії",
+      "status": "active",
+      "amount": 490584,
+      "currency": "UAH",
+      "vatIncluded": false,
+      "datePublished": "2026-12-28",
+      "tenderEndDate": null,
+      "url": "https://prozorro.gov.ua/tender/UA-2026-12-28-008894-a"
+    },
     {
       "tenderID": "UA-2026-12-25-005869-a",
       "title": "Дизельне пальне АЗС WOG (у формі облікових карток–талонів)",
@@ -212,20 +223,9 @@
       "datePublished": "2026-12-02",
       "tenderEndDate": null,
       "url": "https://prozorro.gov.ua/tender/UA-2026-12-02-005240-a"
-    },
-    {
-      "tenderID": "UA-2026-12-01-002650-a",
-      "title": "Диск щіточний поліпропіленовий",
-      "status": "complete",
-      "amount": 193700,
-      "currency": "UAH",
-      "vatIncluded": false,
-      "datePublished": "2026-12-01",
-      "tenderEndDate": null,
-      "url": "https://prozorro.gov.ua/tender/UA-2026-12-01-002650-a"
     }
   ],
-  "fetchedAt": "2026-12-25T11:49:40.701Z",
-  "lastSuccessAt": "2026-12-25T11:49:40.701Z",
+  "fetchedAt": "2026-12-28T13:43:20.510Z",
+  "lastSuccessAt": "2026-12-28T13:43:20.510Z",
   "sourceErrors": []
 }
