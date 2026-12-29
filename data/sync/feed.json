@@ -1,9 +1,39 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T13:07:30.277Z",
+  "generatedAt": "2026-12-29T18:17:35.906Z",
   "source": "sync",
   "state": "data",
   "items": [
+    {
+      "urlKey": "kyivzelenbud.com/news/u-sichni-v-kyyevi-pratsyuvatymut-73-punkty-pryjomu-novorichnyh-derev",
+      "url": "https://kyivzelenbud.com/news/u-sichni-v-kyyevi-pratsyuvatymut-73-punkty-pryjomu-novorichnyh-derev/",
+      "title": "У січні в Києві працюватимуть 73 пункти прийому новорічних дерев",
+      "sourceId": "kyivzelenbud",
+      "sourceName": "Київзеленбуд",
+      "sourceDomain": "kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-29T14:49:53.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/09bb269b4a4c.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-29T18:17:35.906Z"
+    },
+    {
+      "urlKey": "desna.kyivzelenbud.com/news/foto/podarujte-novorichnij-yalyntsi-druge-zhyttya",
+      "url": "https://desna.kyivzelenbud.com/news/foto/podarujte-novorichnij-yalyntsi-druge-zhyttya/",
+      "title": "Подаруйте новорічній ялинці друге життя!",
+      "sourceId": "desna",
+      "sourceName": "КП УЗН Деснянського району",
+      "sourceDomain": "desna.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-29T13:58:11.000Z",
+      "excerpt": "Із 2 до 31 січня 2027 року в Києві працюватимуть 73 пункти прийому новорічних хвойних дерев. Після завершення свят кияни зможуть принести туди свої ялинки, сосни та смереки для екологічної…",
+      "category": null,
+      "imagePath": "media/feed/3c0947393d0f.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-29T18:17:35.906Z"
+    },
     {
       "urlKey": "podol.kyivzelenbud.com/news/doglyad-za-molodymy-derevamy",
       "url": "https://podol.kyivzelenbud.com/news/doglyad-za-molodymy-derevamy/",
@@ -4820,7 +4850,7 @@
       "fetchedAt": "2026-11-20T08:48:40.822Z"
     }
   ],
-  "fetchedAt": "2026-12-29T13:07:30.277Z",
-  "lastSuccessAt": "2026-12-29T13:07:30.277Z",
+  "fetchedAt": "2026-12-29T18:17:35.906Z",
+  "lastSuccessAt": "2026-12-29T18:17:35.906Z",
   "sourceErrors": []
 }
