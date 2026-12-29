@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T13:43:20.510Z",
+  "generatedAt": "2026-12-29T13:07:30.277Z",
   "source": "sync",
   "state": "data",
   "items": [
@@ -95,7 +95,7 @@
     {
       "tenderID": "UA-2026-12-17-012524-a",
       "title": "Електрична енергія без розподілу",
-      "status": "active.awarded",
+      "status": "complete",
       "amount": 4543851.6,
       "currency": "UAH",
       "vatIncluded": false,
@@ -225,7 +225,7 @@
       "url": "https://prozorro.gov.ua/tender/UA-2026-12-02-005240-a"
     }
   ],
-  "fetchedAt": "2026-12-28T13:43:20.510Z",
-  "lastSuccessAt": "2026-12-28T13:43:20.510Z",
+  "fetchedAt": "2026-12-29T13:07:30.277Z",
+  "lastSuccessAt": "2026-12-29T13:07:30.277Z",
   "sourceErrors": []
 }

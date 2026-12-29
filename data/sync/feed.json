@@ -1,9 +1,24 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T13:43:20.510Z",
+  "generatedAt": "2026-12-29T13:07:30.277Z",
   "source": "sync",
   "state": "data",
   "items": [
+    {
+      "urlKey": "podol.kyivzelenbud.com/news/doglyad-za-molodymy-derevamy",
+      "url": "https://podol.kyivzelenbud.com/news/doglyad-za-molodymy-derevamy/",
+      "title": "Догляд за молодими деревами",
+      "sourceId": "podol",
+      "sourceName": "КП УЗН Подільського району",
+      "sourceDomain": "podol.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-29T07:48:12.000Z",
+      "excerpt": null,
+      "category": null,
+      "imagePath": "media/feed/561dbebe731b.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-29T13:07:30.277Z"
+    },
     {
       "urlKey": "desna.kyivzelenbud.com/news/dbayemo-pro-komfort-i-bezpeku-vidviduvachiv-nashyh-parkiv",
       "url": "https://desna.kyivzelenbud.com/news/dbayemo-pro-komfort-i-bezpeku-vidviduvachiv-nashyh-parkiv/",
@@ -4805,7 +4820,7 @@
       "fetchedAt": "2026-11-20T08:48:40.822Z"
     }
   ],
-  "fetchedAt": "2026-12-28T13:43:20.510Z",
-  "lastSuccessAt": "2026-12-28T13:43:20.510Z",
+  "fetchedAt": "2026-12-29T13:07:30.277Z",
+  "lastSuccessAt": "2026-12-29T13:07:30.277Z",
   "sourceErrors": []
 }
