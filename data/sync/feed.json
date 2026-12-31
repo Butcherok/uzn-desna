@@ -1,9 +1,24 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T12:19:33.781Z",
+  "generatedAt": "2026-12-31T12:44:54.022Z",
   "source": "sync",
   "state": "data",
   "items": [
+    {
+      "urlKey": "desna.kyivzelenbud.com/news/novorichna-atmosfera-vzhe-tut",
+      "url": "https://desna.kyivzelenbud.com/news/novorichna-atmosfera-vzhe-tut/",
+      "title": "✨ Новорічна атмосфера вже тут! ✨",
+      "sourceId": "desna",
+      "sourceName": "КП УЗН Деснянського району",
+      "sourceDomain": "desna.kyivzelenbud.com",
+      "lang": "uk",
+      "publishedAt": "2026-12-31T07:55:23.000Z",
+      "excerpt": "У парку з водними об’єктами вздовж просп. Романа Шухевича (між просп. Червоної Калини та вул. Оноре де Бальзака) засяяли святкові вогники, які додають особливого затишку зимовим вечорам та створюють…",
+      "category": null,
+      "imagePath": "media/feed/8fca18a9bbe0.webp",
+      "via": "tag",
+      "fetchedAt": "2026-12-31T12:44:54.022Z"
+    },
     {
       "urlKey": "podol.kyivzelenbud.com/news/punkty-pryjomu-novorichnyh-derev",
       "url": "https://podol.kyivzelenbud.com/news/punkty-pryjomu-novorichnyh-derev/",
@@ -4865,7 +4880,7 @@
       "fetchedAt": "2026-11-20T08:48:40.822Z"
     }
   ],
-  "fetchedAt": "2026-12-30T12:19:33.781Z",
-  "lastSuccessAt": "2026-12-30T12:19:33.781Z",
+  "fetchedAt": "2026-12-31T12:44:54.022Z",
+  "lastSuccessAt": "2026-12-31T12:44:54.022Z",
   "sourceErrors": []
 }
